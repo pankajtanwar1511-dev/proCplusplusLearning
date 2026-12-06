@@ -49,6 +49,8 @@ def main():
     ap.add_argument("--id")
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--comment-missing", action="store_true")
+    ap.add_argument("--fix-text", action="store_true",
+                    help="re-send the full text of posted items that LinkedIn cut at a reserved character")
     ap.add_argument("--scheduled", action="store_true",
                     help="slot run started by an external scheduler (same guards as a cron run)")
     ap.add_argument("--posted-file", help="override posted.json (testing)")
@@ -98,6 +100,32 @@ def main():
                 failed += 1
                 log.error("%s: %s", p["id"], e)
         gh_output(posted_id="comments")
+        return 1 if failed else 0
+
+    if a.fix_text:
+        import re
+        from linkedin_client import LinkedInClient
+        reserved = re.compile(r'[()\[\]{}<>@*_~|\\]')
+        todo = [p for p in view["posts"] if p["status"] == "posted" and posted[p["id"]].get("post_urn")
+                and not posted[p["id"]].get("text_fixed") and reserved.search(p["post_text"])]
+        if a.id:
+            todo = [p for p in todo if p["id"] == a.id]
+        log.info("Posts to fix: %s", [p["id"] for p in todo] or "none")
+        if not todo or a.dry_run:
+            return 0
+        client = LinkedInClient()
+        client.check_token()
+        failed = 0
+        for p in todo:
+            try:
+                client.update_commentary(posted[p["id"]]["post_urn"], p["post_text"])
+                posted[p["id"]]["text_fixed"] = True
+                series.save_posted(posted, a.posted_file)
+                log.info("✅ Text fixed: %s", p["id"])
+            except Exception as e:  # noqa: BLE001
+                failed += 1
+                log.error("%s: %s", p["id"], e)
+        gh_output(posted_id="text-fix")
         return 1 if failed else 0
 
     if s["paused"] and not a.id:

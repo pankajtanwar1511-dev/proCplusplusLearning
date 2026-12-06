@@ -174,6 +174,15 @@ class LinkedInClient:
         log.info("Post created: %s", urn)
         return urn
 
+    def update_commentary(self, post_urn, commentary):
+        """Replace the text of an existing post (Posts API partial update)."""
+        h = dict(self._headers(), **{"X-RestLi-Method": "PARTIAL_UPDATE"})
+        r = self._request("POST", f"{REST}/posts/{quote(post_urn, safe='')}", headers=h,
+                          json={"patch": {"$set": {"commentary": to_little_text(commentary)}}})
+        if r.status_code not in (200, 204):
+            raise RuntimeError(f"Text update failed: {r.status_code} {r.text[:300]}")
+        log.info("Post text updated: %s", post_urn)
+
     def add_comment(self, post_urn, text):
         """Comment as the member. Self-serve apps (Share on LinkedIn, w_member_social) use the
         unversioned /v2 endpoint; the versioned /rest one needs Community Management API

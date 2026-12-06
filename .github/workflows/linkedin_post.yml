@@ -11,9 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'post = post now; dry-run = check token + preview, change nothing; status = print series status; comment = add missing first comments; scheduled = slot run (used by cron-job.org)'
+        description: 'post = post now; dry-run = check token + preview, change nothing; status = print series status; comment = add missing first comments; fix-text = re-send full text of posts LinkedIn cut (optional post_id); scheduled = slot run (used by cron-job.org)'
         type: choice
-        options: [dry-run, post, status, comment, scheduled]
+        options: [dry-run, post, status, comment, fix-text, scheduled]
         default: dry-run
       post_id:
         description: 'Optional: post this id instead of the next one (e.g. T02-P2)'
@@ -81,6 +81,7 @@ jobs:
             dry-run) args="--dry-run" ;;
             status)  args="--status" ;;
             comment) args="--comment-missing" ;;
+            fix-text) args="--fix-text" ;;
             scheduled) args="--scheduled" ;;
           esac
           [ -n "$POST_ID" ] && args="$args --id $POST_ID"
