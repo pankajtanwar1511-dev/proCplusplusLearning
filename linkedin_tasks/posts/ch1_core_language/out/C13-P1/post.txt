@@ -1,0 +1,12 @@
+=== POST TEXT ===
+Every square is a rectangle. Geometry says so.
+resize() sets width 5, height 4 and expects area 20. Now pass it a Square.
+
+Lock in your answer below, then swipe ➜ to verify.
+
+One base class, one derived class, one function that trusts the base.
+
+#cpp #cplusplus #oop #softwaredesign #interviewprep
+
+=== FIRST COMMENT ===
+The answer is on the next page ➜ Comment your answer first, then compare.

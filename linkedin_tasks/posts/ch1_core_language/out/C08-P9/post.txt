@@ -1,0 +1,12 @@
+=== POST TEXT ===
+A shared reportError() helper starts with try { throw; }.
+It works in every catch block. Then validate() calls it directly.
+
+Lock in your answer below, then swipe ➜ to verify.
+
+A popular "exception dispatcher" idiom, used one call too far.
+
+#cpp #cplusplus #exceptions #moderncpp #interviewprep
+
+=== FIRST COMMENT ===
+The answer is on the next page ➜ Comment your answer first, then compare.

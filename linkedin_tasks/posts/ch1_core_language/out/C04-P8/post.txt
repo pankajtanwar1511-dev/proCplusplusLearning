@@ -1,0 +1,13 @@
+=== POST TEXT ===
+A recursive factorial lives in a std::function.
+You save a copy, then clear the original.
+The copy still has the whole lambda. Right?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+No threads, no lifetimes ending. Just one copy and one assignment.
+
+#cpp #cplusplus #moderncpp #lambdas #interviewprep
+
+=== FIRST COMMENT ===
+Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇

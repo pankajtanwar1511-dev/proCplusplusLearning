@@ -1,0 +1,13 @@
+=== POST TEXT ===
+Uppercase the first letter of "cat".
+Print the letter, the word and a two-letter tag.
+What appears on screen?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+No casts gone wrong, no UB. Just auto doing exactly what it is told.
+
+#cpp #cplusplus #moderncpp #typededuction #interviewprep
+
+=== FIRST COMMENT ===
+Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇

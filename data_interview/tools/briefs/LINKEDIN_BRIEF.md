@@ -29,6 +29,8 @@ option is defensible.
   "Lock in your answer below, then swipe ➜ to verify." (theory posts: a strong claim/myth + "Swipe ➜ ..."). A short
   story or a confident wrong claim to challenge works best ("This passed code review.", "Only checking stock.
   So the map cannot grow. Right?"). Never "guess". body: 1-3 short lines, never gives the answer away.
+- Check hook + body against EVERY option: no line may state the answer or rule out an option ("compiles
+  cleanly", "no warnings", "links fine" kill the compile/link-error options). Plan slide code for about 13 lines.
 - Spread correct letters across A to D within your posts (not all B/C).
 - Options short (one line each), wrong options plausible (use the source's "Common wrong answer" bullets).
 - Generic framing: events, messages, requests, a cache, a config, a logger. No trading jargon (market data, feed

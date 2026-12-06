@@ -1,0 +1,423 @@
+[
+ {
+  "id": "C07-TH",
+  "type": "theory",
+  "topic_no": 7,
+  "topic_short": "Casts & Conversions",
+  "source": "topic_07 theory",
+  "text": {
+   "hook": "\"A C-style cast is just a shorter static_cast.\"\nIt is not. It silently falls back to const_cast and reinterpret_cast.\n\nThe 4 casts and the conversions C++ does for you, plus 6 myths. Swipe ➜ and save it.",
+   "body": "Inside:\n1. One intent per named cast\n2. How dynamic_cast fails\n3. typeid: exact type vs is-a\n4. Type punning done right\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "programming",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "cover",
+    "hero": "C++ casts:<br>the mental model<br>+ 6 myths",
+    "lead": "Four named casts, the conversions you never wrote, and what each one can break.",
+    "cta": "Swipe ➜"
+   },
+   {
+    "layout": "table",
+    "kicker": "One cast, one intent",
+    "title": "Pick the cast by what you mean",
+    "header": [
+     "Cast",
+     "Use it for"
+    ],
+    "rows": [
+     [
+      "`static_cast`",
+      "Numeric and enum conversions, calling an `explicit` constructor"
+     ],
+     [
+      "`dynamic_cast`",
+      "Runtime-checked navigation in a class hierarchy"
+     ],
+     [
+      "`const_cast`",
+      "Removing `const`: the only named cast that can"
+     ],
+     [
+      "`reinterpret_cast`",
+      "Pointer to `std::uintptr_t`, raw addresses"
+     ]
+    ],
+    "takeaway": "Each named cast refuses the others' jobs: `static_cast` cannot remove `const`. And `grep _cast` finds them all."
+   },
+   {
+    "layout": "table",
+    "kicker": "dynamic_cast",
+    "title": "`dynamic_cast<T>(x)`: four results",
+    "header": [
+     "T and x",
+     "Result"
+    ],
+    "rows": [
+     [
+      "`D*`, object is not a `D`",
+      "`nullptr`"
+     ],
+     [
+      "`D&`, object is not a `D`",
+      "throws `std::bad_cast`"
+     ],
+     [
+      "`void*`",
+      "address of the most-derived object"
+     ],
+     [
+      "`D*`, `x` is null",
+      "`nullptr`, no throw"
+     ]
+    ],
+    "takeaway": "Pointer form when failure is expected. Reference form when failure is a bug."
+   },
+   {
+    "layout": "cards",
+    "kicker": "typeid",
+    "title": "Exact type or is-a?",
+    "cards": [
+     {
+      "label": "Exact type",
+      "text": "`typeid(*p) == typeid(Circle)`: a `Ring` derived from `Circle` fails it."
+     },
+     {
+      "label": "Is-a",
+      "text": "`dynamic_cast<Circle*>(p)`: a `Ring` passes it."
+     },
+     {
+      "label": "Static or dynamic?",
+      "text": "Dynamic type only for a polymorphic glvalue. Otherwise the static type, at compile time."
+     }
+    ],
+    "takeaway": "`name()` is implementation-defined: GCC prints mangled names like `7Derived`."
+   },
+   {
+    "layout": "table",
+    "kicker": "Type punning",
+    "title": "Reading a `float`'s bits",
+    "header": [
+     "Code",
+     "Verdict"
+    ],
+    "rows": [
+     [
+      "Read through a `reinterpret_cast` pointer",
+      "UB: breaks strict aliasing, often bites only at `-O2`"
+     ],
+     [
+      "`std::memcpy(&u, &f, 4)`",
+      "Defined in every standard; GCC `-O2`: one move"
+     ],
+     [
+      "`std::bit_cast` (C++20)",
+      "Defined, `constexpr`, sizes must match"
+     ],
+     [
+      "Punning through a `union`",
+      "UB in C++ (GCC allows it as an extension)"
+     ]
+    ],
+    "takeaway": "Both defined forms give `3f800000` for `1.0f`."
+   },
+   {
+    "layout": "checklist",
+    "kicker": "User-defined conversions",
+    "title": "Conversions you control",
+    "items": [
+     "`explicit Seconds(double)` rejects `wait_for(5000)`; `wait_for(Seconds{5.0})` works",
+     "`explicit operator bool` still allows `if (f)` and `!f`, rejects `bool b = f;`",
+     "At most **one** user-defined conversion: `greet(\"bob\")` fails for `greet(Name)` with `Name(std::string)`",
+     "C++20 `explicit(bool)`: conditional, the way `std::pair` and `std::optional` use it"
+    ],
+    "takeaway": "Make single-argument constructors `explicit` unless the conversion is lossless and natural."
+   },
+   {
+    "layout": "cards",
+    "kicker": "Numeric conversions",
+    "title": "Three rules that surprise people",
+    "cards": [
+     {
+      "label": "Braces refuse narrowing",
+      "text": "`int a = 3.9;` gives 3.<br>`int b{3.9};` is a compile error."
+     },
+     {
+      "label": "Small types promote",
+      "text": "`uint8_t a = 200, b = 100;` then `a + b` is an `int` 300, not 44."
+     },
+     {
+      "label": "Float to int out of range",
+      "text": "UB, even if it seems to work. GCC needs<br>`-fsanitize=float-cast-overflow` to catch it."
+     }
+    ]
+   },
+   {
+    "layout": "myths",
+    "items": [
+     {
+      "myth": "\"A failed `dynamic_cast` to a reference returns null.\"",
+      "truth": "References cannot be null. It throws `std::bad_cast`."
+     },
+     {
+      "myth": "\"`const_cast` makes a const object writable.\"",
+      "truth": "Only if the object was not defined `const`. Otherwise the write is UB: GCC 11 printed `x` as 10 and `*p` as 20."
+     },
+     {
+      "myth": "\"`reinterpret_cast` is fine for punning, it just reinterprets bits.\"",
+      "truth": "Reading through the new type breaks strict aliasing. Use `memcpy` or `std::bit_cast`."
+     }
+    ]
+   },
+   {
+    "layout": "myths",
+    "items": [
+     {
+      "myth": "\"C-style casts are just shorter `static_cast`s.\"",
+      "truth": "They try `const_cast`, `static_cast`, then `reinterpret_cast`, and take the first that compiles."
+     },
+     {
+      "myth": "\"`explicit operator bool` breaks `if (obj)`.\"",
+      "truth": "Contextual conversions are allowed. Only `bool b = obj;` and `obj + 1` are blocked."
+     },
+     {
+      "myth": "\"`int x{3.9}` truncates to 3.\"",
+      "truth": "Compile error: narrowing. `int x = 3.9;` truncates."
+     }
+    ]
+   },
+   {
+    "layout": "takeaway",
+    "hero": "Name the cast.<br>Name the intent.",
+    "lead": "Save this. Follow for a C++ interview puzzle every day."
+   }
+  ]
+ },
+ {
+  "id": "C07-P6",
+  "type": "code_puzzle",
+  "topic_no": 7,
+  "topic_short": "Casts & Conversions",
+  "source": "topic_07 practice Q6",
+  "text": {
+   "hook": "The balance is -5. The limit is 10.\nOne check holds the limit as unsigned, one as unsigned short.\nIs -5 below 10 both times?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "No overflow, no UB. Just the arithmetic conversions every comparison goes through.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "programming",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "puzzle",
+    "kicker": "Puzzle · Implicit conversions",
+    "title": "What does this print?",
+    "code": "int main() {\n  int balance = -5;\n  unsigned limit = 10;\n  unsigned short small = 10;\n  std::cout << (balance < limit\n                ? \"within\" : \"over\") << '\\n';\n  std::cout << (balance < small\n                ? \"within\" : \"over\") << '\\n';\n  std::vector<int> v;\n  std::cout << (v.size() - 1 > 1000) << ' '\n    << static_cast<int>(v.size()) - 1 << '\\n';\n}",
+    "options": [
+     "within / within / 0 -1",
+     "within / over / 1 -1",
+     "over / within / 1 -1",
+     "over / over / 1 -1"
+    ],
+    "cta": "Work it out, then swipe ➜"
+   },
+   {
+    "layout": "answer",
+    "verdict": "C. over / within / 1 -1",
+    "verdict_sub": "Same `-5`, same `10`, two different comparisons",
+    "bullets": [
+     "`int < unsigned`: `-5` converts to `unsigned`, becomes `4294967291` (32-bit), not less than 10.",
+     "`unsigned short` is promoted to `int` first: a signed `-5 < 10`.",
+     "`v.size() - 1` on an empty vector wraps to `SIZE_MAX`. Converting the size to `int` first gives `-1`.",
+     "GCC `-Wall` warns `-Wsign-compare` on the first comparison only."
+    ],
+    "wrong": "\"within, -5 is obviously less than 10\"",
+    "cta": "The fix ➜"
+   },
+   {
+    "layout": "code",
+    "kicker": "The fix (C++20)",
+    "title": "Compare the math, not the bits",
+    "code": "#include <utility>\n\nstd::cmp_less(balance, limit)  // true\nstd::ssize(v) - 1               // -1",
+    "bullets": [
+     "`std::cmp_less` and friends compare signed and unsigned values mathematically.",
+     "`std::ssize` returns a signed size, so `- 1` cannot wrap."
+    ],
+    "takeaway": "Promotion first. Then signed meets unsigned of equal or higher rank: unsigned wins."
+   }
+  ]
+ },
+ {
+  "id": "C07-P8",
+  "type": "code_puzzle",
+  "topic_no": 7,
+  "topic_short": "Casts & Conversions",
+  "source": "topic_07 practice Q8",
+  "text": {
+   "hook": "Four overloads: int, double, bool, std::string.\nYou call put(\"hello\").\nThe string overload is right there. Which one runs?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Five calls, five overload resolutions. Every one follows the same ranking.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "programming",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "puzzle",
+    "kicker": "Puzzle · Overload resolution",
+    "title": "What does this print?",
+    "code": "void put(int)    { std::cout << \"int \"; }\nvoid put(double) { std::cout << \"double \"; }\nvoid put(bool)   { std::cout << \"bool \"; }\nvoid put(const std::string&) {\n  std::cout << \"string \"; }\nint main() {\n  short s = 1; float f = 1.5f;\n  put(s); put(f); put('x');\n  put(\"hello\");\n  put(std::string(\"hi\"));\n}",
+    "options": [
+     "int double int string string",
+     "int double int bool string",
+     "int int int bool string",
+     "Compile error: ambiguous"
+    ],
+    "cta": "Work it out, then swipe ➜"
+   },
+   {
+    "layout": "answer",
+    "verdict": "B. int double int bool string",
+    "verdict_sub": "The string literal picks `bool`",
+    "bullets": [
+     "`short` and `char` promote to `int`; `float` promotes to `double`. Promotion beats every other conversion.",
+     "`\"hello\"` is `const char[6]`: it decays to `const char*`, then converts to `bool`. A standard conversion.",
+     "Reaching `std::string` needs a user-defined conversion: ranked last, so `bool` wins.",
+     "Only a real `std::string` argument selects the string overload."
+    ],
+    "wrong": "\"string: a literal obviously means text\"",
+    "cta": "The fix ➜"
+   },
+   {
+    "layout": "code",
+    "kicker": "The fix",
+    "title": "Give literals an exact match",
+    "code": "void put(const char* s) {\n  std::cout << \"text \";\n}\n\nput(\"hello\");   // text",
+    "bullets": [
+     "`const char*` is an exact match after the array decay: it beats `bool`.",
+     "A `std::string_view` overload does **not** fix it: that is a user-defined conversion too. GCC 11 still printed `bool`."
+    ],
+    "takeaway": "Standard conversions, even pointer to `bool`, beat user-defined ones."
+   }
+  ]
+ },
+ {
+  "id": "C07-P1",
+  "type": "code_puzzle",
+  "topic_no": 7,
+  "topic_short": "Casts & Conversions",
+  "source": "topic_07 practice Q1",
+  "text": {
+   "hook": "\"We only ever get clicks here.\"\nSo static_cast<Click*> is safe. It compiled. It passed review.\nThen a key event arrived.\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Two calls to the same handler: a click, then a key.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "programming",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "puzzle",
+    "kicker": "Puzzle · Downcasts",
+    "title": "Well-defined? What prints?",
+    "code": "struct Event { virtual ~Event() = default; };\nstruct Click : Event { int x = 10, y = 20; };\nstruct Key : Event { char code = 'k'; };\nvoid handle(Event* e) {\n  // \"we only ever get clicks here\"\n  Click* c = static_cast<Click*>(e);\n  std::cout << c->x << ',' << c->y << '\\n';\n}\nint main() {\n  Click c; Key k;\n  handle(&c); handle(&k);\n}",
+    "options": [
+     "`10,20` twice",
+     "Compile error on the cast",
+     "Throws `std::bad_cast`",
+     "Undefined behaviour"
+    ],
+    "cta": "Work it out, then swipe ➜"
+   },
+   {
+    "layout": "answer",
+    "verdict": "D. Undefined behaviour",
+    "verdict_sub": "Line 1 is `10,20`, then UB in `handle(&k)`",
+    "bullets": [
+     "`static_cast<Click*>` compiles because `Click` derives from `Event`. It never checks the dynamic type.",
+     "For the `Key`, `x` and `y` are read from bytes holding `code` and padding.",
+     "GCC 11 `-O0` printed garbage, e.g. `-573446293,32482`.",
+     "UBSan: *downcast of address ... which does not point to an object of type 'Click'*."
+    ],
+    "wrong": "\"Throws `std::bad_cast`\"",
+    "cta": "The fix ➜"
+   },
+   {
+    "layout": "code",
+    "kicker": "The fix",
+    "title": "Check the type at run time",
+    "code": "void handle(Event* e) {\n  if (auto* c = dynamic_cast<Click*>(e))\n    std::cout << c->x << ',' << c->y << '\\n';\n  else\n    std::cout << \"not a click\\n\";\n}",
+    "tip": "Prints `10,20` then `not a click`. Better still: a virtual function, no cast at all.",
+    "takeaway": "`static_cast` downcasts are unchecked. If the type is not guaranteed, use `dynamic_cast`."
+   }
+  ]
+ },
+ {
+  "id": "C07-P3",
+  "type": "code_puzzle",
+  "topic_no": 7,
+  "topic_short": "Casts & Conversions",
+  "source": "topic_07 practice Q3",
+  "text": {
+   "hook": "dynamic_cast is the safe cast.\nIt returns nullptr when the type is wrong.\nHere the type is right. So this prints 3. Right?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Eight lines, one dynamic_cast, a hierarchy you have written many times.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "programming",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "puzzle",
+    "kicker": "Puzzle · dynamic_cast",
+    "title": "Does this compile?<br>What does it print?",
+    "code": "struct Message { int id = 1; };\nstruct Alert : Message { int level = 3; };\n\nint main() {\n  Alert a;\n  Message* m = &a;\n  if (Alert* p = dynamic_cast<Alert*>(m))\n    std::cout << p->level << '\\n';\n}",
+    "options": [
+     "Compile error",
+     "Prints 3",
+     "Prints nothing: `nullptr`",
+     "Throws `std::bad_cast`"
+    ],
+    "cta": "Work it out, then swipe ➜"
+   },
+   {
+    "layout": "answer",
+    "verdict": "A. Compile error",
+    "verdict_sub": "GCC 11: *source type is not polymorphic*. Clang 14 rejects it too",
+    "bullets": [
+     "A downcast with `dynamic_cast` needs run-time type information, reached through the vptr.",
+     "`Message` has no virtual function, so it has no vptr and no RTTI to check.",
+     "The upcast `dynamic_cast<Message*>(&a)` would compile: it needs no run-time check."
+    ],
+    "wrong": "\"Prints 3: the object really is an `Alert`\"",
+    "cta": "The fix ➜"
+   },
+   {
+    "layout": "code",
+    "kicker": "The fix",
+    "title": "Make the base polymorphic",
+    "code": "struct Message {\n  virtual ~Message() = default;\n  int id = 1;\n};\nstruct Alert : Message { int level = 3; };\n\n// now prints 3",
+    "tip": "A base used through pointers needs a virtual destructor anyway.",
+    "takeaway": "`dynamic_cast` downcasts need a polymorphic source type."
+   }
+  ]
+ }
+]

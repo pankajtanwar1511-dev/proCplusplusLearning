@@ -1,0 +1,19 @@
+=== POST TEXT ===
+"A const global in a header is one shared object."
+It is not: every .cpp that includes it gets its own copy.
+
+What the linker actually sees, plus 6 myths. Swipe ➜ and save it.
+
+Inside:
+1. Translation units and symbols
+2. The three kinds of linkage
+3. Sharing constants and globals
+4. extern "C" and templates
+5. Six myths, busted (slides 8-9)
+
+Which myth did you believe? Comment the slide number.
+
+#cpp #cplusplus #programming #softwaredesign #interviewprep
+
+=== FIRST COMMENT ===
+📌 Save this for your next C++ interview. Which myth did you believe? Comment the slide number 👇

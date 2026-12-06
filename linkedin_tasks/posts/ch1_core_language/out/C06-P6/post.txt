@@ -1,0 +1,12 @@
+=== POST TEXT ===
+A C callback API hands back void* user_data.
+The handler casts it to the type it expects. Code review: approved.
+
+Lock in your answer below, then swipe ➜ to verify.
+
+Two calls, same object, one void* in between.
+
+#cpp #cplusplus #oop #softwaredesign #interviewprep
+
+=== FIRST COMMENT ===
+Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇

@@ -1,0 +1,20 @@
+=== POST TEXT ===
+"Undefined behaviour just means it might crash."
+No. It means the compiler may assume it never happens.
+
+The mental model, the tools, and 6 myths that fail interviews. Swipe ➜ and save it.
+
+Inside:
+1. What the optimizer assumes
+2. UB vs unspecified vs implementation-defined
+3. The null check that disappears
+4. Sanitizers: what each one catches
+5. Cheap defences and core dumps
+6. Six myths, busted (slides 8-9)
+
+Which myth did you believe? Comment the slide number.
+
+#cpp #cplusplus #debugging #programming #interviewprep
+
+=== FIRST COMMENT ===
+📌 Save this for your next C++ interview. Which myth did you believe? Comment the slide number 👇

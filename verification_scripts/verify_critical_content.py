@@ -33,6 +33,8 @@ def verify_critical_content():
     # The Interview Prep catalog numbers its chapters differently (data_interview/CHAPTER_PLAN.md).
     if 'interview' in json_dir.name:
         critical_patterns = {
+            1: ['decltype', 'std::forward', 'lambda', 'std::function', 'virtual', 'dynamic_cast',
+                'noexcept', 'inline', 'undefined behaviour', 'structured binding'],  # Core Language
             2: ['unique_ptr', 'shared_ptr', 'weak_ptr', 'std::move', 'placement new'],  # Memory & Ownership
             3: ['std::string', 'string_view', 'std::vector', 'iterator', 'unordered_map',
                 'template', 'SFINAE', 'concept', 'constexpr'],  # STL & Templates

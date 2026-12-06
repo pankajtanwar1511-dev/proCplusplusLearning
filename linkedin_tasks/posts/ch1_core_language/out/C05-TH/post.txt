@@ -1,0 +1,20 @@
+=== POST TEXT ===
+"A base pointer calls the base function, then C++ redirects it."
+That is not how virtual dispatch works.
+
+The real model, plus 6 myths that fail interviews. Swipe ➜ and save it.
+
+Inside:
+1. Static type vs dynamic type
+2. The usual vptr/vtable implementation
+3. Destructor rules
+4. override, final, covariant returns
+5. Slicing, access and cost
+6. Six myths, busted (slides 8-9)
+
+Which myth did you believe? Comment the slide number.
+
+#cpp #cplusplus #oop #softwaredesign #interviewprep
+
+=== FIRST COMMENT ===
+Which slide was new to you? Comment the number 👇 and save the post for your interview prep.

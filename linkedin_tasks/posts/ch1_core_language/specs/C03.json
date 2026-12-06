@@ -1,0 +1,403 @@
+[
+  {
+    "id": "C03-TH",
+    "type": "theory",
+    "topic_no": 3,
+    "topic_short": "Lambdas",
+    "source": "topic_03 theory",
+    "text": {
+      "hook": "A lambda is not a function.\nIt is a class the compiler writes for you, plus one object of it.\n\nHere is that class, plus 6 myths that fail interviews. Swipe ➜ and save it.",
+      "body": "Inside:\n1. The class behind the syntax\n2. Init-capture\n3. What is never captured\n4. Closure type facts\n5. Generic, template and recursive lambdas\n6. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "lambdas",
+        "moderncpp",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "cover",
+        "hero": "Lambdas:<br>the class behind<br>the syntax",
+        "lead": "What the compiler writes, init-capture, closure facts, and 6 myths.",
+        "cta": "Swipe ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The core idea",
+        "title": "A lambda is a class plus one object",
+        "code": "auto f = [x, &y](int a) { return a+x+y; };\n// becomes, roughly:\nclass __lambda_1 {  // unnamed, unique\n  int  x;           // by value\n  int& y;           // by reference\npublic:\n  int operator()(int a) const {\n    return a + x + y;\n  }\n};",
+        "takeaway": "The body becomes `operator()`, `const` by default. Two identical lambdas still have two different types."
+      },
+      {
+        "layout": "table",
+        "kicker": "Init-capture (C++14)",
+        "title": "A new member, with a name you choose",
+        "header": [
+          "Capture",
+          "What it does"
+        ],
+        "rows": [
+          [
+            "`[p = std::move(ptr)]`",
+            "Moves a `unique_ptr` into the closure"
+          ],
+          [
+            "`[n = items.size()]`",
+            "Computes once, stores the result"
+          ],
+          [
+            "`[&c = std::as_const(cfg)]`",
+            "A `const` reference under a new name"
+          ],
+          [
+            "`[...a = std::move(a)]`",
+            "Pack init-capture (C++20)"
+          ]
+        ],
+        "takeaway": "Capturing a move-only object makes the whole closure **move-only**."
+      },
+      {
+        "layout": "cards",
+        "kicker": "Storage duration",
+        "title": "Not everything in scope is captured",
+        "cards": [
+          {
+            "label": "Globals and statics",
+            "text": "Never captured, not even by `[=]`. The body uses the variable itself."
+          },
+          {
+            "label": "Constant locals",
+            "text": "`const int k = 5;` can be read in `[]{ return k; }` with no capture at all."
+          },
+          {
+            "label": "Reference variables",
+            "text": "`int& r = x; [r]{}` stores an `int`: a copy of `x`, not a reference."
+          }
+        ],
+        "takeaway": "`[=]` and `[&]` never capture more than the body actually uses."
+      },
+      {
+        "layout": "table",
+        "kicker": "The closure type",
+        "title": "Facts interviewers check",
+        "header": [
+          "Property",
+          "Answer"
+        ],
+        "rows": [
+          [
+            "Converts to a function pointer",
+            "Captureless only. Unary `+` forces the conversion"
+          ],
+          [
+            "Default-constructible",
+            "Captureless only, since C++20: `std::set<int, decltype(cmp)>`"
+          ],
+          [
+            "`sizeof`",
+            "GCC 11, x86-64: 1 captureless, 4 with one `int`"
+          ],
+          [
+            "Two capturing lambdas in `?:`",
+            "Compile error: no common type"
+          ]
+        ],
+        "takeaway": "Unique type plus visible body: a lambda passed to `std::sort` typically inlines."
+      },
+      {
+        "layout": "cards",
+        "kicker": "Generic and template lambdas",
+        "title": "One template, many call operators",
+        "cards": [
+          {
+            "label": "C++14: `[](auto x)`",
+            "text": "`operator()` is a member template: one instantiation per argument type."
+          },
+          {
+            "label": "C++20: `[]<class T>`",
+            "text": "Names the type and constrains the shape: `[]<class T>(const std::vector<T>& v)`."
+          },
+          {
+            "label": "C++20: concepts",
+            "text": "`[]<std::integral T>(T x)`: `half(7.0)` no longer compiles."
+          }
+        ],
+        "takeaway": "C++17: a lambda is implicitly `constexpr` when it can be: `static_assert(sq(4) == 16);`."
+      },
+      {
+        "layout": "code",
+        "kicker": "Recursion",
+        "title": "`auto f = [&f]...` fails: use these",
+        "code": "// C++14: pass yourself in\nauto fib = [](auto&& self, int n) -> long {\n  return n < 2 ? n\n    : self(self, n-1) + self(self, n-2);\n};\nfib(fib, 20);                 // 6765\n// C++23: deducing this (GCC 14)\nauto fib2 = [](this auto&& self, int n)\n    -> long {\n  return n < 2 ? n : self(n-1) + self(n-2);\n};\nfib2(20);                     // 6765",
+        "takeaway": "IIFE: `const auto mode = [&] { ... }();` initializes a `const` from branching logic."
+      },
+      {
+        "layout": "myths",
+        "items": [
+          {
+            "myth": "\"A lambda is a function.\"",
+            "truth": "It is an object of a unique class with an `operator()`. Only captureless lambdas convert to function pointers."
+          },
+          {
+            "myth": "\"Two identical lambdas have the same type.\"",
+            "truth": "Every lambda expression has its own distinct closure type."
+          },
+          {
+            "myth": "\"A lambda costs a heap allocation.\"",
+            "truth": "A closure is a plain object, often on the stack. Only a type-erasing wrapper like `std::function` may allocate."
+          }
+        ]
+      },
+      {
+        "layout": "myths",
+        "items": [
+          {
+            "myth": "\"`[=]` captures globals and statics too.\"",
+            "truth": "They are never captured. The body refers to the variable itself."
+          },
+          {
+            "myth": "\"Capturing by reference is always faster.\"",
+            "truth": "A small value copied into the closure avoids an indirection and cannot dangle."
+          },
+          {
+            "myth": "\"`[&]` in a returned lambda is fine if I only read.\"",
+            "truth": "Reading through a dangling reference is undefined behaviour too."
+          }
+        ]
+      },
+      {
+        "layout": "takeaway",
+        "hero": "A lambda is an object.<br>Its captures<br>are members.",
+        "lead": "Save this. Follow for a C++ interview puzzle every day."
+      }
+    ]
+  },
+  {
+    "id": "C03-P4",
+    "type": "code_puzzle",
+    "topic_no": 3,
+    "topic_short": "Lambdas",
+    "source": "topic_03 practice Q4",
+    "text": {
+      "hook": "Six lambdas, one loop counter.\nThree capture with [&], three with [=].\nDo they all see the same i?\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "Compiles cleanly with -Wall -Wextra on GCC and Clang.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "lambdas",
+        "moderncpp",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · Captures in a loop",
+        "title": "`[&]` vs `[=]`. What does it print?",
+        "code": "int main() {\n  std::vector<std::function<int()>> ref, val;\n  int i = 0;\n  for (; i < 3; ++i) {\n    ref.push_back([&] { return i; });\n    val.push_back([=] { return i; });\n  }\n  for (auto& f : ref) std::cout << f();\n  std::cout << \" | \";\n  for (auto& f : val) std::cout << f();\n}",
+        "options": [
+          "`333 | 012`",
+          "`012 | 012`",
+          "`333 | 333`",
+          "Undefined behaviour"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "A. `333 | 012`",
+        "verdict_sub": "Same on GCC 11 and Clang 14, no warnings",
+        "bullets": [
+          "All three `[&]` lambdas refer to the **same** variable `i`, which is 3 when they finally run.",
+          "`i` is declared before the loop, so it is still alive: no UB.",
+          "Each `[=]` lambda copied `i` when it was created: 0, 1, 2."
+        ],
+        "wrong": "\"D: UB, `i` is captured by reference\"",
+        "cta": "The twist ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The twist",
+        "title": "Move `i` into the loop header",
+        "code": "for (int i = 0; i < 3; ++i) {\n  ref.push_back([&] { return i; }); // dangles\n  val.push_back([=] { return i; }); // fine\n}\n// i is dead here: every ref() call is UB",
+        "bullets": [
+          "Now the `[&]` lambdas outlive the variable they refer to.",
+          "ASan (GCC 11): `stack-use-after-scope`. Without it, one run printed garbage numbers."
+        ],
+        "takeaway": "Reference captures read at call time. Value captures freeze at creation."
+      }
+    ]
+  },
+  {
+    "id": "C03-P7",
+    "type": "code_puzzle",
+    "topic_no": 3,
+    "topic_short": "Lambdas",
+    "source": "topic_03 practice Q7",
+    "text": {
+      "hook": "[=] copies everything the lambda uses.\nSo this reader snapshots level = 1.\nThe member changes later. Right?\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "A pattern from every callback and getter factory. Built with -std=c++20.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "lambdas",
+        "moderncpp",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · `[=]` in a member (C++20)",
+        "title": "What does `read()` print?",
+        "code": "struct Gauge {\n  int level = 1;\n  auto reader() {\n    return [=] { return level * 10; };\n  }\n};\nint main() {\n  Gauge g;\n  auto read = g.reader();\n  g.level = 7;\n  std::cout << read();\n}",
+        "options": [
+          "10",
+          "Compile error",
+          "70",
+          "Undefined behaviour"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "C. 70",
+        "verdict_sub": "GCC 11 also warns: implicit capture of 'this' via '[=]' is deprecated in C++20 (Clang 14: silent)",
+        "bullets": [
+          "`level` is a member, so the body really uses `this->level`.",
+          "`[=]` captured the **pointer** `this`, not a copy of `level`.",
+          "The value is read at call time, after `g.level = 7`.",
+          "`g` is still alive, so this is well defined. Destroy `g` first and the same call is UB."
+        ],
+        "wrong": "\"A: 10, `[=]` copied `level`\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Say what you want to copy",
+        "code": "auto reader() {\n  return [lv = level] { return lv * 10; };\n}                        // read() == 10\n\n// [*this] (C++17): copies the whole object\n// [=, this] (C++20): explicit, still 70",
+        "bullets": [
+          "Init-capture copies just the one member.",
+          "`[*this]` is safe even if the object dies, but copies all of it."
+        ],
+        "takeaway": "In a member function, `[=]` gives you the object by reference."
+      }
+    ]
+  },
+  {
+    "id": "C03-P5",
+    "type": "code_puzzle",
+    "topic_no": 3,
+    "topic_short": "Lambdas",
+    "source": "topic_03 practice Q5",
+    "text": {
+      "hook": "A counting lambda runs 6 times.\nThen it is called once more.\nWhat number comes out?\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "Same result on GCC 11 and Clang 14.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "lambdas",
+        "moderncpp",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · A stateful lambda",
+        "title": "After 6 calls,<br>what does `counter()` return?",
+        "code": "template <class F>\nvoid runThree(F f) { f(); f(); f(); }\n\nint main() {\n  auto counter = [n = 0]() mutable {\n    return ++n;\n  };\n  runThree(counter);\n  runThree(counter);\n  std::cout << counter() << '\\n';\n}",
+        "options": [
+          "7",
+          "3",
+          "Compile error",
+          "1"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "D. 1",
+        "verdict_sub": "Same on GCC 11 and Clang 14",
+        "bullets": [
+          "`runThree(F f)` takes the closure **by value**: each call counts on a fresh copy starting at `n == 0`.",
+          "The original `counter` is first called on the last line, so it returns 1.",
+          "Same with `std::for_each`, `std::generate` and `std::function`: they all copy the callable."
+        ],
+        "wrong": "\"A: 7, the counter kept counting\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Do not copy the callable",
+        "code": "template <class F>\nvoid runThree(F&& f) { f(); f(); f(); }\n\nrunThree(counter);\nrunThree(counter);\nstd::cout << counter() << '\\n';   // 7",
+        "bullets": [
+          "`F&&` binds to the original closure: no copy.",
+          "Or capture shared state: `[&n]` or a `shared_ptr`.",
+          "`std::for_each` returns its function object, so the final state can be read back."
+        ],
+        "takeaway": "`mutable` state lives in each copy of the closure."
+      }
+    ]
+  },
+  {
+    "id": "C03-P6",
+    "type": "code_puzzle",
+    "topic_no": 3,
+    "topic_short": "Lambdas",
+    "source": "topic_03 practice Q6",
+    "text": {
+      "hook": "\"Add mutable and the lambda can change its copy.\"\nSo this retry counter decrements its captured value.\nDoes it compile?\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "Tried with -std=c++20 on GCC 11 and Clang 14.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "lambdas",
+        "moderncpp",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · `mutable` lambda",
+        "title": "Does this compile?<br>If yes, what does it print?",
+        "code": "int main() {\n  const int retries = 3;\n  auto attempt = [retries]() mutable {\n    --retries;\n    return retries;\n  };\n  std::cout << attempt() << '\\n';\n}",
+        "options": [
+          "Prints 2",
+          "Compile error",
+          "Prints 3",
+          "Prints 2, and `retries` is now 2"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "B. Compile error",
+        "verdict_sub": "GCC 11: \"decrement of read-only variable 'retries'\". Clang 14 rejects it too",
+        "bullets": [
+          "A by-value capture keeps the variable's declared type: the closure member is `const int`.",
+          "`mutable` only removes `const` from `operator()`.",
+          "It cannot remove `const` from a member's own type."
+        ],
+        "wrong": "\"A: prints 2, `mutable` makes the copy writable\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Init-capture a fresh `int`",
+        "code": "const int retries = 3;\nauto attempt = [r = retries]() mutable {\n  --r;                  // r is int\n  return r;\n};\nstd::cout << attempt() << '\\n';   // 2",
+        "bullets": [
+          "Init-capture deduces like `auto`, which drops top-level `const`.",
+          "`retries` itself stays 3: the lambda changes only its own copy."
+        ],
+        "takeaway": "`mutable` cannot unlock a captured `const`."
+      }
+    ]
+  }
+]

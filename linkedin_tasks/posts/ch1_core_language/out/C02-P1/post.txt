@@ -1,0 +1,13 @@
+=== POST TEXT ===
+add(user) should store a copy of the name.
+The tests pass only temporaries. They are green.
+Now a caller passes a named string.
+
+Lock in your answer below, then swipe ➜ to verify.
+
+A generic add() taking T&&. Trace both calls.
+
+#cpp #cplusplus #moderncpp #movesemantics #interviewprep
+
+=== FIRST COMMENT ===
+👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇

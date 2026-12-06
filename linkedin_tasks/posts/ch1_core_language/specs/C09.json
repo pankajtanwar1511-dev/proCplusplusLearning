@@ -1,0 +1,396 @@
+[
+ {
+  "id": "C09-TH",
+  "type": "theory",
+  "topic_no": 9,
+  "topic_short": "Linkage & ODR",
+  "source": "topic_09 theory",
+  "text": {
+   "hook": "\"A `const` global in a header is one shared object.\"\nIt is not: every .cpp that includes it gets its own copy.\n\nWhat the linker actually sees, plus 6 myths. Swipe ➜ and save it.",
+   "body": "Inside:\n1. Translation units and symbols\n2. The three kinds of linkage\n3. Sharing constants and globals\n4. extern \"C\" and templates\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "programming",
+    "softwaredesign",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "cover",
+    "hero": "Linkage & the ODR:<br>the mental model<br>+ 6 myths",
+    "lead": "Translation units, symbols and the rules that decide whether two names are one entity.",
+    "cta": "Swipe ➜"
+   },
+   {
+    "layout": "cards",
+    "kicker": "The core idea",
+    "title": "Compiler: one file. Linker: names.",
+    "cards": [
+     {
+      "label": "Translation unit",
+      "text": "One `.cpp` after preprocessing, headers pasted in. One TU, one object file."
+     },
+     {
+      "label": "Declaration vs definition",
+      "text": "`int area(int);` names it. A body, or a variable with storage, creates it."
+     },
+     {
+      "label": "The linker",
+      "text": "Joins object files by **symbol** (mangled in C++): defined here, or needed from elsewhere."
+     }
+    ],
+    "takeaway": "Linkage: is the same name in two TUs the same entity? ODR: how many definitions may it have?"
+   },
+   {
+    "layout": "table",
+    "kicker": "Linkage",
+    "title": "Who can see a name?",
+    "header": [
+     "Linkage",
+     "You get it from"
+    ],
+    "rows": [
+     [
+      "External: one entity in all TUs",
+      "namespace-scope functions, non-const globals, `inline` variables, `extern`"
+     ],
+     [
+      "Internal: private to one TU",
+      "unnamed namespace, namespace-scope `const` / `constexpr`"
+     ],
+     [
+      "None: its own scope only",
+      "locals, parameters, local classes"
+     ],
+     [
+      "Module (C++20)",
+      "non-exported names in a module"
+     ]
+    ],
+    "takeaway": "`nm -C file.o`: uppercase (`T`, `D`, `W`, `u`) = global, lowercase (`t`, `d`, `r`) = local, `U` = needed from elsewhere."
+   },
+   {
+    "layout": "table",
+    "kicker": "Constants and globals",
+    "title": "One object, or one per TU?",
+    "header": [
+     "Spelling",
+     "Result"
+    ],
+    "rows": [
+     [
+      "`const int limit = 5;` in a header",
+      "one copy per TU, `&limit` differs"
+     ],
+     [
+      "`inline constexpr int limit = 5;` (C++17)",
+      "one object, same address everywhere"
+     ],
+     [
+      "`extern int total;` in a header",
+      "declaration only, no storage"
+     ],
+     [
+      "`int total = 0;` in one .cpp",
+      "the definition, with storage"
+     ]
+    ],
+    "takeaway": "C++17 `inline` variables: header-only globals and static members without a .cpp line."
+   },
+   {
+    "layout": "cards",
+    "kicker": "Two linkage tools",
+    "title": "`extern \"C\"` and `extern template`",
+    "cards": [
+     {
+      "label": "extern \"C\"",
+      "text": "No mangling: `add_c`, not `_Z7add_cppii`. So no overloading. The body is still C++: keep exceptions inside."
+     },
+     {
+      "label": "Explicit instantiation",
+      "text": "`template double total<double>(...);` in one .cpp generates the code once."
+     },
+     {
+      "label": "extern template",
+      "text": "In the header: other TUs reference that one copy instead of instantiating it. Faster builds."
+     }
+    ]
+   },
+   {
+    "layout": "checklist",
+    "kicker": "Tooling",
+    "title": "Seeing what the linker sees",
+    "items": [
+     "`nm -C` / `objdump -t`: which TU defines what, with which linkage",
+     "GCC `-flto -Wodr`: a class or enum defined differently in two TUs",
+     "ASan `detect_odr_violation`: one global defined in several shared libraries",
+     "ASan `check_initialization_order=1`: a global read before it is initialized"
+    ],
+    "takeaway": "Prevention beats detection: file-local helpers, functions **and types**, go in an unnamed namespace."
+   },
+   {
+    "layout": "statement",
+    "kicker": "C++20 modules",
+    "hero": "Modules export names,<br>not text.",
+    "lead": "A module interface is compiled once, exports only what it marks `export`, and macros do not leak. Most include-order surprises disappear."
+   },
+   {
+    "layout": "myths",
+    "items": [
+     {
+      "myth": "\"A `const` global in a header is one shared object.\"",
+      "truth": "Internal linkage: one copy per TU, different addresses. Use `inline constexpr` (C++17)."
+     },
+     {
+      "myth": "\"`extern template` alone gives you one shared copy.\"",
+      "truth": "It only promises the code exists elsewhere. Without an explicit instantiation in one .cpp, the link fails."
+     },
+     {
+      "myth": "\"An `inline` variable is replaced by its value.\"",
+      "truth": "`inline` on a variable is about definitions: one object for the whole program."
+     }
+    ]
+   },
+   {
+    "layout": "myths",
+    "items": [
+     {
+      "myth": "\"`extern \"C\"` means the function is compiled as C.\"",
+      "truth": "It changes language linkage and name mangling. The body is still C++."
+     },
+     {
+      "myth": "\"`constinit` makes globals initialize in the right order.\"",
+      "truth": "It only enforces constant initialization. It cannot order dynamic initialization."
+     },
+     {
+      "myth": "\"`constinit static int x = 0;` in a class works like `inline static`.\"",
+      "truth": "It does not compile. Write `inline static constinit int x = 0;` (C++20)."
+     }
+    ]
+   },
+   {
+    "layout": "takeaway",
+    "hero": "Linkage: same name,<br>same entity?<br>ODR: how many definitions?",
+    "lead": "Save this. Follow for a C++ interview puzzle every day."
+   }
+  ]
+ },
+ {
+  "id": "C09-P4",
+  "type": "code_puzzle",
+  "topic_no": 9,
+  "topic_short": "Linkage & ODR",
+  "source": "topic_09 practice Q4",
+  "text": {
+   "hook": "A tiny ID generator lives in a shared header.\nTwo .cpp files call it. Every ID is unique. Right?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "A function-local `static` counter, called from two files.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "programming",
+    "softwaredesign",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "puzzle",
+    "kicker": "Puzzle · Headers",
+    "title": "`g++ a.cpp main.cpp` prints?",
+    "code": "// ids.h\nstatic int next_id() {\n  static int count = 0; return ++count;\n}\n// a.cpp (includes ids.h)\nint from_a() { return next_id(); }\n// main.cpp (includes ids.h)\nint from_a();\nint main() {\n  int x = next_id(), y = from_a();\n  int z = next_id();\n  std::cout << x << ' ' << y << ' ' << z;\n}",
+    "options": [
+     "1 2 3",
+     "Link error",
+     "1 1 2",
+     "1 2 2"
+    ],
+    "cta": "Work it out, then swipe ➜"
+   },
+   {
+    "layout": "answer",
+    "verdict": "C. `1 1 2`",
+    "verdict_sub": "GCC 11 and Clang 14, -O0 and -O2: same output",
+    "bullets": [
+     "`static` at namespace scope = internal linkage: each TU gets its **own** `next_id`.",
+     "Two functions, so two function-local `count` variables.",
+     "`x` and `z` use `main.cpp`'s counter (1, 2). `y` uses `a.cpp`'s (1).",
+     "No clash, so it links fine. The bug is silent duplicated state."
+    ],
+    "wrong": "\"A: one function, one counter\"",
+    "cta": "The fix ➜"
+   },
+   {
+    "layout": "code",
+    "kicker": "The fix",
+    "title": "`inline`: one function, one counter",
+    "code": "// ids.h\ninline int next_id() {\n  static int count = 0;\n  return ++count;\n}\n// prints 1 2 3",
+    "tip": "`nm -C` then shows one shared `next_id()::count` (`u`, a GNU unique symbol) instead of a local copy per TU.",
+    "takeaway": "`static` in a header duplicates code and state per TU. `inline` shares them."
+   }
+  ]
+ },
+ {
+  "id": "C09-P3",
+  "type": "code_puzzle",
+  "topic_no": 9,
+  "topic_short": "Linkage & ODR",
+  "source": "topic_09 practice Q3",
+  "text": {
+   "hook": "A one-line helper in a header.\n`#pragma once` at the top, so it is safe to include anywhere. Right?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Two .cpp files, one header, one tiny function.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "programming",
+    "softwaredesign",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "puzzle",
+    "kicker": "Puzzle · Include guards",
+    "title": "Build both files. What happens?",
+    "code": "// util.h\n#pragma once\nint square(int x) { return x * x; }\n// a.cpp\n#include \"util.h\"\nint area_a() { return square(3); }\n// main.cpp\n#include \"util.h\"\nint area_a();\nint main() {\n  std::cout << area_a() + square(2);\n}",
+    "options": [
+     "Link error: duplicate",
+     "Prints 13",
+     "Compile error",
+     "Link error: missing"
+    ],
+    "cta": "Work it out, then swipe ➜"
+   },
+   {
+    "layout": "answer",
+    "verdict": "A. Link error: multiple definition",
+    "verdict_sub": "GCC 11 and Clang 14: \"multiple definition of `square(int)`; first defined here\"",
+    "bullets": [
+     "`#pragma once` stops one TU from seeing the header twice. Nothing more.",
+     "`a.cpp` and `main.cpp` each compile a strong, external `square`.",
+     "A non-inline function needs **exactly one** definition in the program.",
+     "Each file compiles fine alone: the linker reports it."
+    ],
+    "wrong": "\"B: #pragma once makes it included only once\"",
+    "cta": "The fix ➜"
+   },
+   {
+    "layout": "code",
+    "kicker": "The fix",
+    "title": "`inline`, or declare here and define once",
+    "code": "// util.h: header-only\ninline int square(int x) { return x * x; }\n// prints 13\n\n// or: util.h declares, util.cpp defines\nint square(int x);",
+    "tip": "`static` would also link, but gives every TU its own copy.",
+    "takeaway": "Include guards work within one TU. Across TUs, use `inline` or a single definition."
+   }
+  ]
+ },
+ {
+  "id": "C09-P2",
+  "type": "code_puzzle",
+  "topic_no": 9,
+  "topic_short": "Linkage & ODR",
+  "source": "topic_09 practice Q2",
+  "text": {
+   "hook": "Two .cpp files each define `inline int version()`.\nOne returns 1, the other returns 2.\nWhat does the program print?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Built twice: once at -O0, once at -O2. Same source.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "programming",
+    "softwaredesign",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "puzzle",
+    "kicker": "Puzzle · inline · GCC 11, x86-64",
+    "title": "`-O0`, then `-O2`: what prints?",
+    "code": "// a.cpp\ninline int version() { return 1; }\nint from_a() { return version(); }\n// b.cpp\ninline int version() { return 2; }\nint from_b() { return version(); }\n// main.cpp\nint from_a(), from_b();\nint main() {\n  std::cout << from_a() << from_b();\n}",
+    "options": [
+     "Link error",
+     "12 at both",
+     "11 at both",
+     "Depends on the build"
+    ],
+    "cta": "Work it out, then swipe ➜"
+   },
+   {
+    "layout": "answer",
+    "verdict": "D. Depends on the build: an ODR violation",
+    "verdict_sub": "Ill-formed, no diagnostic required. GCC 11 / Clang 14, x86-64: `-O0` printed `11` (`22` if b.cpp links first), `-O2` printed `12`",
+    "bullets": [
+     "`inline` allows a definition per TU, but all must be **identical**.",
+     "Each TU emits a weak `version()`. The linker keeps one, unchecked.",
+     "`-O0`: no inlining, both call the survivor. Link order picks it.",
+     "`-O2`: each TU inlines its own body. GCC `-flto -Wodr`: silent."
+    ],
+    "wrong": "\"A: the linker rejects two definitions\"",
+    "cta": "The fix ➜"
+   },
+   {
+    "layout": "code",
+    "kicker": "The fix",
+    "title": "One definition, in one header",
+    "code": "// version.h\ninline int version() { return 2; }\n\n// file-local helper? make it private:\nnamespace {\nint version() { return 1; }\n}",
+    "tip": "Same trap: a macro or `#ifdef` that changes an inline function or class between TUs.",
+    "takeaway": "Differing inline definitions link silently. The result follows inlining and link order."
+   }
+  ]
+ },
+ {
+  "id": "C09-P10",
+  "type": "code_puzzle",
+  "topic_no": 9,
+  "topic_short": "Linkage & ODR",
+  "source": "topic_09 practice Q10",
+  "text": {
+   "hook": "\"It is a char string, so `extern char*`.\"\nTwo files, built with `-Wall -Wextra`, zero compiler warnings.\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "A global defined in one file, declared by hand in another.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "programming",
+    "softwaredesign",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "puzzle",
+    "kicker": "Puzzle · extern",
+    "title": "`-Wall -Wextra`: what happens?",
+    "code": "// name.cpp\nchar device_name[] = \"sensor-7\";\n\n// main.cpp\nextern char* device_name;\nint main() {\n  std::cout << device_name << '\\n';\n}",
+    "options": [
+     "Prints sensor-7",
+     "Undefined behaviour",
+     "Link error",
+     "Compile error"
+    ],
+    "cta": "Work it out, then swipe ➜"
+   },
+   {
+    "layout": "answer",
+    "verdict": "B. Undefined behaviour, typically a crash",
+    "verdict_sub": "GCC 11 and Clang 14, -O0 and -O2: links without a warning, then segmentation fault",
+    "bullets": [
+     "The definition is 9 `char`s. The declaration says \"a pointer is stored here\".",
+     "`main` reads the bytes `\"sensor-7\"` as an address and dereferences it.",
+     "A variable's symbol carries no type: both files just say `device_name`.",
+     "Only whole-program tools see it: `-O2 -flto` warned `[-Wodr]`."
+    ],
+    "wrong": "\"C: the linker checks the types\"",
+    "cta": "The fix ➜"
+   },
+   {
+    "layout": "code",
+    "kicker": "The fix",
+    "title": "Declare once, in a header both files include",
+    "code": "// device.h\nextern char device_name[];\n\n// name.cpp\n#include \"device.h\"\nchar device_name[] = \"sensor-7\";\n\n// main.cpp: #include \"device.h\"",
+    "tip": "Now a mismatch is a compile error in name.cpp. GCC: \"conflicting declaration 'char device_name []'\".",
+    "takeaway": "The linker matches names, not types. Write every `extern` once, in a header the defining file includes too."
+   }
+  ]
+ }
+]

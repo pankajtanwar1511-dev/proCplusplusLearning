@@ -1,0 +1,13 @@
+=== POST TEXT ===
+Broadcast one message to 3 inboxes.
+Once with a named string, once with a temporary.
+What lands in the 6 inboxes?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+std::forward<T> is spelled correctly. Trace both calls.
+
+#cpp #cplusplus #moderncpp #movesemantics #interviewprep
+
+=== FIRST COMMENT ===
+👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇

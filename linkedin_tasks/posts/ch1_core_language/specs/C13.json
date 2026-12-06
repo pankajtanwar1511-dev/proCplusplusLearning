@@ -1,0 +1,408 @@
+[
+  {
+    "id": "C13-TH",
+    "type": "theory",
+    "topic_no": 13,
+    "topic_short": "SOLID",
+    "source": "topic_13 theory",
+    "text": {
+      "hook": "\"SOLID means more classes and an interface for everything.\"\nIt does not.\n\nWhat each letter means for a C++ header, plus 6 myths that fail interviews. Swipe ➜ and save it.",
+      "body": "Inside:\n1. SOLID in five lines\n2. SRP: split by reason to change\n3. OCP: virtual vs std::variant\n4. ISP and DIP in C++ terms\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "softwaredesign",
+        "oop",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "cover",
+        "hero": "SOLID in C++:<br>beyond the slogans<br>+ 6 myths",
+        "lead": "Five rules for managing dependencies and change, and what each one costs in C++.",
+        "cta": "Swipe ➜"
+      },
+      {
+        "layout": "checklist",
+        "kicker": "The core idea",
+        "title": "Five rules about change",
+        "items": [
+          "**S**ingle Responsibility: one reason to change",
+          "**O**pen/Closed: add behaviour by adding code, not editing it",
+          "**L**iskov: a derived object honours the base contract",
+          "**I**nterface Segregation: depend only on what you use",
+          "**D**ependency Inversion: policy and details both depend on abstractions"
+        ],
+        "takeaway": "Each rule has a cost side in C++: virtual calls, heap objects, compile time, more files. Name both sides."
+      },
+      {
+        "layout": "cards",
+        "kicker": "SRP",
+        "title": "One reason to change, not one method",
+        "cards": [
+          {
+            "label": "ReportBuilder",
+            "text": "Changes when the **content** rules change."
+          },
+          {
+            "label": "TextFormatter",
+            "text": "Changes when the **layout** changes."
+          },
+          {
+            "label": "ConsoleOutput",
+            "text": "Changes when the **destination** changes."
+          }
+        ],
+        "takeaway": "A thin coordinator wires them. Over-splitting into classes that always change together costs just as much."
+      },
+      {
+        "layout": "table",
+        "kicker": "OCP",
+        "title": "Which axis stays open?",
+        "header": [
+          "Mechanism",
+          "Easy to add"
+        ],
+        "rows": [
+          [
+            "Virtual functions",
+            "new types; new operations touch every class"
+          ],
+          [
+            "`std::variant` + `std::visit`",
+            "new operations; new types edit the variant"
+          ],
+          [
+            "Templates / concepts",
+            "both: any type with the operations, any new function template"
+          ],
+          [
+            "Registry `map<key, creator>`",
+            "new types by registering a creator"
+          ]
+        ],
+        "takeaway": "Make open the axis you expect to change. A `switch` over a truly fixed `enum class` is fine: `-Wswitch` flags missing cases."
+      },
+      {
+        "layout": "cards",
+        "kicker": "ISP",
+        "title": "Ask for the smallest interface",
+        "cards": [
+          {
+            "label": "Role interfaces",
+            "text": "`Readable`, `Writable` instead of one fat `Stream`. A read-only `Keyboard` writes no stubs."
+          },
+          {
+            "label": "C++20 concept",
+            "text": "`requires(T t) { t.read(); }` checks exactly what the template calls."
+          },
+          {
+            "label": "Do not over-split",
+            "text": "One interface per method hides which operations belong together."
+          }
+        ],
+        "takeaway": "A fat interface forces stub overrides, and those stubs break callers at run time."
+      },
+      {
+        "layout": "table",
+        "kicker": "DIP vs dependency injection",
+        "title": "DIP is the rule, DI is the technique",
+        "header": [
+          "Injection style",
+          "Use when"
+        ],
+        "rows": [
+          [
+            "`std::unique_ptr<I>` ctor parameter",
+            "the object owns it; type chosen at run time"
+          ],
+          [
+            "Template parameter + concept",
+            "hot path, zero run-time overhead"
+          ],
+          [
+            "`std::function<R(Args...)>`",
+            "the dependency is one operation (a clock)"
+          ],
+          [
+            "`std::shared_ptr<I>`",
+            "ownership is genuinely shared"
+          ]
+        ],
+        "takeaway": "The abstraction is shaped by the high-level policy. One place (often `main`) creates and wires the concrete objects."
+      },
+      {
+        "layout": "cards",
+        "kicker": "Class design",
+        "title": "Three tools, three costs",
+        "cards": [
+          {
+            "label": "Composition",
+            "text": "`Stack : public std::vector<int>` exposes `insert`, `erase`, `[]` and a non-virtual dtor. Hold the vector as a member."
+          },
+          {
+            "label": "Pimpl",
+            "text": "Compile firewall + stable ABI. Costs a heap allocation, an indirection, no inlining."
+          },
+          {
+            "label": "Law of Demeter",
+            "text": "`order.shipping_city()`, not `order.customer().address().city()`."
+          }
+        ]
+      },
+      {
+        "layout": "myths",
+        "items": [
+          {
+            "myth": "\"SRP means one method per class.\"",
+            "truth": "One reason to change. A cohesive class can have many methods."
+          },
+          {
+            "myth": "\"OCP means never edit existing code.\"",
+            "truth": "The expected kind of extension needs no edits. Bug fixes and refactoring still change code."
+          },
+          {
+            "myth": "\"Throwing `not_supported` from an override is fine.\"",
+            "truth": "It strengthens the precondition: an LSP violation that signals a wrong hierarchy or a fat interface."
+          }
+        ]
+      },
+      {
+        "layout": "myths",
+        "items": [
+          {
+            "myth": "\"DIP means an interface for every class.\"",
+            "truth": "Only at boundaries where the implementation varies or must be faked in tests."
+          },
+          {
+            "myth": "\"A `const` member of a pimpl class cannot change state.\"",
+            "truth": "Constness does not propagate through the pointer. Use const accessors."
+          },
+          {
+            "myth": "\"Abstractions are free in C++.\"",
+            "truth": "Templates cost compile time; virtual interfaces cost inlining and usually a heap object."
+          }
+        ]
+      },
+      {
+        "layout": "takeaway",
+        "hero": "SOLID manages change,<br>not class count.",
+        "lead": "Save this. Follow for a C++ interview puzzle every day."
+      }
+    ]
+  },
+  {
+    "id": "C13-P1",
+    "type": "code_puzzle",
+    "topic_no": 13,
+    "topic_short": "SOLID",
+    "source": "topic_13 practice Q1",
+    "text": {
+      "hook": "Every square is a rectangle. Geometry says so.\nresize() sets width 5, height 4 and expects area 20. Now pass it a Square.\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "One base class, one derived class, one function that trusts the base.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "oop",
+        "softwaredesign",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · Liskov",
+        "title": "What does it print?",
+        "code": "struct Rect { int w = 0, h = 0;\n  virtual void set_w(int x) { w = x; }\n  virtual void set_h(int x) { h = x; } };\nstruct Square : Rect {\n  void set_w(int x) override { w = h = x; }\n  void set_h(int x) override { w = h = x; } };\nvoid resize(Rect& r) {   // expects area 20\n  r.set_w(5); r.set_h(4);\n  std::cout << r.w * r.h << ' ';\n}\nint main() { Rect r; Square s;\n             resize(r); resize(s); }",
+        "options": [
+          "20 20",
+          "20 25",
+          "20 16",
+          "Compile error"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "C. `20 16`",
+        "verdict_sub": "Same on GCC 11 and Clang 14, no warnings",
+        "bullets": [
+          "`Rect` implies a contract: `set_w` changes only the width.",
+          "`Square` keeps its own invariant (equal sides) by breaking it: `set_h(4)` also sets `w = 4`.",
+          "Code written against `Rect&` gets 16 instead of 20, with no error: a Liskov violation.",
+          "The compiler checks signatures. LSP is about behaviour, which it cannot check."
+        ],
+        "wrong": "\"A: a square is a rectangle, so it works\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Siblings, not parent and child",
+        "code": "struct Shape { virtual ~Shape() = default;\n  virtual int area() const = 0; };\nstruct Rect : Shape {\n  int w, h;\n  int area() const override { return w * h; }\n};\nstruct Square : Shape {\n  int s;\n  int area() const override { return s * s; }\n};",
+        "takeaway": "Siblings under `Shape`, or immutable values. Inheritance means \"substitutable for\", not \"is-a in geometry\"."
+      }
+    ]
+  },
+  {
+    "id": "C13-P5",
+    "type": "code_puzzle",
+    "topic_no": 13,
+    "topic_short": "SOLID",
+    "source": "topic_13 practice Q5",
+    "text": {
+      "hook": "Textbook dependency injection: the logger comes in by const reference.\nThe caller passes a temporary. It compiles cleanly.\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "const& extends the lifetime of a temporary. Does that rule apply here?",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "softwaredesign",
+        "oop",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · Injected reference",
+        "title": "What does `s.run()` print?",
+        "code": "struct Logger { std::string prefix;\n  void log(const char* m) const\n  { std::cout << prefix << m << '\\n'; } };\nstruct Service {\n  const Logger& log_;\n  Service(const Logger& l) : log_(l) {}\n  void run() const { log_.log(\"running\"); }\n};\nint main() {\n  Service s(Logger{\"[long service tag] \"});\n  s.run();\n}",
+        "options": [
+          "[long service tag] running",
+          "running (empty prefix)",
+          "Compile error",
+          "Undefined behaviour"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "D. Undefined behaviour: `log_` dangles",
+        "verdict_sub": "ASan (GCC 11, Clang 14): heap-use-after-free. Plain builds printed garbage bytes",
+        "bullets": [
+          "`Logger{...}` binds to the ctor parameter and dies at the end of the full expression: the declaration of `s`.",
+          "Lifetime extension does not pass through a function parameter: `log_` is bound to `l`, not to the temporary, so it extends nothing.",
+          "`s.run()` reads a destroyed string."
+        ],
+        "wrong": "\"A: const& keeps the temporary alive\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Reject temporaries at compile time",
+        "code": "struct Service {\n  const Logger& log_;\n  Service(const Logger& l) : log_(l) {}\n  Service(Logger&&) = delete;\n  void run() const { log_.log(\"running\"); }\n};\nLogger logger{\"[long service tag] \"};\nService s(logger);        // OK, outlives s\nService bad(Logger{\"x\"}); // error: deleted",
+        "tip": "Other options: take a non-const `Logger&`, or own the dependency (`unique_ptr` or by value).",
+        "takeaway": "A constructor that stores a reference must say who keeps the object alive."
+      }
+    ]
+  },
+  {
+    "id": "C13-P2",
+    "type": "code_puzzle",
+    "topic_no": 13,
+    "topic_short": "SOLID",
+    "source": "topic_13 practice Q2",
+    "text": {
+      "hook": "CountingList counts every item ever added.\n4 items go in. One add(), one add_all().\nThe count should be 4. Is it?\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "No compiler or sanitizer will flag a single line of this.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "oop",
+        "softwaredesign",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · Inheriting code",
+        "title": "What does it print?",
+        "code": "struct List { int items = 0;\n  virtual void add(int) { ++items; }\n  virtual void add_all(std::vector<int> xs)\n    { for (int x : xs) add(x); } };\nstruct Counting : List { int added = 0;\n  void add(int x) override\n    { ++added; List::add(x); }\n  void add_all(std::vector<int> xs) override\n    { added += xs.size(); List::add_all(xs); }\n};\nint main() { Counting l; l.add(1);\n  l.add_all({2, 3, 4});\n  std::cout << l.items << ' ' << l.added; }",
+        "options": [
+          "4 7",
+          "4 4",
+          "7 7",
+          "4 3"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "A. `4 7`",
+        "verdict_sub": "Same on GCC 11 and Clang 14, no warnings",
+        "bullets": [
+          "`add(1)`: one item, `added == 1`.",
+          "`add_all({2,3,4})` adds 3, then calls `List::add_all`, which calls `add(x)`. `add` is virtual, so each call comes back to `Counting::add` and counts again: 1 + 3 + 3 = 7.",
+          "The derived class depends on a base **implementation detail**: that `add_all` is written in terms of `add`.",
+          "If the base later stops calling `add` inside `add_all`, the count silently becomes 4. The derived class breaks or heals on base edits it cannot see: the fragile base class problem."
+        ],
+        "wrong": "\"B: each override counts its own items\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Wrap it, do not inherit it",
+        "code": "struct Counting {          // HAS-A, not IS-A\n  List list;\n  int added = 0;\n  void add(int x) { ++added; list.add(x); }\n  void add_all(std::vector<int> xs) {\n    added += xs.size();\n    list.add_all(xs);      // List::add only\n  }\n};  // items 4, added 4",
+        "tip": "If you must inherit: the base calls only non-virtual helpers internally, or documents which virtuals it calls.",
+        "takeaway": "Inheriting implementation couples you to the base's internal call graph."
+      }
+    ]
+  },
+  {
+    "id": "C13-P4",
+    "type": "code_puzzle",
+    "topic_no": 13,
+    "topic_short": "SOLID",
+    "source": "topic_13 practice Q4",
+    "text": {
+      "hook": "Dependency inversion, done by the book:\nCar depends on the Engine abstraction, not on Electric.\nDoes it start?\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "Engine is a pure interface. Car stores one as a member.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "softwaredesign",
+        "oop",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · Depend on abstractions",
+        "title": "What happens?",
+        "code": "struct Engine {\n  virtual ~Engine() = default;\n  virtual void start() = 0;\n};\nstruct Electric : Engine { void start()\n  override { std::cout << \"silent\\n\"; } };\nstruct Car {\n  Engine engine_;\n  Car(const Engine& e) : engine_(e) {}\n  void start() { engine_.start(); }\n};\nint main() { Electric e; Car(e).start(); }",
+        "options": [
+          "Prints silent",
+          "Compile error",
+          "Prints nothing: sliced",
+          "Pure virtual call at run time"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "B. Compile error",
+        "verdict_sub": "GCC 11: cannot declare field 'Car::engine_' to be of abstract type 'Engine'. Clang 14: same error",
+        "bullets": [
+          "A by-value member is a complete object, and an abstract class cannot be instantiated.",
+          "If `Engine` were concrete, it would compile and be wrong: `engine_(e)` copies only the `Engine` part (slicing), and `start()` never reaches `Electric`.",
+          "Depending on an abstraction needs indirection."
+        ],
+        "wrong": "\"C: it compiles and slices\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Own the abstraction through a pointer",
+        "code": "class Car {\n  std::unique_ptr<Engine> engine_;\npublic:\n  explicit Car(std::unique_ptr<Engine> e)\n    : engine_(std::move(e)) {}\n  void start() { engine_->start(); }\n};\n\nCar c(std::make_unique<Electric>());\nc.start();                // silent",
+        "tip": "Also valid: `Engine&` (caller owns it) or a template parameter.",
+        "takeaway": "DIP in C++: hold the abstraction by `unique_ptr`, reference or template, never by value."
+      }
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+=== POST TEXT ===
+reset() takes no arguments. reset(int) takes one.
+s.reset() can only mean one of them. Right?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+Two base classes, two functions with the same name, one obvious call.
+
+#cpp #cplusplus #oop #softwaredesign #interviewprep
+
+=== FIRST COMMENT ===
+Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇

@@ -1,0 +1,19 @@
+=== POST TEXT ===
+"A C++ object is just its fields, in order."
+Add one virtual function or a second base and that stops being true.
+
+The object layout mental model, plus 6 myths. Swipe ➜ and save it.
+
+Inside:
+1. Subobjects and where base pointers point
+2. Real sizes on x86-64
+3. Thunks, step by step
+4. What virtual inheritance costs
+5. Six myths, busted (slides 8-9)
+
+Which myth did you believe? Comment the slide number.
+
+#cpp #cplusplus #oop #softwaredesign #interviewprep
+
+=== FIRST COMMENT ===
+The myth busters are near the end ➜ Which one did you believe before reading? Reply below 👇

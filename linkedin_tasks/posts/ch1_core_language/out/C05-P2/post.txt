@@ -1,0 +1,13 @@
+=== POST TEXT ===
+The base says scale = 1.
+The override says scale = 2.
+The call goes through a Shape reference. Which one wins?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+One object, two calls, two default values.
+
+#cpp #cplusplus #oop #softwaredesign #interviewprep
+
+=== FIRST COMMENT ===
+👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇

@@ -1,0 +1,19 @@
+=== POST TEXT ===
+"A C-style cast is just a shorter static_cast."
+It is not. It silently falls back to const_cast and reinterpret_cast.
+
+The 4 casts and the conversions C++ does for you, plus 6 myths. Swipe ➜ and save it.
+
+Inside:
+1. One intent per named cast
+2. How dynamic_cast fails
+3. typeid: exact type vs is-a
+4. Type punning done right
+5. Six myths, busted (slides 8-9)
+
+Which myth did you believe? Comment the slide number.
+
+#cpp #cplusplus #moderncpp #programming #interviewprep
+
+=== FIRST COMMENT ===
+Which slide was new to you? Comment the number 👇 and save the post for your interview prep.

@@ -1,0 +1,13 @@
+=== POST TEXT ===
+Four overloads: int, double, bool, std::string.
+You call put("hello").
+The string overload is right there. Which one runs?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+Five calls, five overload resolutions. Every one follows the same ranking.
+
+#cpp #cplusplus #moderncpp #programming #interviewprep
+
+=== FIRST COMMENT ===
+Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇

@@ -1,0 +1,13 @@
+=== POST TEXT ===
+A timer API demands a noexcept callback.
+You pass a plain function that never throws.
+C++17. Does it compile?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+One callback, one alias, one call.
+
+#cpp #cplusplus #exceptions #moderncpp #interviewprep
+
+=== FIRST COMMENT ===
+👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇

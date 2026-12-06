@@ -1,0 +1,13 @@
+=== POST TEXT ===
+Timer t(); reads like "make a Timer with no arguments".
+Then t.start();
+Does it compile?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+Two lines in main. Read them like the compiler does.
+
+#cpp #cplusplus #moderncpp #cpp20 #interviewprep
+
+=== FIRST COMMENT ===
+👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇

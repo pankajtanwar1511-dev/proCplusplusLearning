@@ -1,0 +1,19 @@
+=== POST TEXT ===
+"I used five design patterns in this module."
+That is not the answer interviewers want.
+
+Classic patterns in modern C++, plus 6 myths that fail interviews. Swipe ➜ and save it.
+
+Inside:
+1. What every pattern answer must cover
+2. Strategy three ways
+3. What a factory returns
+4. Observer without dangling pointers
+5. Six myths, busted (slides 8-9)
+
+Which myth did you believe? Comment the slide number.
+
+#cpp #cplusplus #designpatterns #softwaredesign #interviewprep
+
+=== FIRST COMMENT ===
+📌 Save this for your next C++ interview. Which myth did you believe? Comment the slide number 👇

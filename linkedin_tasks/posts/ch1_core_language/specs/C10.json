@@ -1,0 +1,406 @@
+[
+  {
+    "id": "C10-TH",
+    "type": "theory",
+    "topic_no": 10,
+    "topic_short": "Undefined Behaviour",
+    "source": "topic_10 theory",
+    "text": {
+      "hook": "\"Undefined behaviour just means it might crash.\"\nNo. It means the compiler may assume it never happens.\n\nThe mental model, the tools, and 6 myths that fail interviews. Swipe ➜ and save it.",
+      "body": "Inside:\n1. What the optimizer assumes\n2. UB vs unspecified vs implementation-defined\n3. The null check that disappears\n4. Sanitizers: what each one catches\n5. Cheap defences and core dumps\n6. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "debugging",
+        "programming",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "cover",
+        "hero": "Undefined behaviour:<br>the mental model<br>+ 6 myths",
+        "lead": "What the optimizer assumes, and the tools that catch UB before your users do.",
+        "cta": "Swipe ➜"
+      },
+      {
+        "layout": "statement",
+        "kicker": "The core idea",
+        "hero": "The compiler assumes<br>UB never happens.",
+        "lead": "It does not detect UB and punish it. It draws conclusions from \"this cannot happen\". And the standard places no requirements on the whole run, not even on the lines before the UB."
+      },
+      {
+        "layout": "table",
+        "kicker": "Know the categories",
+        "title": "\"The standard does not say exactly\"",
+        "header": [
+          "Kind",
+          "Meaning"
+        ],
+        "rows": [
+          [
+            "Undefined",
+            "No requirements at all: out-of-bounds access, null dereference, data race"
+          ],
+          [
+            "Unspecified",
+            "One of several valid outcomes, not documented. The program stays valid"
+          ],
+          [
+            "Implementation-defined",
+            "Like unspecified, but documented: `sizeof(int)`, signedness of `char`"
+          ],
+          [
+            "Erroneous (C++26)",
+            "Reading an uninitialized local: wrong, but no longer UB"
+          ]
+        ],
+        "takeaway": "Only UB lets the optimizer delete code. Unspecified behaviour is a portability bug, not UB."
+      },
+      {
+        "layout": "code",
+        "kicker": "Exhibit A",
+        "title": "The null check that disappears",
+        "code": "int get_id(Widget* w) {\n  int id = w->id;      // dereference first\n  if (w == nullptr)    // check afterwards\n    return -1;\n  return id;\n}\n// GCC 11 -O2: movl (%rdi), %eax ; ret",
+        "bullets": [
+          "The dereference tells GCC `w` is not null, so the `if` is dead code.",
+          "Clang 14 -O2 kept the check: deleting it is allowed, not required."
+        ],
+        "takeaway": "Check before the first use."
+      },
+      {
+        "layout": "table",
+        "kicker": "More of the same",
+        "title": "Three observed surprises",
+        "header": [
+          "UB",
+          "What happened"
+        ],
+        "rows": [
+          [
+            "Shift by 32 on a 32-bit `unsigned`",
+            "Mask helper `(1u << bits) - 1` returned 0 (GCC 11, x86-64)"
+          ],
+          [
+            "Missing `return` for one input",
+            "`sign(0)` at -O2: SIGSEGV (GCC 11 and Clang 14)"
+          ],
+          [
+            "Endless loop with no side effects",
+            "-O2 replaced it by its only exit, `return true` (GCC 11 and Clang 14)"
+          ]
+        ],
+        "takeaway": "One possible result each, not a rule. Make missing returns an error: `-Werror=return-type`."
+      },
+      {
+        "layout": "table",
+        "kicker": "Sanitizers",
+        "title": "What each one catches",
+        "header": [
+          "Tool",
+          "Catches"
+        ],
+        "rows": [
+          [
+            "ASan (`address`)",
+            "Heap, stack, global overflows, use after free or scope, leaks (LSan)"
+          ],
+          [
+            "UBSan (`undefined`)",
+            "Bad shifts, null, misalignment, array bounds, missing `return`"
+          ],
+          [
+            "MSan (Clang only)",
+            "Branching on uninitialized values"
+          ],
+          [
+            "TSan (`thread`)",
+            "Data races. Cannot be combined with ASan: separate CI job"
+          ]
+        ],
+        "takeaway": "`-fsanitize=address,undefined` is the standard CI pair. It only sees executed paths: a test multiplier, not a proof."
+      },
+      {
+        "layout": "checklist",
+        "kicker": "Beyond sanitizers",
+        "title": "Cheap defences and post-mortems",
+        "items": [
+          "`-D_GLIBCXX_ASSERTIONS`: bounds checks in `operator[]`, `front()`, `optional`. ABI compatible",
+          "Build CI at `-O2` too: some GCC warnings only run inside optimizer passes",
+          "`assert(load_config());` vanishes with `-DNDEBUG`: debug `loaded=42`, release `loaded=0`",
+          "Core dumps: `ulimit -c unlimited`, then check `core_pattern`",
+          "`gdb ./app core`, then `bt`, `frame 2`, `info locals`"
+        ]
+      },
+      {
+        "layout": "myths",
+        "items": [
+          {
+            "myth": "\"UB means the program crashes.\"",
+            "truth": "It usually means it silently does something else."
+          },
+          {
+            "myth": "\"It works in my tests, so there is no UB.\"",
+            "truth": "UB can change with flags, compiler versions and unrelated code changes."
+          },
+          {
+            "myth": "\"UB only affects the line where it happens.\"",
+            "truth": "The standard places no requirements on the whole execution, earlier operations included."
+          }
+        ]
+      },
+      {
+        "layout": "myths",
+        "items": [
+          {
+            "myth": "\"ASan finds every memory bug.\"",
+            "truth": "It misses overflows inside one object, uninitialized reads, and paths the tests never run."
+          },
+          {
+            "myth": "\"`-Wall` warns about uninitialized variables.\"",
+            "truth": "For `int y; if (x > 0) y = 1; return y;` GCC 11 stayed silent at -O0 to -O2. Clang 14 warned."
+          },
+          {
+            "myth": "\"`ulimit -c unlimited` gives me a core file.\"",
+            "truth": "Only if `core_pattern` writes a file. Ubuntu pipes it to apport."
+          }
+        ]
+      },
+      {
+        "layout": "takeaway",
+        "hero": "UB is a promise<br>you broke.<br>The optimizer<br>believed you.",
+        "lead": "Save this. Follow for a C++ interview puzzle every day."
+      }
+    ]
+  },
+  {
+    "id": "C10-P7",
+    "type": "code_puzzle",
+    "topic_no": 10,
+    "topic_short": "Undefined Behaviour",
+    "source": "topic_10 practice Q7",
+    "text": {
+      "hook": "Print a vector in reverse.\nFour lines, standard types, it passed code review.\nWhat does it print?\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "Which line would you flag in review?",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "debugging",
+        "programming",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · A reverse loop",
+        "title": "What does it print?",
+        "code": "int main() {\n  std::vector<int> v{1, 2, 3};\n  // print in reverse\n  for (std::size_t i = v.size() - 1;\n       i >= 0; --i)\n    std::cout << v[i] << ' ';\n  std::cout << '\\n';\n}",
+        "options": [
+          "`3 2 1`",
+          "`3 2 1 0`",
+          "Compile error",
+          "Undefined behaviour, typically crashes"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "D. Undefined behaviour, typically crashes",
+        "verdict_sub": "Observed (GCC 11 and Clang 14): `3 2 1`, then garbage values, then SIGSEGV",
+        "bullets": [
+          "`std::size_t` is unsigned, so `i >= 0` is **always** true.",
+          "After `i == 0`, `--i` wraps to `SIZE_MAX` (well defined for unsigned).",
+          "`v[SIZE_MAX]` is out of bounds: UB. The loop walks memory until it hits an unmapped page.",
+          "GCC `-Wextra` warns: \"comparison of unsigned expression in '>= 0' is always true\". Clang 14 `-Wall -Wextra`: silent."
+        ],
+        "wrong": "\"A: `3 2 1`, the loop stops at 0\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Test first, then decrement",
+        "code": "for (std::size_t i = v.size(); i-- > 0;)\n  std::cout << v[i] << ' ';     // 3 2 1",
+        "bullets": [
+          "Also correct for an empty vector: the loop body never runs.",
+          "`-D_GLIBCXX_ASSERTIONS` turns the bad access into an immediate abort.",
+          "Read `-Wextra` warnings: this one names the bug exactly."
+        ],
+        "takeaway": "Unsigned values never go below 0. Reverse loops need another form."
+      }
+    ]
+  },
+  {
+    "id": "C10-P1",
+    "type": "code_puzzle",
+    "topic_no": 10,
+    "topic_short": "Undefined Behaviour",
+    "source": "topic_10 practice Q1",
+    "text": {
+      "hook": "Double i until it goes negative, count the steps.\nSame source, same compiler, two optimization levels.\nHow many iterations?\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "No warning, even with -Wall -Wextra.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "debugging",
+        "programming",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · GCC 11, x86-64",
+        "title": "How many iterations<br>at -O0 and at -O2?",
+        "code": "int main() {\n  int count = 0;\n  // stop when i \"goes negative\"\n  for (int i = 1; i > 0; i *= 2) ++count;\n  std::cout << count << '\\n';\n}",
+        "options": [
+          "Undefined: depends on flags",
+          "31 at both levels",
+          "32 at both levels",
+          "Never ends at both levels"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "A. Undefined behaviour: depends on compiler and flags",
+        "verdict_sub": "GCC 11, x86-64: -O0 prints 31, -O2 never terminates. Clang 14 -O2: `main` compiled to nothing, no output",
+        "bullets": [
+          "After 31 doublings `i` would be 2^31, which does not fit in `int`: signed overflow is UB.",
+          "-O0: the hardware wraps to `INT_MIN`, `i > 0` fails, 31 is printed.",
+          "-O2: GCC reasons that a positive `int` that is only doubled stays positive, so `i > 0` is always true.",
+          "`-fsanitize=undefined`: \"signed integer overflow: 1073741824 * 2 cannot be represented in type 'int'\"."
+        ],
+        "wrong": "\"B: 31, the value wraps to negative\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Unsigned wraps by definition",
+        "code": "int count = 0;\nfor (unsigned i = 1; i != 0; i *= 2)\n  ++count;\nstd::cout << count << '\\n';   // 32",
+        "bullets": [
+          "Or check before the operation: `a > INT_MAX - b`.",
+          "Or `__builtin_add_overflow`, or C++26 `std::add_sat`."
+        ],
+        "takeaway": "Never use signed overflow as a loop exit."
+      }
+    ]
+  },
+  {
+    "id": "C10-P4",
+    "type": "code_puzzle",
+    "topic_no": 10,
+    "topic_short": "Undefined Behaviour",
+    "source": "topic_10 practice Q4",
+    "text": {
+      "hook": "Every numbered line here was UB in C++14.\nCompile it with -std=c++17 instead.\nIs it still UB? If not, what prints?\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "GCC still prints -Wsequence-point warnings in C++17 mode.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "debugging",
+        "programming",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · Order of evaluation, C++17",
+        "title": "What does C++17 print?",
+        "code": "int main() {\n  int i = 5;\n  i = i++ * 2;                    // (1)\n  int a[3] = {9, 9, 9};\n  int k = 0;\n  a[k++] = k;                     // (2)\n  int n = 1;\n  std::cout << n << ++n << n++;   // (3)\n  std::cout << ' ' << i << ' '\n            << a[0] << a[1] << a[2];\n}",
+        "options": [
+          "Still undefined behaviour",
+          "`122 10 199`",
+          "`122 10 099`",
+          "`331 11 099`"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "C. `122 10 099`",
+        "verdict_sub": "C++17 and later: well defined. GCC 11 and Clang 14 agree",
+        "bullets": [
+          "(1) The right side of `=` is sequenced first: `i++` yields 5 (i becomes 6), then `i = 10`.",
+          "(2) `k` on the right is read first (0), then `a[k++]` picks `a[0]`: `a = {0, 9, 9}`.",
+          "(3) `<<` operands run left to right: `1`, then `++n` is 2, then `n++` yields 2.",
+          "With `-std=c++14`, GCC 11 printed `199` for the array: it evaluated `a[k++]` first."
+        ],
+        "wrong": "\"A: still UB, `i` is modified twice\"",
+        "cta": "What is still UB ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "Still careful",
+        "title": "What C++17 did not fix",
+        "code": "int r = i++ + i++;     // still UB in C++20\nv[k] = k++;            // C++17: k++ first\nm[key] = m.size();     // C++17: size() first",
+        "bullets": [
+          "C++17 ordered `=`, `<<`, `>>`, `.`, `->` and `[]` operands.",
+          "The operands of `+`, `*` and friends are still unsequenced.",
+          "Legal is not readable: split such lines into statements."
+        ],
+        "takeaway": "C++17 sequenced assignment, shift and subscript. Not everything."
+      }
+    ]
+  },
+  {
+    "id": "C10-P5",
+    "type": "code_puzzle",
+    "topic_no": 10,
+    "topic_short": "Undefined Behaviour",
+    "source": "topic_10 practice Q5",
+    "text": {
+      "hook": "Two helper calls inside one function call.\nEach prints one letter.\nLR or RL? And is it even legal?\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "Tried on GCC 11 and Clang 14 with -Wall -Wextra: no warnings.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "debugging",
+        "programming",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · GCC 11 vs Clang 14, x86-64",
+        "title": "What does it print?",
+        "code": "int left()  { std::cout << \"L\"; return 1; }\nint right() { std::cout << \"R\"; return 2; }\nint add(int a, int b) { return a + b; }\n\nint main() {\n  int s = add(left(), right());\n  std::cout << ' ' << s << '\\n';\n}",
+        "options": [
+          "Always LR 3",
+          "Unspecified: LR 3 or RL 3",
+          "Undefined behaviour",
+          "Always RL 3"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "B. Unspecified: `LR 3` or `RL 3`",
+        "verdict_sub": "GCC 11 (x86-64) printed `RL 3`. Clang 14 printed `LR 3`. Both are correct",
+        "bullets": [
+          "The order in which function arguments are evaluated is **unspecified**, not undefined.",
+          "Since C++17 each argument is evaluated completely before the next starts: no interleaving.",
+          "The sum is 3 either way. Only the side effects reveal the order.",
+          "Not even the same compiler promises the same order across versions."
+        ],
+        "wrong": "\"A: left to right, as written\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Name the values first",
+        "code": "int a = left();      // L\nint b = right();     // R\nint s = add(a, b);   // always LR 3",
+        "bullets": [
+          "Statements are sequenced: the order is now guaranteed.",
+          "Same trap: `f(std::move(s), s.size())`, `log(next_id(), next_id())`."
+        ],
+        "takeaway": "If the order of side effects matters, do not leave it to the argument list."
+      }
+    ]
+  }
+]

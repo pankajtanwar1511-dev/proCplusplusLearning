@@ -1,0 +1,12 @@
+=== POST TEXT ===
+"It is a char string, so extern char*."
+Two files, built with -Wall -Wextra, zero compiler warnings.
+
+Lock in your answer below, then swipe ➜ to verify.
+
+A global defined in one file, declared by hand in another.
+
+#cpp #cplusplus #programming #softwaredesign #interviewprep
+
+=== FIRST COMMENT ===
+The answer is on the next page ➜ Comment your answer first, then compare.

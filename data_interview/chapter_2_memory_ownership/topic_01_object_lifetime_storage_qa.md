@@ -302,7 +302,7 @@ Its **initialization** is thread-safe since C++11: if several threads reach the 
 - GCC/Clang implement it with a guard byte and `__cxa_guard_acquire`/`__cxa_guard_release` on the slow path.
 - If the initializer throws, the static stays uninitialized and the next call retries.
 - Recursive initialization (the initializer calls the same function) is UB.
-- `-fno-threadsafe-statics` removes the guard: only for code known to be single-threaded.
+- `-fno-threadsafe-statics` removes the locking around initialization (the "already initialized?" flag check stays): only for code known to be single-threaded.
 - ❌ Common wrong answer: "Meyers singleton is fully thread-safe." Only construction is; mutation needs a lock or atomics.
 - ✅ What a strong answer adds: in a hot path, cache the reference (`static const auto& cfg = config();` at a higher level, or pass it in) to skip even the guard check.
 

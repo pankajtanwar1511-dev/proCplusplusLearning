@@ -1,0 +1,13 @@
+=== POST TEXT ===
+The balance is -5. The limit is 10.
+One check holds the limit as unsigned, one as unsigned short.
+Is -5 below 10 both times?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+No overflow, no UB. Just the arithmetic conversions every comparison goes through.
+
+#cpp #cplusplus #moderncpp #programming #interviewprep
+
+=== FIRST COMMENT ===
+The answer is on the next page ➜ Comment your answer first, then compare.

@@ -1,0 +1,420 @@
+[
+  {
+    "id": "C04-TH",
+    "type": "theory",
+    "topic_no": 4,
+    "topic_short": "Callables",
+    "source": "topic_04 theory",
+    "text": {
+      "hook": "\"std::function is just a fancy function pointer.\"\nIt owns a copy of the callable, may allocate, and calls through an indirection.\n\nThe callables mental model, plus 6 myths. Swipe ➜ and save it.",
+      "body": "Inside:\n1. The callable family\n2. Template or type erasure?\n3. Inside std::function, and when it allocates\n4. Member pointers and how to accept a callable\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "moderncpp",
+        "lambdas",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "cover",
+        "hero": "Callables:<br>the mental model<br>+ 6 myths",
+        "lead": "Function pointers, functors, lambdas, templates and `std::function`: what each one costs.",
+        "cta": "Swipe ➜"
+      },
+      {
+        "layout": "table",
+        "kicker": "The core idea",
+        "title": "The callable family",
+        "header": [
+          "Kind",
+          "State and type"
+        ],
+        "rows": [
+          [
+            "Function pointer `int (*)(int)`",
+            "no state; the target is chosen at run time"
+          ],
+          [
+            "Functor: a class with `operator()`",
+            "has state; exact type known"
+          ],
+          [
+            "Lambda",
+            "has state; a unique closure type"
+          ],
+          [
+            "`std::function<R(A...)>`",
+            "holds any of them; only the signature is known"
+          ]
+        ],
+        "takeaway": "Anything `std::invoke(f, args...)` can call is a callable, member pointers included (C++17)."
+      },
+      {
+        "layout": "cards",
+        "kicker": "Accepting any callable",
+        "title": "Template or type erasure?",
+        "cards": [
+          {
+            "label": "template <class F>",
+            "text": "The exact type is known, so calls can be inlined. Lives in headers."
+          },
+          {
+            "label": "std::function<void()>",
+            "text": "One type for every callable with that signature: storable in members and containers."
+          },
+          {
+            "label": "The price",
+            "text": "An indirect call per call, and possibly a heap allocation on construction."
+          }
+        ]
+      },
+      {
+        "layout": "checklist",
+        "kicker": "Inside `std::function`",
+        "title": "Type erasure, operation by operation",
+        "items": [
+          "Storage for the target (small buffer or heap) plus type-specific code to call, copy and destroy it",
+          "Calling an empty one throws `std::bad_function_call`: not UB",
+          "Moved-from: valid but unspecified (libstdc++ leaves it empty)",
+          "Comparable only with `nullptr`: unsubscribe by token, not by comparing callbacks",
+          "The target must be copy-constructible: a lambda owning a `unique_ptr` is rejected"
+        ]
+      },
+      {
+        "layout": "table",
+        "kicker": "libstdc++, GCC 11, x86-64",
+        "title": "Does constructing it allocate?",
+        "header": [
+          "Target",
+          "`operator new` calls"
+        ],
+        "rows": [
+          [
+            "function pointer",
+            "0"
+          ],
+          [
+            "lambda capturing 2 `long`s (16 B)",
+            "0"
+          ],
+          [
+            "lambda capturing 3 `long`s (24 B)",
+            "1"
+          ],
+          [
+            "lambda capturing a `shared_ptr` (16 B)",
+            "1"
+          ]
+        ],
+        "takeaway": "Stored inline only if at most 16 bytes **and** trivially copyable; `sizeof` is 32. libc++ and MSVC differ: never depend on it."
+      },
+      {
+        "layout": "cards",
+        "kicker": "Pointers to members",
+        "title": "The callables with odd syntax",
+        "cards": [
+          {
+            "label": "Precedence",
+            "text": "`(obj.*pmf)(x)` needs the parentheses: `obj.*pmf(x)` tries to call `pmf` first."
+          },
+          {
+            "label": "Still virtual",
+            "text": "A pointer to a virtual member function dispatches on the dynamic type."
+          },
+          {
+            "label": "std::invoke",
+            "text": "`std::invoke(pmf, obj, x)` works with objects, pointers and smart pointers (C++17)."
+          }
+        ],
+        "takeaway": "Pointer to member function: 16 bytes on GCC 11 x86-64 (Itanium ABI); pointer to data member: 8."
+      },
+      {
+        "layout": "table",
+        "kicker": "API design",
+        "title": "How to accept a callable",
+        "header": [
+          "Need",
+          "Parameter"
+        ],
+        "rows": [
+          [
+            "Called now, hot path",
+            "`template <class F> void each(F&& f)`"
+          ],
+          [
+            "Stored callback",
+            "`std::function` by value, then `std::move` it in"
+          ],
+          [
+            "Stored, owns move-only state",
+            "`std::move_only_function` (C++23)"
+          ],
+          [
+            "Called now, non-template, no allocation",
+            "`std::function_ref` (C++26)"
+          ]
+        ],
+        "takeaway": "Store with type erasure; call immediately through a template."
+      },
+      {
+        "layout": "myths",
+        "items": [
+          {
+            "myth": "\"`std::function` always allocates.\"",
+            "truth": "Small, trivially copyable targets fit in its buffer on libstdc++. The rules are implementation-defined."
+          },
+          {
+            "myth": "\"Calling an empty `std::function` is UB.\"",
+            "truth": "It throws `std::bad_function_call`. Calling an empty `std::move_only_function` **is** UB."
+          },
+          {
+            "myth": "\"A moved-from `std::function` is empty.\"",
+            "truth": "Valid but unspecified. libstdc++ happens to empty it; do not rely on that."
+          }
+        ]
+      },
+      {
+        "layout": "myths",
+        "items": [
+          {
+            "myth": "\"`std::function` accepts move-only lambdas since C++17.\"",
+            "truth": "It never did. Use `std::move_only_function` (C++23, GCC 12+)."
+          },
+          {
+            "myth": "\"Member function pointers are plain addresses.\"",
+            "truth": "They may hold a vtable offset plus a `this` adjustment: 16 bytes on the Itanium ABI."
+          },
+          {
+            "myth": "\"Templates and `std::function` cost the same.\"",
+            "truth": "Templates allow inlining; `std::function` adds an indirect call and maybe an allocation."
+          }
+        ]
+      },
+      {
+        "layout": "takeaway",
+        "hero": "Store with<br>`std::function`.<br>Call with templates.",
+        "lead": "Save this. Follow for a C++ interview puzzle every day."
+      }
+    ]
+  },
+  {
+    "id": "C04-P3",
+    "type": "code_puzzle",
+    "topic_no": 4,
+    "topic_short": "Callables",
+    "source": "topic_04 practice Q3",
+    "text": {
+      "hook": "addTen takes an int& and adds 10.\nstd::bind wires it to score, and the result is called twice.\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "It compiles without a warning. The output is the whole question.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "moderncpp",
+        "lambdas",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · std::bind",
+        "title": "What does this print?",
+        "code": "void addTen(int& v) { v += 10; }\n\nint main() {\n  int score = 1;\n  auto later = std::bind(addTen, score);\n  later();\n  later();\n  std::cout << score << '\\n';\n}",
+        "options": [
+          "21",
+          "11",
+          "1",
+          "Compile error"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "C. 1",
+        "verdict_sub": "`std::bind` stored a copy of `score`",
+        "bullets": [
+          "`std::bind` copies its arguments into the bind object when it is created.",
+          "Each call adds 10 to that stored copy (11, then 21).",
+          "`score` itself is never touched.",
+          "The `int&` parameter binds to the copy inside the bind object, so it compiles cleanly."
+        ],
+        "wrong": "\"A: addTen takes a reference, so score becomes 21\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Say \"by reference\" explicitly",
+        "code": "auto a = std::bind(addTen, std::ref(score));\nauto b = [&score] { addTen(score); };\na();\nb();\nstd::cout << score << '\\n';   // 21",
+        "takeaway": "`std::bind` stores by value. Prefer a lambda: the capture says what you mean."
+      }
+    ]
+  },
+  {
+    "id": "C04-P8",
+    "type": "code_puzzle",
+    "topic_no": 4,
+    "topic_short": "Callables",
+    "source": "topic_04 practice Q8",
+    "text": {
+      "hook": "A recursive factorial lives in a std::function.\nYou save a copy, then clear the original.\nThe copy still has the whole lambda. Right?\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "No threads, no lifetimes ending. Just one copy and one assignment.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "moderncpp",
+        "lambdas",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · Recursive lambda",
+        "title": "What does this print?",
+        "code": "std::function<long(int)> fact =\n  [&fact](int n) -> long {\n    return n <= 1 ? 1 : n * fact(n - 1);\n  };\nstd::function<long(int)> saved = fact;\nfact = nullptr;\ntry {\n  std::cout << saved(1) << '\\n';\n  std::cout << saved(5) << '\\n';\n} catch (const std::bad_function_call&) {\n  std::cout << \"bad_function_call\\n\";\n}",
+        "options": [
+          "1, then throws",
+          "1, 120",
+          "Throws at once",
+          "1, then UB"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "A. 1, then bad_function_call",
+        "verdict_sub": "The copied closure still refers to the variable `fact`",
+        "bullets": [
+          "`saved` holds a copy of the closure. Its capture is a **reference to `fact`**, not to itself.",
+          "`saved(1)` returns 1 without recursing.",
+          "`saved(5)` calls `fact(4)`, and `fact` is now empty: it throws.",
+          "Had `fact` gone out of scope instead, the reference would dangle: UB."
+        ],
+        "wrong": "\"B: the copy is a full, independent factorial\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Let the lambda receive itself",
+        "code": "auto impl = [](auto&& self, int n) -> long {\n  return n <= 1 ? 1 : n * self(self, n - 1);\n};\nstd::function<long(int)> fact =\n  [impl](int n) { return impl(impl, n); };\nauto saved = fact;\nfact = nullptr;\nstd::cout << saved(5) << '\\n';   // 120",
+        "tip": "C++23: deducing `this` gives lambdas a real self parameter.",
+        "takeaway": "A recursive lambda in `std::function` refers to one variable. Copies do not refer to themselves."
+      }
+    ]
+  },
+  {
+    "id": "C04-P6",
+    "type": "code_puzzle",
+    "topic_no": 4,
+    "topic_short": "Callables",
+    "source": "topic_04 practice Q6",
+    "text": {
+      "hook": "show() has an int overload and a string overload.\ntwice() only ever calls f(1) and f(2).\nSo it can only mean show(int). Right?\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "One line in main. Will the compiler pick for you?",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "moderncpp",
+        "lambdas",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · Overload sets",
+        "title": "Does this compile?",
+        "code": "void show(int v) { std::cout << v << '\\n'; }\nvoid show(const std::string& s) {\n  std::cout << s << '\\n';\n}\ntemplate <class F>\nvoid twice(F f) {\n  f(1);\n  f(2);\n}\nint main() {\n  twice(show);\n}",
+        "options": [
+          "Yes: 1, 2",
+          "No: f(1) is ambiguous",
+          "Yes, with a warning",
+          "No: `F` not deduced"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "D. No: `F` cannot be deduced",
+        "verdict_sub": "GCC 11: no matching function for call to 'twice(<unresolved overloaded function type>)'",
+        "bullets": [
+          "`show` names two functions: an overload set has no single type.",
+          "Deduction needs one type for `F`, and it never looks inside `twice` to choose.",
+          "The error is at the call in `main`, not at `f(1)`.",
+          "With only `show(int)`, it compiles: `F` becomes `void (*)(int)`."
+        ],
+        "wrong": "\"A: f(1) needs an int, so show(int) is chosen\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Pass an object, not a name",
+        "code": "twice([](const auto& v) { show(v); });\n// overload chosen per call: 1, 2\n\ntwice(static_cast<void (*)(int)>(show));\n// one overload picked by hand",
+        "tip": "Same with standard functions like `std::abs`: wrap them in a lambda.",
+        "takeaway": "A lambda turns an overloaded name into one object with one type."
+      }
+    ]
+  },
+  {
+    "id": "C04-P11",
+    "type": "code_puzzle",
+    "topic_no": 4,
+    "topic_short": "Callables",
+    "source": "topic_04 practice Q11",
+    "text": {
+      "hook": "The object is const. The std::function member is const too.\nSo calling it cannot change any state. Right?\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "Two levels of const. Count the tickets.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "moderncpp",
+        "lambdas",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · const std::function",
+        "title": "What does this print?",
+        "code": "struct Limiter {\n  const std::function<int()> nextTicket =\n    [n = 0]() mutable { return ++n; };\n};\nint main() {\n  const Limiter lim;\n  lim.nextTicket();\n  lim.nextTicket();\n  std::cout << lim.nextTicket() << '\\n';\n}",
+        "options": [
+          "1",
+          "3",
+          "Compile error",
+          "0"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "B. 3",
+        "verdict_sub": "`std::function`'s constness does not reach the stored callable",
+        "bullets": [
+          "`operator()` of `std::function` is a `const` member, so the call compiles on a `const` object.",
+          "It then invokes the stored `mutable` lambda as non-const: `n` changes on every call.",
+          "So `const` here does not mean \"no state changes\".",
+          "Two threads calling it on a shared `const Limiter` race on `n`: UB."
+        ],
+        "wrong": "\"C: the lambda is mutable, the object is const\"",
+        "cta": "The fix (C++23) ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix (C++23)",
+        "title": "Put `const` in the signature",
+        "code": "std::move_only_function<int() const> f =\n  [n = 0]() mutable { return ++n; };\n// error: a mutable lambda is not\n// callable as const",
+        "bullets": [
+          "`std::move_only_function<int() const>` accepts only targets callable as `const`.",
+          "Rejected at compile time with GCC 13, `-std=c++23`."
+        ],
+        "takeaway": "`std::function` constness is shallow. Say `const` in the signature when you mean it."
+      }
+    ]
+  }
+]

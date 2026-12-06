@@ -7,7 +7,7 @@ Source groups live in `topics/` (see `topics/INDEX.md`, 1770 exchanges total).
 
 | Ch | Title | Source topic files | Exchanges | Content | LinkedIn posts |
 |---|---|---|---|---|---|
-| 1 | Core Language & Object Model | C10, C11, C17, C20, C21, C22, C27, C28, C29, C30 | ~171 | Planned (next) | |
+| 1 | Core Language & Object Model | C10, C11, C17, C20, C21, C22, C27, C28, C29, C30 | ~171 | Done 2026-12-06 | 65 (`C..`), in series |
 | 2 | Memory & Ownership | C01-C06, C23-C26 | ~117 | Done 2026-11-24 (b1a2205) | 60 (`M..`), in series |
 | 3 | STL & Templates | C07, C08, C09, C12-C16, C18, C19 | ~216 | Done 2026-11-25 (3365123) | 60 (`S..`), in series |
 | 4 | Concurrency | T01 to T11 | 234 | Done 2026-11-17 | 61 (`T..`), in series |
@@ -19,8 +19,8 @@ Source groups live in `topics/` (see `topics/INDEX.md`, 1770 exchanges total).
 | 10 | Behavioral | B01, B02 | 149 | Skip (personal, company-specific) | |
 | - | Study plans / misc | M01, M02 | 172 | Skip (not content) | |
 
-LinkedIn series (as of 2026-11-25): Ch4 + Ch2 + Ch3 mixed by the random chapter picker, 2 posts a day
-(11:30 and 23:00 JST), last planned post 2027-02-16. Post-id prefixes in use: `T`, `M`, `S` (pick a new
+LinkedIn series (as of 2026-12-06): Ch4 + Ch2 + Ch3 + Ch1 mixed by the random chapter picker, 2 posts a day
+(11:30 and 23:00 JST), last planned post 2027-03-20. Post-id prefixes in use: `T`, `M`, `S`, `C` (pick a new
 unused letter per chapter). The LinkedIn token in `linkedin_tasks/series.json` (`token_expires_on`) must be
 renewed before it expires or posting stops.
 
@@ -100,3 +100,9 @@ Every step below with **USER** waits for the user's approval.
 - Ch3: theory posts summarised the topic's best facts, which were exactly the puzzle answers: rule in step 11.
 - Ch3: the main-catalog keyword check was applied to interview chapters by number: interview has its own table.
 - Ch3: about 40 ChatGPT errors per chapter is normal; the mapping step finds most, the review finds the rest.
+- Ch1: hooks and bodies leaked answers or ruled out options ("links fine", "no warnings" kills a compile/link-error
+  option; "does not even compile" states it): about 30 fixes in step 11. Writers must check hook + body against every
+  option, not only the correct one.
+- Ch1: the renderer keeps code >= 28px only up to about 13 lines + 4 options; plan snippets for 13 lines, not 16.
+- Ch1: writers and reviewers found 3 content errors after Stage A (string_view overload, C++14 noexcept alias, a
+  reviewer's wrong Clang claim that turned out true): re-verify a reported content error yourself before editing.

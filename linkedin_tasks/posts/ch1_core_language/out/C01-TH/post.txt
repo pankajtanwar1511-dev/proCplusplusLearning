@@ -1,0 +1,19 @@
+=== POST TEXT ===
+"auto x{5}; is an initializer_list."
+Not since C++17. It is an int.
+
+The auto and decltype rules interviews actually ask, plus 6 myths. Swipe ➜ and save it.
+
+Inside:
+1. What plain auto drops
+2. Braces: the = decides
+3. const auto vs const auto*
+4. Deduced return types
+5. Six myths, busted (slides 8-9)
+
+Which myth did you believe? Comment the slide number.
+
+#cpp #cplusplus #moderncpp #typededuction #interviewprep
+
+=== FIRST COMMENT ===
+Which slide was new to you? Comment the number 👇 and save the post for your interview prep.

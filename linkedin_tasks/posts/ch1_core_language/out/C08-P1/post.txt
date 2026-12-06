@@ -1,0 +1,12 @@
+=== POST TEXT ===
+The handler bumps attempts to 5, then rethrows.
+The outer handler logs the count.
+
+Lock in your answer below, then swipe ➜ to verify.
+
+Read every character of the inner catch.
+
+#cpp #cplusplus #exceptions #moderncpp #interviewprep
+
+=== FIRST COMMENT ===
+Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇

@@ -1,0 +1,384 @@
+[
+ {
+  "id": "C06-TH",
+  "type": "theory",
+  "topic_no": 6,
+  "topic_short": "Object Layout",
+  "source": "topic_06 theory",
+  "text": {
+   "hook": "\"A C++ object is just its fields, in order.\"\nAdd one virtual function or a second base and that stops being true.\n\nThe object layout mental model, plus 6 myths. Swipe ➜ and save it.",
+   "body": "Inside:\n1. Subobjects and where base pointers point\n2. Real sizes on x86-64\n3. Thunks, step by step\n4. What virtual inheritance costs\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "oop",
+    "softwaredesign",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "cover",
+    "hero": "Object layout:<br>the mental model<br>+ 6 myths",
+    "lead": "vptrs, base offsets, thunks and virtual bases: what a C++ object looks like in memory.",
+    "cta": "Swipe ➜"
+   },
+   {
+    "layout": "cards",
+    "kicker": "The core idea",
+    "title": "An object is a tree of subobjects",
+    "cards": [
+     {
+      "label": "Complete object",
+      "text": "The most-derived object. It contains one subobject per base and per data member."
+     },
+     {
+      "label": "Base subobject",
+      "text": "A `Base*` or `Base&` points at **this** part, not always at the start of the object."
+     },
+     {
+      "label": "Layout",
+      "text": "The standard fixes the rules. The bytes are the ABI's choice (Itanium on Linux and macOS, MSVC differs)."
+     }
+    ],
+    "takeaway": "Numbers in this post: GCC 11 and Clang 14, x86-64, Itanium C++ ABI."
+   },
+   {
+    "layout": "table",
+    "kicker": "GCC 11, x86-64",
+    "title": "Real sizes",
+    "header": [
+     "Class (each adds an `int`)",
+     "sizeof"
+    ],
+    "rows": [
+     [
+      "`Poly` with a virtual dtor",
+      "16: vptr, `int`, padding"
+     ],
+     [
+      "`PolyChild : Poly`",
+      "16: fills the padding"
+     ],
+     [
+      "`File : Reader, Writer`",
+      "32: two vptrs"
+     ],
+     [
+      "`Key : Hashable, Comparable`",
+      "4: empty bases are free"
+     ]
+    ],
+    "takeaway": "`Reader` and `Writer` are polymorphic. One vptr per polymorphic base; the first base shares the derived class's vptr."
+   },
+   {
+    "layout": "chain",
+    "kicker": "Thunks",
+    "title": "`Writer* pw = &file; pw->write();`",
+    "steps": [
+     "`pw` holds `&file + 16`: the `Writer` subobject",
+     "The call goes through `Writer`'s vptr into `File`'s **secondary vtable**",
+     "That slot points to a thunk: \"subtract 16 from `this`, jump to `File::write`\" (`_ZThn16_...`)",
+     "`File::write` runs with `this == &file`"
+    ]
+   },
+   {
+    "layout": "cards",
+    "kicker": "Virtual inheritance",
+    "title": "What `: virtual Device` costs",
+    "cards": [
+     {
+      "label": "A vptr anyway",
+      "text": "The base's offset is not a compile-time constant. Itanium stores it in the vtable, even with no virtual functions."
+     },
+     {
+      "label": "Bigger objects",
+      "text": "`struct InputV : virtual Device {}` is 16 bytes. `Device` alone is 4."
+     },
+     {
+      "label": "Slower access",
+      "text": "Reaching base members through the base path: load vptr, load offset, add."
+     }
+    ],
+    "takeaway": "Pay it where it buys something: typically a small interface base."
+   },
+   {
+    "layout": "chain",
+    "kicker": "Construction order",
+    "title": "`D : B, C` with `B : A, virtual V` and `C : virtual V`",
+    "steps": [
+     "All virtual bases first, depth-first, left to right",
+     "Then direct non-virtual bases, in declaration order",
+     "Then data members, in declaration order",
+     "Then the body. Here: `V A B C D`, even though `B` lists `A` before `V`"
+    ]
+   },
+   {
+    "layout": "checklist",
+    "kicker": "Layout-aware rules",
+    "title": "Casts and byte copies",
+    "items": [
+     "`static_cast` from a **virtual** base to a derived class does not compile: use `dynamic_cast`",
+     "`dynamic_cast` and `typeid` find the complete object through offset-to-top and RTTI",
+     "`memcpy` of a polymorphic object is UB: not trivially copyable",
+     "`memset(this, 0, sizeof *this)` in a constructor wipes the vptr"
+    ],
+    "takeaway": "Guard byte copies with `static_assert(std::is_trivially_copyable_v<T>)`."
+   },
+   {
+    "layout": "myths",
+    "items": [
+     {
+      "myth": "\"Single inheritance never adjusts pointers.\"",
+      "truth": "A non-polymorphic base under a polymorphic class sits at +8 (Itanium): the vptr comes first."
+     },
+     {
+      "myth": "\"`pw == pf` is false: the addresses differ.\"",
+      "truth": "The comparison converts `pf` to `Writer*` first. It is `true`."
+     },
+     {
+      "myth": "\"Virtual inheritance adds a vptr only if there are virtual functions.\"",
+      "truth": "Itanium keeps the virtual base offset in the vtable, so a vptr appears anyway."
+     }
+    ]
+   },
+   {
+    "layout": "myths",
+    "items": [
+     {
+      "myth": "\"`static_cast` can downcast from any base.\"",
+      "truth": "Not from a virtual base: the offset depends on the complete type. Only `dynamic_cast` works."
+     },
+     {
+      "myth": "\"Multiple inheritance is always a design smell.\"",
+      "truth": "Several interfaces or empty mixins are idiomatic. Stateful diamonds are the smell."
+     },
+     {
+      "myth": "\"The C++ standard defines object layout.\"",
+      "truth": "Only partly (member order, standard-layout rules). vptrs, offsets and thunks are the ABI."
+     }
+    ]
+   },
+   {
+    "layout": "takeaway",
+    "hero": "A base pointer points<br>at a subobject,<br>not at the object.",
+    "lead": "Save this. Follow for a C++ interview puzzle every day."
+   }
+  ]
+ },
+ {
+  "id": "C06-P6",
+  "type": "code_puzzle",
+  "topic_no": 6,
+  "topic_short": "Object Layout",
+  "source": "topic_06 practice Q6",
+  "text": {
+   "hook": "A C callback API hands back `void* user_data`.\nThe handler casts it to the type it expects. Code review: approved.\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Two calls, same object, one `void*` in between.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "oop",
+    "softwaredesign",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "puzzle",
+    "kicker": "Puzzle · void* callbacks",
+    "title": "What do the two calls print?",
+    "code": "struct Named { int name_id = 1; };\nstruct Sized { int size = 2; };\nstruct Image : Named, Sized { int px = 3; };\n\nvoid on_event(void* user_data) {\n  auto* s = static_cast<Sized*>(user_data);\n  std::cout << s->size << '\\n';\n}\nint main() {\n  Image img;\n  on_event(&img);\n  on_event(static_cast<Sized*>(&img));\n}",
+    "options": [
+     "2, then 2",
+     "Undefined behaviour",
+     "Compile error",
+     "1, then 1"
+    ],
+    "cta": "Work it out, then swipe ➜"
+   },
+   {
+    "layout": "answer",
+    "verdict": "B. Undefined behaviour in the first call",
+    "verdict_sub": "GCC 11 and Clang 14, -O0 and -O2: printed `1`, then `2`",
+    "bullets": [
+     "`Image*` to `void*` keeps the address of the whole `Image`, where `Named` lives.",
+     "`static_cast<Sized*>(void*)` cannot adjust: it trusts that a `Sized` is there.",
+     "So call 1 reads `Named::name_id` as `size`.",
+     "Call 2 converts to `Sized*` **before** erasing: the compiler adds the offset."
+    ],
+    "wrong": "\"A: static_cast always finds the right base\"",
+    "cta": "The fix ➜"
+   },
+   {
+    "layout": "code",
+    "kicker": "The fix",
+    "title": "Restore the exact type you erased",
+    "code": "// erase a Sized*, restore a Sized*\non_event(static_cast<Sized*>(&img));\n\n// or erase an Image*, restore an Image*\nvoid on_image(void* p) {\n  auto* img = static_cast<Image*>(p);\n  std::cout << img->size << '\\n';  // 2\n}",
+    "tip": "Same trap: thread start routines, `qsort` comparators, any `void* user_data`.",
+    "takeaway": "A `void*` round trip is safe only back to the exact pointer type that went in."
+   }
+  ]
+ },
+ {
+  "id": "C06-P3",
+  "type": "code_puzzle",
+  "topic_no": 6,
+  "topic_short": "Object Layout",
+  "source": "topic_06 practice Q3",
+  "text": {
+   "hook": "`Input` builds the shared base with 1.\n`Output` builds it with 2.\nA `Terminal` has both. So which id wins?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Virtual inheritance, one shared `Device`, two constructors that disagree.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "oop",
+    "softwaredesign",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "puzzle",
+    "kicker": "Puzzle · Virtual bases",
+    "title": "What does this print?",
+    "code": "struct Device { int id;\n  Device(int i = 0) : id(i) {} };\nstruct Input : virtual Device {\n  Input() : Device(1) {} };\nstruct Output : virtual Device {\n  Output() : Device(2) {} };\nstruct Terminal : Input, Output {};\n\nint main() {\n  Terminal t;  Input alone;\n  std::cout << t.id << ' ' << alone.id;\n}",
+    "options": [
+     "1 1",
+     "2 1",
+     "Compile error",
+     "0 1"
+    ],
+    "cta": "Work it out, then swipe ➜"
+   },
+   {
+    "layout": "answer",
+    "verdict": "D. `0 1`",
+    "verdict_sub": "GCC 11 and Clang 14 agree",
+    "bullets": [
+     "A virtual base is initialized by the **most-derived** class, before any other base.",
+     "`Terminal` does not mention `Device`, so `Device`'s default argument `0` is used.",
+     "`Input() : Device(1)` and `Output() : Device(2)` are ignored inside a `Terminal`.",
+     "A standalone `Input` is the most-derived object itself: its `Device(1)` counts."
+    ],
+    "wrong": "\"B: Output runs last, so 2 wins\"",
+    "cta": "The fix ➜"
+   },
+   {
+    "layout": "code",
+    "kicker": "The fix",
+    "title": "The most-derived class names the virtual base",
+    "code": "struct Terminal : Input, Output {\n  Terminal() : Device(3) {}\n};\n\nTerminal t;\nstd::cout << t.id;   // 3",
+    "tip": "If `Device` had no default constructor, `Terminal` would not compile until it names `Device(...)` itself.",
+    "takeaway": "Only the most-derived class initializes a virtual base. Intermediate initializers apply only when that class is the complete object."
+   }
+  ]
+ },
+ {
+  "id": "C06-P9",
+  "type": "code_puzzle",
+  "topic_no": 6,
+  "topic_short": "Object Layout",
+  "source": "topic_06 practice Q9",
+  "text": {
+   "hook": "`reset()` takes no arguments. `reset(int)` takes one.\n`s.reset()` can only mean one of them. Right?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Two base classes, two functions with the same name, one obvious call.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "oop",
+    "softwaredesign",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "puzzle",
+    "kicker": "Puzzle · Name lookup",
+    "title": "Compiles? If yes, what prints?",
+    "code": "struct Timer {\n  void reset() { std::cout << \"Timer\"; }\n};\nstruct Counter {\n  void reset(int n) { std::cout << n; }\n};\nstruct Stopwatch : Timer, Counter {};\n\nint main() { Stopwatch s; s.reset(); }",
+    "options": [
+     "Error: ambiguous",
+     "Prints Timer",
+     "Error: too few args",
+     "Prints 0"
+    ],
+    "cta": "Work it out, then swipe ➜"
+   },
+   {
+    "layout": "answer",
+    "verdict": "A. Compile error: `reset` is ambiguous",
+    "verdict_sub": "GCC 11: \"request for member 'reset' is ambiguous\". Clang 14: \"found in multiple base classes\"",
+    "bullets": [
+     "Name lookup must find `reset` in **one** class before overload resolution starts.",
+     "It finds it in two bases: lookup fails, though only one takes zero arguments.",
+     "Overload resolution never runs, so the parameter lists never matter.",
+     "Not hiding: `Stopwatch` declares no `reset` of its own."
+    ],
+    "wrong": "\"B: overload resolution picks Timer::reset()\"",
+    "cta": "The fix ➜"
+   },
+   {
+    "layout": "code",
+    "kicker": "The fix",
+    "title": "Merge the names into one overload set",
+    "code": "struct Stopwatch : Timer, Counter {\n  using Timer::reset;\n  using Counter::reset;\n};\n\ns.reset();         // Timer\ns.reset(5);        // 5\ns.Timer::reset();  // or qualify the call",
+    "takeaway": "Across base classes, lookup ambiguity happens before overload resolution."
+   }
+  ]
+ },
+ {
+  "id": "C06-P11",
+  "type": "code_puzzle",
+  "topic_no": 6,
+  "topic_short": "Object Layout",
+  "source": "topic_06 practice Q11",
+  "text": {
+   "hook": "`Input` and `Output` both derive from `Device`.\nWrite the id once through `Input`. Read it back through `Output`.\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "One base, two derived classes, and a `Terminal` that has both.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "oop",
+    "softwaredesign",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "puzzle",
+    "kicker": "Puzzle · The diamond",
+    "title": "What does this print?",
+    "code": "struct Device { int id = 0; };\nstruct Input : Device {};\nstruct Output : Device {};\nstruct Terminal : Input, Output {};\n\nint main() {\n  Terminal t;\n  t.Input::id = 7;\n  Device* d = static_cast<Input*>(&t);\n  std::cout << t.Output::id << ' ' << d->id;\n}",
+    "options": [
+     "7 7",
+     "Compile error",
+     "0 7",
+     "7 0"
+    ],
+    "cta": "Work it out, then swipe ➜"
+   },
+   {
+    "layout": "answer",
+    "verdict": "C. `0 7`",
+    "verdict_sub": "GCC 11 and Clang 14 agree",
+    "bullets": [
+     "Without `virtual`, `Terminal` holds **two** `Device` subobjects, one per path.",
+     "`t.Input::id` and `t.Output::id` are different ints. The `Output` copy stays `0`.",
+     "Converting through `Input*` first makes `Device*` unambiguous: `d` sees the `7`.",
+     "Plain `t.id` or `Device* d = &t;` would not compile: ambiguous."
+    ],
+    "wrong": "\"A: there is only one Device\"",
+    "cta": "The twist ➜"
+   },
+   {
+    "layout": "code",
+    "kicker": "The twist",
+    "title": "Want one shared `Device`? Say `virtual`",
+    "code": "struct Input : virtual Device {};\nstruct Output : virtual Device {};\nstruct Terminal : Input, Output {};\n\nTerminal t;\nt.Input::id = 7;\nstd::cout << t.Output::id << ' ' << t.id;\n// 7 7",
+    "tip": "Two copies can be right (two independent counters). It is a bug when the base is one identity.",
+    "takeaway": "A plain diamond holds two copies of the base that never sync."
+   }
+  ]
+ }
+]

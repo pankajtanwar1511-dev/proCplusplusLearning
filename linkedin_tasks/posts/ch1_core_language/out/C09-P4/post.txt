@@ -1,0 +1,12 @@
+=== POST TEXT ===
+A tiny ID generator lives in a shared header.
+Two .cpp files call it. Every ID is unique. Right?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+A function-local static counter, called from two files.
+
+#cpp #cplusplus #programming #softwaredesign #interviewprep
+
+=== FIRST COMMENT ===
+👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇

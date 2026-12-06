@@ -1,0 +1,446 @@
+[
+ {
+  "id": "C01-TH",
+  "type": "theory",
+  "topic_no": 1,
+  "topic_short": "auto & decltype",
+  "source": "topic_01 theory",
+  "text": {
+   "hook": "\"auto x{5}; is an initializer_list.\"\nNot since C++17. It is an int.\n\nThe auto and decltype rules interviews actually ask, plus 6 myths. Swipe ➜ and save it.",
+   "body": "Inside:\n1. What plain auto drops\n2. Braces: the = decides\n3. const auto vs const auto*\n4. Deduced return types\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "typededuction",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "cover",
+    "hero": "auto & decltype:<br>the mental model<br>+ 6 myths",
+    "lead": "Template deduction, one brace rule, and the declared type of a name.",
+    "cta": "Swipe ➜"
+   },
+   {
+    "layout": "table",
+    "kicker": "Plain auto = template deduction",
+    "title": "What plain `auto` drops and keeps",
+    "header": [
+     "Initializer",
+     "`auto` deduces"
+    ],
+    "rows": [
+     [
+      "`const int c`",
+      "`int`: top-level `const` dropped"
+     ],
+     [
+      "`int arr[3]`",
+      "`int*`: the array decays"
+     ],
+     [
+      "function `g`",
+      "`void(*)(int)` for `void g(int)`: decays"
+     ],
+     [
+      "`const int* p`",
+      "`const int*`: low-level `const` kept"
+     ]
+    ],
+    "takeaway": "`auto x = e;` deduces like `template<class T> void f(T);` called as `f(e)`."
+   },
+   {
+    "layout": "table",
+    "kicker": "Braces (C++17, N3922)",
+    "title": "The `=` decides",
+    "header": [
+     "Declaration",
+     "Type"
+    ],
+    "rows": [
+     [
+      "`auto a = {1, 2, 3};`",
+      "`std::initializer_list<int>`"
+     ],
+     [
+      "`auto b = {5};`",
+      "`std::initializer_list<int>`"
+     ],
+     [
+      "`auto c{5};`",
+      "`int`"
+     ],
+     [
+      "`auto d{1, 2};`",
+      "compile error: needs exactly one element"
+     ]
+    ],
+    "takeaway": "Templates are stricter: `f({1, 2})` with `template<class T> void f(T)` deduces nothing."
+   },
+   {
+    "layout": "cards",
+    "kicker": "auto and pointers",
+    "title": "Where does the `const` go?",
+    "cards": [
+     {
+      "label": "Const pointer",
+      "text": "`const auto p = &x;` is `int* const`. `*p = 10;` still compiles."
+     },
+     {
+      "label": "Pointer to const",
+      "text": "`const auto* p = &x;` is `const int*`. Write this when the pointee must not change."
+     },
+     {
+      "label": "Documented pointer",
+      "text": "`auto* p = &x;` fails to compile if the initializer is not a pointer."
+     }
+    ]
+   },
+   {
+    "layout": "checklist",
+    "kicker": "C++14 deduced return types",
+    "title": "Rules for `auto f()`",
+    "items": [
+     "Every `return` must deduce the same type: `return 1;` then `return 2.0;` is an error",
+     "Recursion only after a non-recursive `return` has fixed the type",
+     "No `virtual` function can have a deduced return type",
+     "The definition must be visible at the call site: headers",
+     "`return {1, 2};` cannot deduce"
+    ],
+    "takeaway": "Deduced return types use the same rules as plain `auto`."
+   },
+   {
+    "layout": "table",
+    "kicker": "decltype",
+    "title": "Declared type, never evaluated",
+    "header": [
+     "Expression",
+     "decltype gives"
+    ],
+    "rows": [
+     [
+      "`decltype(x)`",
+      "`int` for `int x;`"
+     ],
+     [
+      "`decltype(cr)`",
+      "`const int&` for `const int& cr`: nothing dropped"
+     ],
+     [
+      "`decltype(x + 0)`",
+      "`int`: a computed value"
+     ],
+     [
+      "`decltype(f())`",
+      "`f`'s return type; `f` is not called"
+     ]
+    ],
+    "takeaway": "C++23 `auto(x)` gives a prvalue copy of `x`. Before: `std::decay_t<decltype(x)>(x)`."
+   },
+   {
+    "layout": "table",
+    "kicker": "Almost always auto?",
+    "title": "The trade-off",
+    "header": [
+     "For",
+     "Against"
+    ],
+    "rows": [
+     [
+      "Never uninitialized: `auto x;` fails",
+      "`auto r = compute();` hides the type"
+     ],
+     [
+      "No silent narrowing of `v.size()`",
+      "`auto i = 0;` is `int`, not `size_t`"
+     ],
+     [
+      "Names lambda types",
+      "Units and money deserve a spelled type"
+     ]
+    ],
+    "takeaway": "Every `auto` is resolved at compile time. `auto` parameters are templates."
+   },
+   {
+    "layout": "myths",
+    "items": [
+     {
+      "myth": "\"`auto x{5}` is an `initializer_list`.\"",
+      "truth": "`int` since C++17 (N3922). Only `auto x = {5}` gives a list."
+     },
+     {
+      "myth": "\"`auto&& e = 20;` creates no new object.\"",
+      "truth": "A temporary `int` is materialized and lifetime-extended. `e` is `int&&` naming it."
+     },
+     {
+      "myth": "\"`auto` makes C++ dynamically typed.\"",
+      "truth": "Every `auto` is resolved at compile time. `void f(auto x)` is a template."
+     }
+    ]
+   },
+   {
+    "layout": "myths",
+    "items": [
+     {
+      "myth": "\"`typeid(x).name()` shows the deduced type.\"",
+      "truth": "`typeid` drops references and top-level `const`. Use `static_assert(std::is_same_v<...>)`."
+     },
+     {
+      "myth": "\"`const auto p = &x;` protects `*p`.\"",
+      "truth": "It makes the pointer const: `int* const`. Use `const auto*`."
+     },
+     {
+      "myth": "\"`auto b = vec_of_bool[0];` is a `bool`.\"",
+      "truth": "It is a proxy into the vector. Writing to `b` changes the vector."
+     }
+    ]
+   },
+   {
+    "layout": "takeaway",
+    "hero": "`auto` deduces like a template.<br>`decltype` reports<br>a declaration.",
+    "lead": "Save this. Follow for a C++ interview puzzle every day."
+   }
+  ]
+ },
+ {
+  "id": "C01-P3",
+  "type": "code_puzzle",
+  "topic_no": 1,
+  "topic_short": "auto & decltype",
+  "source": "topic_01 practice Q3",
+  "text": {
+   "hook": "name() returns a const std::string&.\nauto a = w.name(); Then the widget is renamed.\nWhat does a hold now?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Two variables, the same getter, one rename.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "typededuction",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "puzzle",
+    "kicker": "Puzzle · auto",
+    "title": "What does this print?",
+    "code": "struct Widget {\n  std::string n = \"gear\";\n  const std::string& name() const { return n; }\n  void rename(std::string s) { n = s; }\n};\nint main() {\n  Widget w;\n  auto a = w.name();\n  const auto& b = w.name();\n  w.rename(\"spring\"); a += \"!\";\n  std::cout << a << ' ' << b << ' ' << w.name();\n}",
+    "options": [
+     "`gear! spring spring`",
+     "`spring! spring spring`",
+     "`gear! gear spring`",
+     "Compile error: `+=` on const"
+    ],
+    "cta": "Work it out, then swipe ➜"
+   },
+   {
+    "layout": "answer",
+    "verdict": "A. gear! spring spring",
+    "verdict_sub": "`a` is a copy, `b` is an alias",
+    "bullets": [
+     "Plain `auto` drops the reference and the `const`: `a` is a new `std::string`, copied before the rename.",
+     "`a += \"!\"` changes only that copy, so it prints `gear!`.",
+     "`const auto& b` binds to the member `w.n` itself and sees `spring`.",
+     "The copy also costs an allocation for long strings: in a hot loop it adds up."
+    ],
+    "wrong": "\"`spring!`: `a` refers to the member\"",
+    "cta": "Side by side ➜"
+   },
+   {
+    "layout": "code",
+    "kicker": "Copy or alias",
+    "title": "Choose by what the getter returns",
+    "columns": [
+     {
+      "label": "copy",
+      "code": "auto a = w.name();",
+      "verdict": "own `std::string`, never sees a rename"
+     },
+     {
+      "label": "alias",
+      "code": "const auto& b =\n  w.name();",
+      "verdict": "reads the member, no allocation",
+      "verdict_ok": true
+     }
+    ],
+    "tip": "An alias lives only as long as the `Widget`. Copy when the value must outlive it.",
+    "takeaway": "Plain `auto` on a reference-returning getter is a copy. `const auto&` is an alias."
+   }
+  ]
+ },
+ {
+  "id": "C01-P2",
+  "type": "code_puzzle",
+  "topic_no": 1,
+  "topic_short": "auto & decltype",
+  "source": "topic_01 practice Q2",
+  "text": {
+   "hook": "decltype(auto) returns exactly what you return.\nThis function returns a local int, in parentheses.\nWhat does main print?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "C++14 decltype(auto). Trace the deduced return type.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "typededuction",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "puzzle",
+    "kicker": "Puzzle · decltype(auto)",
+    "title": "Is this well-defined?<br>What does it print?",
+    "code": "int counter = 0;\n\ndecltype(auto) next_value() {\n  int v = ++counter;\n  return (v);\n}\n\nint main() {\n  const int& r = next_value();\n  std::cout << r << '\\n';\n}",
+    "options": [
+     "Prints 1",
+     "Prints 0",
+     "Compile error",
+     "Undefined behaviour"
+    ],
+    "cta": "Work it out, then swipe ➜"
+   },
+   {
+    "layout": "answer",
+    "verdict": "D. Undefined behaviour",
+    "verdict_sub": "`next_value()` returns `int&` to a dead local",
+    "bullets": [
+     "`(v)` is an lvalue expression, not a plain name: `decltype((v))` is `int&`.",
+     "`v` dies when the function returns. `const int& r` cannot rescue it: no lifetime extension through a returned reference.",
+     "GCC warns `-Wreturn-local-addr`. GCC 11 `-O0` crashed (it returns a null address); Clang 14 printed 1.",
+     "UBSan: *reference binding to null pointer*."
+    ],
+    "wrong": "\"Prints 1: `const&` extends the lifetime\"",
+    "cta": "The fix ➜"
+   },
+   {
+    "layout": "code",
+    "kicker": "The fix",
+    "title": "Drop the parentheses",
+    "columns": [
+     {
+      "label": "dangles",
+      "code": "return (v);",
+      "verdict": "`int&` to a local"
+     },
+     {
+      "label": "safe",
+      "code": "return v;",
+      "verdict": "`int` by value: prints 1",
+      "verdict_ok": true
+     }
+    ],
+    "tip": "`decltype` of a plain name is its declared type. Any other expression reports its value category.",
+    "takeaway": "In `decltype(auto)`, `return (name);` returns a reference. Never parenthesize a local."
+   }
+  ]
+ },
+ {
+  "id": "C01-P9",
+  "type": "code_puzzle",
+  "topic_no": 1,
+  "topic_short": "auto & decltype",
+  "source": "topic_01 practice Q9",
+  "text": {
+   "hook": "Two structured bindings of one pair:\nauto [a, b] = p; and auto& [c, d] = p;\nFour writes later, which of them reached p?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "C++17 structured bindings. The names are not what most people think they are.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "typededuction",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "puzzle",
+    "kicker": "Puzzle · Structured bindings",
+    "title": "What does this print?",
+    "code": "int main() {\n  std::pair<int, int> p{1, 2};\n  auto [a, b] = p;\n  auto& [c, d] = p;\n  a = 10;\n  c = 20;\n  d += b;\n  std::cout << p.first << ' ' << p.second\n            << ' ' << a << '\\n';\n}",
+    "options": [
+     "`10 4 10`",
+     "`1 2 10`",
+     "`20 4 10`",
+     "Compile error"
+    ],
+    "cta": "Work it out, then swipe ➜"
+   },
+   {
+    "layout": "answer",
+    "verdict": "C. 20 4 10",
+    "verdict_sub": "Each binding declares one hidden object",
+    "bullets": [
+     "`auto [a, b] = p;` copies `p` into a hidden object. `a`, `b` name its members: `a = 10` leaves `p` alone.",
+     "`auto& [c, d] = p;` makes the hidden object a reference to `p`: `c = 20` sets `p.first`.",
+     "`d += b` adds the copy's `second` (2) to `p.second`: 4."
+    ],
+    "wrong": "\"`10 4 10`: `a` writes into `p`\"",
+    "cta": "What the compiler writes ➜"
+   },
+   {
+    "layout": "code",
+    "kicker": "Desugared",
+    "title": "One hidden object per binding",
+    "code": "auto  e1 = p;   // hidden copy\nauto& e2 = p;   // hidden reference\n// a, b name e1.first, e1.second\n// c, d name e2.first, e2.second",
+    "tip": "`for (const auto& [key, value] : map)` binds a `const&` to each element: no copies.",
+    "takeaway": "`auto`, `auto&` or `const auto&` applies to the hidden object, not to each name."
+   }
+  ]
+ },
+ {
+  "id": "C01-P6",
+  "type": "code_puzzle",
+  "topic_no": 1,
+  "topic_short": "auto & decltype",
+  "source": "topic_01 practice Q6",
+  "text": {
+   "hook": "Uppercase the first letter of \"cat\".\nPrint the letter, the word and a two-letter tag.\nWhat appears on screen?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "No casts gone wrong, no UB. Just auto doing exactly what it is told.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "typededuction",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "puzzle",
+    "kicker": "Puzzle · auto",
+    "title": "What does this print?",
+    "code": "int main() {\n  std::string word = \"cat\";\n  auto up = std::toupper(\n      static_cast<unsigned char>(word[0]));\n  word[0] = up;\n  auto tag = std::string(1, up) + word.back();\n  std::cout << up << ' ' << word << ' '\n            << tag << '\\n';\n}",
+    "options": [
+     "`C Cat Ct`",
+     "`67 Cat Ct`",
+     "`67 Cat 67t`",
+     "Compile error"
+    ],
+    "cta": "Work it out, then swipe ➜"
+   },
+   {
+    "layout": "answer",
+    "verdict": "B. 67 Cat Ct",
+    "verdict_sub": "`up` is an `int`, not a `char`",
+    "bullets": [
+     "`std::toupper` is the C function `int toupper(int)`. `auto up` deduces exactly that: `int`, value 67.",
+     "Streaming an `int` prints the number.",
+     "`word[0] = up;` and `std::string(1, up)` convert back to `char` silently, so only the output shows it.",
+     "Same trap with `std::tolower` and `std::getchar()`."
+    ],
+    "wrong": "\"`C Cat Ct`: `toupper` returns a letter\"",
+    "cta": "The fix ➜"
+   },
+   {
+    "layout": "code",
+    "kicker": "The fix",
+    "title": "Say which type you want",
+    "code": "auto up = static_cast<char>(std::toupper(\n    static_cast<unsigned char>(word[0])));\n\n// prints: C Cat Ct",
+    "tip": "Or simply `char up = ...;`: spell the type when it carries meaning.",
+    "takeaway": "`auto` takes the declared return type, and C character functions return `int`."
+   }
+  ]
+ }
+]

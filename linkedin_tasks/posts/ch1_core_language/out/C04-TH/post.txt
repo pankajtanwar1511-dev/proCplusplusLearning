@@ -1,0 +1,19 @@
+=== POST TEXT ===
+"std::function is just a fancy function pointer."
+It owns a copy of the callable, may allocate, and calls through an indirection.
+
+The callables mental model, plus 6 myths. Swipe ➜ and save it.
+
+Inside:
+1. The callable family
+2. Template or type erasure?
+3. Inside std::function, and when it allocates
+4. Member pointers and how to accept a callable
+5. Six myths, busted (slides 8-9)
+
+Which myth did you believe? Comment the slide number.
+
+#cpp #cplusplus #moderncpp #lambdas #interviewprep
+
+=== FIRST COMMENT ===
+The myth busters are near the end ➜ Which one did you believe before reading? Reply below 👇

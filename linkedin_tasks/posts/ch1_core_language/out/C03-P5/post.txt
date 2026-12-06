@@ -1,0 +1,13 @@
+=== POST TEXT ===
+A counting lambda runs 6 times.
+Then it is called once more.
+What number comes out?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+Same result on GCC 11 and Clang 14.
+
+#cpp #cplusplus #lambdas #moderncpp #interviewprep
+
+=== FIRST COMMENT ===
+👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇

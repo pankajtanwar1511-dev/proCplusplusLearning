@@ -1,0 +1,1917 @@
+{
+ "chapter_title": "C++ Core Language & Object Model",
+ "summary": {
+  "chapter": "ch1_core_language",
+  "chapter_title": "C++ Core Language & Object Model",
+  "total_posts": 65,
+  "by_type": {
+   "theory": 13,
+   "code_puzzle": 52,
+   "concept": 0
+  },
+  "total_slides": 338,
+  "unrendered": [],
+  "appended": [],
+  "dropped": []
+ },
+ "posts": [
+  {
+   "id": "C03-TH",
+   "type": "theory",
+   "topic_no": 3,
+   "topic_short": "Lambdas",
+   "source": "topic_03 theory",
+   "hook": "A lambda is not a function.\nIt is a class the compiler writes for you, plus one object of it.\n\nHere is that class, plus 6 myths that fail interviews. Swipe ➜ and save it.",
+   "body": "Inside:\n1. The class behind the syntax\n2. Init-capture\n3. What is never captured\n4. Closure type facts\n5. Generic, template and recursive lambdas\n6. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "lambdas",
+    "moderncpp",
+    "interviewprep"
+   ],
+   "post_text": "A lambda is not a function.\nIt is a class the compiler writes for you, plus one object of it.\n\nHere is that class, plus 6 myths that fail interviews. Swipe ➜ and save it.\n\nInside:\n1. The class behind the syntax\n2. Init-capture\n3. What is never captured\n4. Closure type facts\n5. Generic, template and recursive lambdas\n6. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.\n\n#cpp #cplusplus #lambdas #moderncpp #interviewprep",
+   "first_comment": "Which slide was new to you? Comment the number 👇 and save the post for your interview prep.",
+   "slide_count": 10,
+   "slides": [
+    "C03-TH/s-01.png",
+    "C03-TH/s-02.png",
+    "C03-TH/s-03.png",
+    "C03-TH/s-04.png",
+    "C03-TH/s-05.png",
+    "C03-TH/s-06.png",
+    "C03-TH/s-07.png",
+    "C03-TH/s-08.png",
+    "C03-TH/s-09.png",
+    "C03-TH/s-10.png"
+   ],
+   "pdf": "C03-TH/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C03-P4",
+   "type": "code_puzzle",
+   "topic_no": 3,
+   "topic_short": "Lambdas",
+   "source": "topic_03 practice Q4",
+   "hook": "Six lambdas, one loop counter.\nThree capture with [&], three with [=].\nDo they all see the same i?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Compiles cleanly with -Wall -Wextra on GCC and Clang.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "lambdas",
+    "moderncpp",
+    "interviewprep"
+   ],
+   "post_text": "Six lambdas, one loop counter.\nThree capture with [&], three with [=].\nDo they all see the same i?\n\nLock in your answer below, then swipe ➜ to verify.\n\nCompiles cleanly with -Wall -Wextra on GCC and Clang.\n\n#cpp #cplusplus #lambdas #moderncpp #interviewprep",
+   "first_comment": "Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C03-P4/s-01.png",
+    "C03-P4/s-02.png",
+    "C03-P4/s-03.png",
+    "C03-P4/s-04.png"
+   ],
+   "pdf": "C03-P4/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C03-P7",
+   "type": "code_puzzle",
+   "topic_no": 3,
+   "topic_short": "Lambdas",
+   "source": "topic_03 practice Q7",
+   "hook": "[=] copies everything the lambda uses.\nSo this reader snapshots level = 1.\nThe member changes later. Right?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "A pattern from every callback and getter factory. Built with -std=c++20.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "lambdas",
+    "moderncpp",
+    "interviewprep"
+   ],
+   "post_text": "[=] copies everything the lambda uses.\nSo this reader snapshots level = 1.\nThe member changes later. Right?\n\nLock in your answer below, then swipe ➜ to verify.\n\nA pattern from every callback and getter factory. Built with -std=c++20.\n\n#cpp #cplusplus #lambdas #moderncpp #interviewprep",
+   "first_comment": "👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C03-P7/s-01.png",
+    "C03-P7/s-02.png",
+    "C03-P7/s-03.png",
+    "C03-P7/s-04.png"
+   ],
+   "pdf": "C03-P7/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C03-P5",
+   "type": "code_puzzle",
+   "topic_no": 3,
+   "topic_short": "Lambdas",
+   "source": "topic_03 practice Q5",
+   "hook": "A counting lambda runs 6 times.\nThen it is called once more.\nWhat number comes out?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Same result on GCC 11 and Clang 14.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "lambdas",
+    "moderncpp",
+    "interviewprep"
+   ],
+   "post_text": "A counting lambda runs 6 times.\nThen it is called once more.\nWhat number comes out?\n\nLock in your answer below, then swipe ➜ to verify.\n\nSame result on GCC 11 and Clang 14.\n\n#cpp #cplusplus #lambdas #moderncpp #interviewprep",
+   "first_comment": "👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C03-P5/s-01.png",
+    "C03-P5/s-02.png",
+    "C03-P5/s-03.png",
+    "C03-P5/s-04.png"
+   ],
+   "pdf": "C03-P5/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C03-P6",
+   "type": "code_puzzle",
+   "topic_no": 3,
+   "topic_short": "Lambdas",
+   "source": "topic_03 practice Q6",
+   "hook": "\"Add mutable and the lambda can change its copy.\"\nSo this retry counter decrements its captured value.\nDoes it compile?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Tried with -std=c++20 on GCC 11 and Clang 14.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "lambdas",
+    "moderncpp",
+    "interviewprep"
+   ],
+   "post_text": "\"Add mutable and the lambda can change its copy.\"\nSo this retry counter decrements its captured value.\nDoes it compile?\n\nLock in your answer below, then swipe ➜ to verify.\n\nTried with -std=c++20 on GCC 11 and Clang 14.\n\n#cpp #cplusplus #lambdas #moderncpp #interviewprep",
+   "first_comment": "Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C03-P6/s-01.png",
+    "C03-P6/s-02.png",
+    "C03-P6/s-03.png",
+    "C03-P6/s-04.png"
+   ],
+   "pdf": "C03-P6/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C05-TH",
+   "type": "theory",
+   "topic_no": 5,
+   "topic_short": "Virtual Dispatch",
+   "source": "topic_05 theory",
+   "hook": "\"A base pointer calls the base function, then C++ redirects it.\"\nThat is not how virtual dispatch works.\n\nThe real model, plus 6 myths that fail interviews. Swipe ➜ and save it.",
+   "body": "Inside:\n1. Static type vs dynamic type\n2. The usual vptr/vtable implementation\n3. Destructor rules\n4. override, final, covariant returns\n5. Slicing, access and cost\n6. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "oop",
+    "softwaredesign",
+    "interviewprep"
+   ],
+   "post_text": "\"A base pointer calls the base function, then C++ redirects it.\"\nThat is not how virtual dispatch works.\n\nThe real model, plus 6 myths that fail interviews. Swipe ➜ and save it.\n\nInside:\n1. Static type vs dynamic type\n2. The usual vptr/vtable implementation\n3. Destructor rules\n4. override, final, covariant returns\n5. Slicing, access and cost\n6. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.\n\n#cpp #cplusplus #oop #softwaredesign #interviewprep",
+   "first_comment": "Which slide was new to you? Comment the number 👇 and save the post for your interview prep.",
+   "slide_count": 10,
+   "slides": [
+    "C05-TH/s-01.png",
+    "C05-TH/s-02.png",
+    "C05-TH/s-03.png",
+    "C05-TH/s-04.png",
+    "C05-TH/s-05.png",
+    "C05-TH/s-06.png",
+    "C05-TH/s-07.png",
+    "C05-TH/s-08.png",
+    "C05-TH/s-09.png",
+    "C05-TH/s-10.png"
+   ],
+   "pdf": "C05-TH/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C05-P2",
+   "type": "code_puzzle",
+   "topic_no": 5,
+   "topic_short": "Virtual Dispatch",
+   "source": "topic_05 practice Q2",
+   "hook": "The base says scale = 1.\nThe override says scale = 2.\nThe call goes through a Shape reference. Which one wins?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "One object, two calls, two default values.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "oop",
+    "softwaredesign",
+    "interviewprep"
+   ],
+   "post_text": "The base says scale = 1.\nThe override says scale = 2.\nThe call goes through a Shape reference. Which one wins?\n\nLock in your answer below, then swipe ➜ to verify.\n\nOne object, two calls, two default values.\n\n#cpp #cplusplus #oop #softwaredesign #interviewprep",
+   "first_comment": "👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C05-P2/s-01.png",
+    "C05-P2/s-02.png",
+    "C05-P2/s-03.png",
+    "C05-P2/s-04.png"
+   ],
+   "pdf": "C05-P2/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C05-P3",
+   "type": "code_puzzle",
+   "topic_no": 5,
+   "topic_short": "Virtual Dispatch",
+   "source": "topic_05 practice Q3",
+   "hook": "The derived logger adds log(double).\nThe base already has a virtual log(int).\nCall log(7) twice, two different ways.\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Same object, same argument, two call paths.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "oop",
+    "softwaredesign",
+    "interviewprep"
+   ],
+   "post_text": "The derived logger adds log(double).\nThe base already has a virtual log(int).\nCall log(7) twice, two different ways.\n\nLock in your answer below, then swipe ➜ to verify.\n\nSame object, same argument, two call paths.\n\n#cpp #cplusplus #oop #softwaredesign #interviewprep",
+   "first_comment": "Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C05-P3/s-01.png",
+    "C05-P3/s-02.png",
+    "C05-P3/s-03.png",
+    "C05-P3/s-04.png"
+   ],
+   "pdf": "C05-P3/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C05-P6",
+   "type": "code_puzzle",
+   "topic_no": 5,
+   "topic_short": "Virtual Dispatch",
+   "source": "topic_05 practice Q6",
+   "hook": "Copy one 3D point into another through a Point&.\nNo pointers, no casts.\nWhat does a hold afterwards?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "A one-line assignment. The kind that passes code review.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "oop",
+    "softwaredesign",
+    "interviewprep"
+   ],
+   "post_text": "Copy one 3D point into another through a Point&.\nNo pointers, no casts.\nWhat does a hold afterwards?\n\nLock in your answer below, then swipe ➜ to verify.\n\nA one-line assignment. The kind that passes code review.\n\n#cpp #cplusplus #oop #softwaredesign #interviewprep",
+   "first_comment": "👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C05-P6/s-01.png",
+    "C05-P6/s-02.png",
+    "C05-P6/s-03.png",
+    "C05-P6/s-04.png"
+   ],
+   "pdf": "C05-P6/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C05-P12",
+   "type": "code_puzzle",
+   "topic_no": 5,
+   "topic_short": "Virtual Dispatch",
+   "source": "topic_05 practice Q12",
+   "hook": "The base constructor starts the task.\nstart() calls step(), which the derived class overrides.\nWhat happens when you build and run it?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "A pattern found in many task and plugin base classes.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "oop",
+    "softwaredesign",
+    "interviewprep"
+   ],
+   "post_text": "The base constructor starts the task.\nstart() calls step(), which the derived class overrides.\nWhat happens when you build and run it?\n\nLock in your answer below, then swipe ➜ to verify.\n\nA pattern found in many task and plugin base classes.\n\n#cpp #cplusplus #oop #softwaredesign #interviewprep",
+   "first_comment": "The answer is on the next page ➜ Comment your answer first, then compare.",
+   "slide_count": 4,
+   "slides": [
+    "C05-P12/s-01.png",
+    "C05-P12/s-02.png",
+    "C05-P12/s-03.png",
+    "C05-P12/s-04.png"
+   ],
+   "pdf": "C05-P12/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C10-TH",
+   "type": "theory",
+   "topic_no": 10,
+   "topic_short": "Undefined Behaviour",
+   "source": "topic_10 theory",
+   "hook": "\"Undefined behaviour just means it might crash.\"\nNo. It means the compiler may assume it never happens.\n\nThe mental model, the tools, and 6 myths that fail interviews. Swipe ➜ and save it.",
+   "body": "Inside:\n1. What the optimizer assumes\n2. UB vs unspecified vs implementation-defined\n3. The null check that disappears\n4. Sanitizers: what each one catches\n5. Cheap defences and core dumps\n6. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "debugging",
+    "programming",
+    "interviewprep"
+   ],
+   "post_text": "\"Undefined behaviour just means it might crash.\"\nNo. It means the compiler may assume it never happens.\n\nThe mental model, the tools, and 6 myths that fail interviews. Swipe ➜ and save it.\n\nInside:\n1. What the optimizer assumes\n2. UB vs unspecified vs implementation-defined\n3. The null check that disappears\n4. Sanitizers: what each one catches\n5. Cheap defences and core dumps\n6. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.\n\n#cpp #cplusplus #debugging #programming #interviewprep",
+   "first_comment": "📌 Save this for your next C++ interview. Which myth did you believe? Comment the slide number 👇",
+   "slide_count": 10,
+   "slides": [
+    "C10-TH/s-01.png",
+    "C10-TH/s-02.png",
+    "C10-TH/s-03.png",
+    "C10-TH/s-04.png",
+    "C10-TH/s-05.png",
+    "C10-TH/s-06.png",
+    "C10-TH/s-07.png",
+    "C10-TH/s-08.png",
+    "C10-TH/s-09.png",
+    "C10-TH/s-10.png"
+   ],
+   "pdf": "C10-TH/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C10-P7",
+   "type": "code_puzzle",
+   "topic_no": 10,
+   "topic_short": "Undefined Behaviour",
+   "source": "topic_10 practice Q7",
+   "hook": "Print a vector in reverse.\nFour lines, standard types, it passed code review.\nWhat does it print?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Which line would you flag in review?",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "debugging",
+    "programming",
+    "interviewprep"
+   ],
+   "post_text": "Print a vector in reverse.\nFour lines, standard types, it passed code review.\nWhat does it print?\n\nLock in your answer below, then swipe ➜ to verify.\n\nWhich line would you flag in review?\n\n#cpp #cplusplus #debugging #programming #interviewprep",
+   "first_comment": "Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C10-P7/s-01.png",
+    "C10-P7/s-02.png",
+    "C10-P7/s-03.png",
+    "C10-P7/s-04.png"
+   ],
+   "pdf": "C10-P7/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C10-P1",
+   "type": "code_puzzle",
+   "topic_no": 10,
+   "topic_short": "Undefined Behaviour",
+   "source": "topic_10 practice Q1",
+   "hook": "Double i until it goes negative, count the steps.\nSame source, same compiler, two optimization levels.\nHow many iterations?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "No warning, even with -Wall -Wextra.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "debugging",
+    "programming",
+    "interviewprep"
+   ],
+   "post_text": "Double i until it goes negative, count the steps.\nSame source, same compiler, two optimization levels.\nHow many iterations?\n\nLock in your answer below, then swipe ➜ to verify.\n\nNo warning, even with -Wall -Wextra.\n\n#cpp #cplusplus #debugging #programming #interviewprep",
+   "first_comment": "👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C10-P1/s-01.png",
+    "C10-P1/s-02.png",
+    "C10-P1/s-03.png",
+    "C10-P1/s-04.png"
+   ],
+   "pdf": "C10-P1/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C10-P4",
+   "type": "code_puzzle",
+   "topic_no": 10,
+   "topic_short": "Undefined Behaviour",
+   "source": "topic_10 practice Q4",
+   "hook": "Every numbered line here was UB in C++14.\nCompile it with -std=c++17 instead.\nIs it still UB? If not, what prints?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "GCC still prints -Wsequence-point warnings in C++17 mode.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "debugging",
+    "programming",
+    "interviewprep"
+   ],
+   "post_text": "Every numbered line here was UB in C++14.\nCompile it with -std=c++17 instead.\nIs it still UB? If not, what prints?\n\nLock in your answer below, then swipe ➜ to verify.\n\nGCC still prints -Wsequence-point warnings in C++17 mode.\n\n#cpp #cplusplus #debugging #programming #interviewprep",
+   "first_comment": "The answer is on the next page ➜ Comment your answer first, then compare.",
+   "slide_count": 4,
+   "slides": [
+    "C10-P4/s-01.png",
+    "C10-P4/s-02.png",
+    "C10-P4/s-03.png",
+    "C10-P4/s-04.png"
+   ],
+   "pdf": "C10-P4/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C10-P5",
+   "type": "code_puzzle",
+   "topic_no": 10,
+   "topic_short": "Undefined Behaviour",
+   "source": "topic_10 practice Q5",
+   "hook": "Two helper calls inside one function call.\nEach prints one letter.\nLR or RL? And is it even legal?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Tried on GCC 11 and Clang 14 with -Wall -Wextra: no warnings.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "debugging",
+    "programming",
+    "interviewprep"
+   ],
+   "post_text": "Two helper calls inside one function call.\nEach prints one letter.\nLR or RL? And is it even legal?\n\nLock in your answer below, then swipe ➜ to verify.\n\nTried on GCC 11 and Clang 14 with -Wall -Wextra: no warnings.\n\n#cpp #cplusplus #debugging #programming #interviewprep",
+   "first_comment": "👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C10-P5/s-01.png",
+    "C10-P5/s-02.png",
+    "C10-P5/s-03.png",
+    "C10-P5/s-04.png"
+   ],
+   "pdf": "C10-P5/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C07-TH",
+   "type": "theory",
+   "topic_no": 7,
+   "topic_short": "Casts & Conversions",
+   "source": "topic_07 theory",
+   "hook": "\"A C-style cast is just a shorter static_cast.\"\nIt is not. It silently falls back to const_cast and reinterpret_cast.\n\nThe 4 casts and the conversions C++ does for you, plus 6 myths. Swipe ➜ and save it.",
+   "body": "Inside:\n1. One intent per named cast\n2. How dynamic_cast fails\n3. typeid: exact type vs is-a\n4. Type punning done right\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "programming",
+    "interviewprep"
+   ],
+   "post_text": "\"A C-style cast is just a shorter static_cast.\"\nIt is not. It silently falls back to const_cast and reinterpret_cast.\n\nThe 4 casts and the conversions C++ does for you, plus 6 myths. Swipe ➜ and save it.\n\nInside:\n1. One intent per named cast\n2. How dynamic_cast fails\n3. typeid: exact type vs is-a\n4. Type punning done right\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.\n\n#cpp #cplusplus #moderncpp #programming #interviewprep",
+   "first_comment": "Which slide was new to you? Comment the number 👇 and save the post for your interview prep.",
+   "slide_count": 10,
+   "slides": [
+    "C07-TH/s-01.png",
+    "C07-TH/s-02.png",
+    "C07-TH/s-03.png",
+    "C07-TH/s-04.png",
+    "C07-TH/s-05.png",
+    "C07-TH/s-06.png",
+    "C07-TH/s-07.png",
+    "C07-TH/s-08.png",
+    "C07-TH/s-09.png",
+    "C07-TH/s-10.png"
+   ],
+   "pdf": "C07-TH/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C07-P6",
+   "type": "code_puzzle",
+   "topic_no": 7,
+   "topic_short": "Casts & Conversions",
+   "source": "topic_07 practice Q6",
+   "hook": "The balance is -5. The limit is 10.\nOne check holds the limit as unsigned, one as unsigned short.\nIs -5 below 10 both times?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "No overflow, no UB. Just the arithmetic conversions every comparison goes through.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "programming",
+    "interviewprep"
+   ],
+   "post_text": "The balance is -5. The limit is 10.\nOne check holds the limit as unsigned, one as unsigned short.\nIs -5 below 10 both times?\n\nLock in your answer below, then swipe ➜ to verify.\n\nNo overflow, no UB. Just the arithmetic conversions every comparison goes through.\n\n#cpp #cplusplus #moderncpp #programming #interviewprep",
+   "first_comment": "The answer is on the next page ➜ Comment your answer first, then compare.",
+   "slide_count": 4,
+   "slides": [
+    "C07-P6/s-01.png",
+    "C07-P6/s-02.png",
+    "C07-P6/s-03.png",
+    "C07-P6/s-04.png"
+   ],
+   "pdf": "C07-P6/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C07-P8",
+   "type": "code_puzzle",
+   "topic_no": 7,
+   "topic_short": "Casts & Conversions",
+   "source": "topic_07 practice Q8",
+   "hook": "Four overloads: int, double, bool, std::string.\nYou call put(\"hello\").\nThe string overload is right there. Which one runs?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Five calls, five overload resolutions. Every one follows the same ranking.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "programming",
+    "interviewprep"
+   ],
+   "post_text": "Four overloads: int, double, bool, std::string.\nYou call put(\"hello\").\nThe string overload is right there. Which one runs?\n\nLock in your answer below, then swipe ➜ to verify.\n\nFive calls, five overload resolutions. Every one follows the same ranking.\n\n#cpp #cplusplus #moderncpp #programming #interviewprep",
+   "first_comment": "Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C07-P8/s-01.png",
+    "C07-P8/s-02.png",
+    "C07-P8/s-03.png",
+    "C07-P8/s-04.png"
+   ],
+   "pdf": "C07-P8/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C07-P1",
+   "type": "code_puzzle",
+   "topic_no": 7,
+   "topic_short": "Casts & Conversions",
+   "source": "topic_07 practice Q1",
+   "hook": "\"We only ever get clicks here.\"\nSo static_cast<Click*> is safe. It compiled. It passed review.\nThen a key event arrived.\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Two calls to the same handler: a click, then a key.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "programming",
+    "interviewprep"
+   ],
+   "post_text": "\"We only ever get clicks here.\"\nSo static_cast<Click*> is safe. It compiled. It passed review.\nThen a key event arrived.\n\nLock in your answer below, then swipe ➜ to verify.\n\nTwo calls to the same handler: a click, then a key.\n\n#cpp #cplusplus #moderncpp #programming #interviewprep",
+   "first_comment": "The answer is on the next page ➜ Comment your answer first, then compare.",
+   "slide_count": 4,
+   "slides": [
+    "C07-P1/s-01.png",
+    "C07-P1/s-02.png",
+    "C07-P1/s-03.png",
+    "C07-P1/s-04.png"
+   ],
+   "pdf": "C07-P1/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C07-P3",
+   "type": "code_puzzle",
+   "topic_no": 7,
+   "topic_short": "Casts & Conversions",
+   "source": "topic_07 practice Q3",
+   "hook": "dynamic_cast is the safe cast.\nIt returns nullptr when the type is wrong.\nHere the type is right. So this prints 3. Right?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Eight lines, one dynamic_cast, a hierarchy you have written many times.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "programming",
+    "interviewprep"
+   ],
+   "post_text": "dynamic_cast is the safe cast.\nIt returns nullptr when the type is wrong.\nHere the type is right. So this prints 3. Right?\n\nLock in your answer below, then swipe ➜ to verify.\n\nEight lines, one dynamic_cast, a hierarchy you have written many times.\n\n#cpp #cplusplus #moderncpp #programming #interviewprep",
+   "first_comment": "👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C07-P3/s-01.png",
+    "C07-P3/s-02.png",
+    "C07-P3/s-03.png",
+    "C07-P3/s-04.png"
+   ],
+   "pdf": "C07-P3/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C01-TH",
+   "type": "theory",
+   "topic_no": 1,
+   "topic_short": "auto & decltype",
+   "source": "topic_01 theory",
+   "hook": "\"auto x{5}; is an initializer_list.\"\nNot since C++17. It is an int.\n\nThe auto and decltype rules interviews actually ask, plus 6 myths. Swipe ➜ and save it.",
+   "body": "Inside:\n1. What plain auto drops\n2. Braces: the = decides\n3. const auto vs const auto*\n4. Deduced return types\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "typededuction",
+    "interviewprep"
+   ],
+   "post_text": "\"auto x{5}; is an initializer_list.\"\nNot since C++17. It is an int.\n\nThe auto and decltype rules interviews actually ask, plus 6 myths. Swipe ➜ and save it.\n\nInside:\n1. What plain auto drops\n2. Braces: the = decides\n3. const auto vs const auto*\n4. Deduced return types\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.\n\n#cpp #cplusplus #moderncpp #typededuction #interviewprep",
+   "first_comment": "Which slide was new to you? Comment the number 👇 and save the post for your interview prep.",
+   "slide_count": 10,
+   "slides": [
+    "C01-TH/s-01.png",
+    "C01-TH/s-02.png",
+    "C01-TH/s-03.png",
+    "C01-TH/s-04.png",
+    "C01-TH/s-05.png",
+    "C01-TH/s-06.png",
+    "C01-TH/s-07.png",
+    "C01-TH/s-08.png",
+    "C01-TH/s-09.png",
+    "C01-TH/s-10.png"
+   ],
+   "pdf": "C01-TH/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C01-P3",
+   "type": "code_puzzle",
+   "topic_no": 1,
+   "topic_short": "auto & decltype",
+   "source": "topic_01 practice Q3",
+   "hook": "name() returns a const std::string&.\nauto a = w.name(); Then the widget is renamed.\nWhat does a hold now?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Two variables, the same getter, one rename.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "typededuction",
+    "interviewprep"
+   ],
+   "post_text": "name() returns a const std::string&.\nauto a = w.name(); Then the widget is renamed.\nWhat does a hold now?\n\nLock in your answer below, then swipe ➜ to verify.\n\nTwo variables, the same getter, one rename.\n\n#cpp #cplusplus #moderncpp #typededuction #interviewprep",
+   "first_comment": "👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C01-P3/s-01.png",
+    "C01-P3/s-02.png",
+    "C01-P3/s-03.png",
+    "C01-P3/s-04.png"
+   ],
+   "pdf": "C01-P3/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C01-P2",
+   "type": "code_puzzle",
+   "topic_no": 1,
+   "topic_short": "auto & decltype",
+   "source": "topic_01 practice Q2",
+   "hook": "decltype(auto) returns exactly what you return.\nThis function returns a local int, in parentheses.\nWhat does main print?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "C++14 decltype(auto). Trace the deduced return type.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "typededuction",
+    "interviewprep"
+   ],
+   "post_text": "decltype(auto) returns exactly what you return.\nThis function returns a local int, in parentheses.\nWhat does main print?\n\nLock in your answer below, then swipe ➜ to verify.\n\nC++14 decltype(auto). Trace the deduced return type.\n\n#cpp #cplusplus #moderncpp #typededuction #interviewprep",
+   "first_comment": "The answer is on the next page ➜ Comment your answer first, then compare.",
+   "slide_count": 4,
+   "slides": [
+    "C01-P2/s-01.png",
+    "C01-P2/s-02.png",
+    "C01-P2/s-03.png",
+    "C01-P2/s-04.png"
+   ],
+   "pdf": "C01-P2/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C01-P9",
+   "type": "code_puzzle",
+   "topic_no": 1,
+   "topic_short": "auto & decltype",
+   "source": "topic_01 practice Q9",
+   "hook": "Two structured bindings of one pair:\nauto [a, b] = p; and auto& [c, d] = p;\nFour writes later, which of them reached p?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "C++17 structured bindings. The names are not what most people think they are.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "typededuction",
+    "interviewprep"
+   ],
+   "post_text": "Two structured bindings of one pair:\nauto [a, b] = p; and auto& [c, d] = p;\nFour writes later, which of them reached p?\n\nLock in your answer below, then swipe ➜ to verify.\n\nC++17 structured bindings. The names are not what most people think they are.\n\n#cpp #cplusplus #moderncpp #typededuction #interviewprep",
+   "first_comment": "👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C01-P9/s-01.png",
+    "C01-P9/s-02.png",
+    "C01-P9/s-03.png",
+    "C01-P9/s-04.png"
+   ],
+   "pdf": "C01-P9/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C01-P6",
+   "type": "code_puzzle",
+   "topic_no": 1,
+   "topic_short": "auto & decltype",
+   "source": "topic_01 practice Q6",
+   "hook": "Uppercase the first letter of \"cat\".\nPrint the letter, the word and a two-letter tag.\nWhat appears on screen?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "No casts gone wrong, no UB. Just auto doing exactly what it is told.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "typededuction",
+    "interviewprep"
+   ],
+   "post_text": "Uppercase the first letter of \"cat\".\nPrint the letter, the word and a two-letter tag.\nWhat appears on screen?\n\nLock in your answer below, then swipe ➜ to verify.\n\nNo casts gone wrong, no UB. Just auto doing exactly what it is told.\n\n#cpp #cplusplus #moderncpp #typededuction #interviewprep",
+   "first_comment": "Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C01-P6/s-01.png",
+    "C01-P6/s-02.png",
+    "C01-P6/s-03.png",
+    "C01-P6/s-04.png"
+   ],
+   "pdf": "C01-P6/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C02-TH",
+   "type": "theory",
+   "topic_no": 2,
+   "topic_short": "Perfect Forwarding",
+   "source": "topic_02 theory",
+   "hook": "\"std::forward converts its argument to an rvalue.\"\nOnly sometimes. That \"sometimes\" is the whole point.\n\nPerfect forwarding on one page, plus 6 myths that fail interviews. Swipe ➜ and save it.",
+   "body": "Inside:\n1. Two ingredients of perfect forwarding\n2. What T becomes\n3. Reference collapsing\n4. move vs forward\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "movesemantics",
+    "interviewprep"
+   ],
+   "post_text": "\"std::forward converts its argument to an rvalue.\"\nOnly sometimes. That \"sometimes\" is the whole point.\n\nPerfect forwarding on one page, plus 6 myths that fail interviews. Swipe ➜ and save it.\n\nInside:\n1. Two ingredients of perfect forwarding\n2. What T becomes\n3. Reference collapsing\n4. move vs forward\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.\n\n#cpp #cplusplus #moderncpp #movesemantics #interviewprep",
+   "first_comment": "📌 Save this for your next C++ interview. Which myth did you believe? Comment the slide number 👇",
+   "slide_count": 10,
+   "slides": [
+    "C02-TH/s-01.png",
+    "C02-TH/s-02.png",
+    "C02-TH/s-03.png",
+    "C02-TH/s-04.png",
+    "C02-TH/s-05.png",
+    "C02-TH/s-06.png",
+    "C02-TH/s-07.png",
+    "C02-TH/s-08.png",
+    "C02-TH/s-09.png",
+    "C02-TH/s-10.png"
+   ],
+   "pdf": "C02-TH/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C02-P1",
+   "type": "code_puzzle",
+   "topic_no": 2,
+   "topic_short": "Perfect Forwarding",
+   "source": "topic_02 practice Q1",
+   "hook": "add(user) should store a copy of the name.\nThe tests pass only temporaries. They are green.\nNow a caller passes a named string.\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "A generic add() taking T&&. Trace both calls.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "movesemantics",
+    "interviewprep"
+   ],
+   "post_text": "add(user) should store a copy of the name.\nThe tests pass only temporaries. They are green.\nNow a caller passes a named string.\n\nLock in your answer below, then swipe ➜ to verify.\n\nA generic add() taking T&&. Trace both calls.\n\n#cpp #cplusplus #moderncpp #movesemantics #interviewprep",
+   "first_comment": "👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C02-P1/s-01.png",
+    "C02-P1/s-02.png",
+    "C02-P1/s-03.png",
+    "C02-P1/s-04.png"
+   ],
+   "pdf": "C02-P1/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C02-P3",
+   "type": "code_puzzle",
+   "topic_no": 2,
+   "topic_short": "Perfect Forwarding",
+   "source": "topic_02 practice Q3",
+   "hook": "Tag has a copy constructor and a generic one.\nCopy a const Tag, then a non-const Tag.\nDo both compile? What prints?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "A generic constructor next to a copy constructor. Which one does overload resolution pick?",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "movesemantics",
+    "interviewprep"
+   ],
+   "post_text": "Tag has a copy constructor and a generic one.\nCopy a const Tag, then a non-const Tag.\nDo both compile? What prints?\n\nLock in your answer below, then swipe ➜ to verify.\n\nA generic constructor next to a copy constructor. Which one does overload resolution pick?\n\n#cpp #cplusplus #moderncpp #movesemantics #interviewprep",
+   "first_comment": "The answer is on the next page ➜ Comment your answer first, then compare.",
+   "slide_count": 4,
+   "slides": [
+    "C02-P3/s-01.png",
+    "C02-P3/s-02.png",
+    "C02-P3/s-03.png",
+    "C02-P3/s-04.png"
+   ],
+   "pdf": "C02-P3/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C02-P4",
+   "type": "code_puzzle",
+   "topic_no": 2,
+   "topic_short": "Perfect Forwarding",
+   "source": "topic_02 practice Q4",
+   "hook": "Broadcast one message to 3 inboxes.\nOnce with a named string, once with a temporary.\nWhat lands in the 6 inboxes?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "std::forward<T> is spelled correctly. Trace both calls.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "movesemantics",
+    "interviewprep"
+   ],
+   "post_text": "Broadcast one message to 3 inboxes.\nOnce with a named string, once with a temporary.\nWhat lands in the 6 inboxes?\n\nLock in your answer below, then swipe ➜ to verify.\n\nstd::forward<T> is spelled correctly. Trace both calls.\n\n#cpp #cplusplus #moderncpp #movesemantics #interviewprep",
+   "first_comment": "👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C02-P4/s-01.png",
+    "C02-P4/s-02.png",
+    "C02-P4/s-03.png",
+    "C02-P4/s-04.png"
+   ],
+   "pdf": "C02-P4/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C02-P2",
+   "type": "code_puzzle",
+   "topic_no": 2,
+   "topic_short": "Perfect Forwarding",
+   "source": "topic_02 practice Q2",
+   "hook": "It is a template. It takes T&&. It calls std::forward<T>.\nSo it accepts lvalues and rvalues. Right?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Two calls to set(): a temporary, then a named string.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "movesemantics",
+    "interviewprep"
+   ],
+   "post_text": "It is a template. It takes T&&. It calls std::forward<T>.\nSo it accepts lvalues and rvalues. Right?\n\nLock in your answer below, then swipe ➜ to verify.\n\nTwo calls to set(): a temporary, then a named string.\n\n#cpp #cplusplus #moderncpp #movesemantics #interviewprep",
+   "first_comment": "The answer is on the next page ➜ Comment your answer first, then compare.",
+   "slide_count": 4,
+   "slides": [
+    "C02-P2/s-01.png",
+    "C02-P2/s-02.png",
+    "C02-P2/s-03.png",
+    "C02-P2/s-04.png"
+   ],
+   "pdf": "C02-P2/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C08-TH",
+   "type": "theory",
+   "topic_no": 8,
+   "topic_short": "Exceptions",
+   "source": "topic_08 theory",
+   "hook": "\"An exception that escapes a noexcept function is UB.\"\nIt is not. It is well defined, and fatal.\n\nThe exception mental model, plus 6 myths that fail interviews. Swipe ➜ and save it.",
+   "body": "Inside:\n1. From throw to catch, in two phases\n2. Handler order\n3. What noexcept promises, and the noexcept operator\n4. Who is noexcept without saying so\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "exceptions",
+    "moderncpp",
+    "interviewprep"
+   ],
+   "post_text": "\"An exception that escapes a noexcept function is UB.\"\nIt is not. It is well defined, and fatal.\n\nThe exception mental model, plus 6 myths that fail interviews. Swipe ➜ and save it.\n\nInside:\n1. From throw to catch, in two phases\n2. Handler order\n3. What noexcept promises, and the noexcept operator\n4. Who is noexcept without saying so\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.\n\n#cpp #cplusplus #exceptions #moderncpp #interviewprep",
+   "first_comment": "📌 Save this for your next C++ interview. Which myth did you believe? Comment the slide number 👇",
+   "slide_count": 10,
+   "slides": [
+    "C08-TH/s-01.png",
+    "C08-TH/s-02.png",
+    "C08-TH/s-03.png",
+    "C08-TH/s-04.png",
+    "C08-TH/s-05.png",
+    "C08-TH/s-06.png",
+    "C08-TH/s-07.png",
+    "C08-TH/s-08.png",
+    "C08-TH/s-09.png",
+    "C08-TH/s-10.png"
+   ],
+   "pdf": "C08-TH/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C08-P2",
+   "type": "code_puzzle",
+   "topic_no": 8,
+   "topic_short": "Exceptions",
+   "source": "topic_08 practice Q2",
+   "hook": "throw \"disk full\" meets catch (const std::string&).\nthrow 7 meets catch (long).\nBoth convert easily. Right?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Compiles cleanly with -Wall -Wextra.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "exceptions",
+    "moderncpp",
+    "interviewprep"
+   ],
+   "post_text": "throw \"disk full\" meets catch (const std::string&).\nthrow 7 meets catch (long).\nBoth convert easily. Right?\n\nLock in your answer below, then swipe ➜ to verify.\n\nCompiles cleanly with -Wall -Wextra.\n\n#cpp #cplusplus #exceptions #moderncpp #interviewprep",
+   "first_comment": "👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C08-P2/s-01.png",
+    "C08-P2/s-02.png",
+    "C08-P2/s-03.png",
+    "C08-P2/s-04.png"
+   ],
+   "pdf": "C08-P2/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C08-P1",
+   "type": "code_puzzle",
+   "topic_no": 8,
+   "topic_short": "Exceptions",
+   "source": "topic_08 practice Q1",
+   "hook": "The handler bumps attempts to 5, then rethrows.\nThe outer handler logs the count.\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Read every character of the inner catch.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "exceptions",
+    "moderncpp",
+    "interviewprep"
+   ],
+   "post_text": "The handler bumps attempts to 5, then rethrows.\nThe outer handler logs the count.\n\nLock in your answer below, then swipe ➜ to verify.\n\nRead every character of the inner catch.\n\n#cpp #cplusplus #exceptions #moderncpp #interviewprep",
+   "first_comment": "Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C08-P1/s-01.png",
+    "C08-P1/s-02.png",
+    "C08-P1/s-03.png",
+    "C08-P1/s-04.png"
+   ],
+   "pdf": "C08-P1/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C08-P9",
+   "type": "code_puzzle",
+   "topic_no": 8,
+   "topic_short": "Exceptions",
+   "source": "topic_08 practice Q9",
+   "hook": "A shared reportError() helper starts with try { throw; }.\nIt works in every catch block. Then validate() calls it directly.\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "A popular \"exception dispatcher\" idiom, used one call too far.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "exceptions",
+    "moderncpp",
+    "interviewprep"
+   ],
+   "post_text": "A shared reportError() helper starts with try { throw; }.\nIt works in every catch block. Then validate() calls it directly.\n\nLock in your answer below, then swipe ➜ to verify.\n\nA popular \"exception dispatcher\" idiom, used one call too far.\n\n#cpp #cplusplus #exceptions #moderncpp #interviewprep",
+   "first_comment": "The answer is on the next page ➜ Comment your answer first, then compare.",
+   "slide_count": 4,
+   "slides": [
+    "C08-P9/s-01.png",
+    "C08-P9/s-02.png",
+    "C08-P9/s-03.png",
+    "C08-P9/s-04.png"
+   ],
+   "pdf": "C08-P9/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C08-P5",
+   "type": "code_puzzle",
+   "topic_no": 8,
+   "topic_short": "Exceptions",
+   "source": "topic_08 practice Q5",
+   "hook": "A timer API demands a noexcept callback.\nYou pass a plain function that never throws.\nC++17. Does it compile?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "One callback, one alias, one call.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "exceptions",
+    "moderncpp",
+    "interviewprep"
+   ],
+   "post_text": "A timer API demands a noexcept callback.\nYou pass a plain function that never throws.\nC++17. Does it compile?\n\nLock in your answer below, then swipe ➜ to verify.\n\nOne callback, one alias, one call.\n\n#cpp #cplusplus #exceptions #moderncpp #interviewprep",
+   "first_comment": "👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C08-P5/s-01.png",
+    "C08-P5/s-02.png",
+    "C08-P5/s-03.png",
+    "C08-P5/s-04.png"
+   ],
+   "pdf": "C08-P5/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C11-TH",
+   "type": "theory",
+   "topic_no": 11,
+   "topic_short": "Modern C++",
+   "source": "topic_11 theory",
+   "hook": "\"Modern C++ means C++11.\"\nC++17, 20 and 23 changed everyday code too, and every feature brings a trap.\n\nThe feature map, plus 6 myths that fail interviews. Swipe ➜ and save it.",
+   "body": "Inside:\n1. One theme per standard\n2. Braces and initializer_list\n3. nullptr, enum class, C++17/20 helpers\n4. <=> and the newer library tools\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "cpp20",
+    "interviewprep"
+   ],
+   "post_text": "\"Modern C++ means C++11.\"\nC++17, 20 and 23 changed everyday code too, and every feature brings a trap.\n\nThe feature map, plus 6 myths that fail interviews. Swipe ➜ and save it.\n\nInside:\n1. One theme per standard\n2. Braces and initializer_list\n3. nullptr, enum class, C++17/20 helpers\n4. <=> and the newer library tools\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.\n\n#cpp #cplusplus #moderncpp #cpp20 #interviewprep",
+   "first_comment": "The myth busters are near the end ➜ Which one did you believe before reading? Reply below 👇",
+   "slide_count": 10,
+   "slides": [
+    "C11-TH/s-01.png",
+    "C11-TH/s-02.png",
+    "C11-TH/s-03.png",
+    "C11-TH/s-04.png",
+    "C11-TH/s-05.png",
+    "C11-TH/s-06.png",
+    "C11-TH/s-07.png",
+    "C11-TH/s-08.png",
+    "C11-TH/s-09.png",
+    "C11-TH/s-10.png"
+   ],
+   "pdf": "C11-TH/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C11-P12",
+   "type": "code_puzzle",
+   "topic_no": 11,
+   "topic_short": "Modern C++",
+   "source": "topic_11 practice Q12",
+   "hook": "Counter() needs the same setup as Counter(int).\nSo its body just calls Counter(42). Code reuse. Right?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "GCC 11 compiles it without a single warning, even with -Wall -Wextra.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "cpp20",
+    "interviewprep"
+   ],
+   "post_text": "Counter() needs the same setup as Counter(int).\nSo its body just calls Counter(42). Code reuse. Right?\n\nLock in your answer below, then swipe ➜ to verify.\n\nGCC 11 compiles it without a single warning, even with -Wall -Wextra.\n\n#cpp #cplusplus #moderncpp #cpp20 #interviewprep",
+   "first_comment": "👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C11-P12/s-01.png",
+    "C11-P12/s-02.png",
+    "C11-P12/s-03.png",
+    "C11-P12/s-04.png"
+   ],
+   "pdf": "C11-P12/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C11-P9",
+   "type": "code_puzzle",
+   "topic_no": 11,
+   "topic_short": "Modern C++",
+   "source": "topic_11 practice Q9",
+   "hook": "A C++20 views pipeline: transform every value, then keep the big ones.\n4 inputs. How many times does the transform run?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Count the calls before you count the sum.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "cpp20",
+    "interviewprep"
+   ],
+   "post_text": "A C++20 views pipeline: transform every value, then keep the big ones.\n4 inputs. How many times does the transform run?\n\nLock in your answer below, then swipe ➜ to verify.\n\nCount the calls before you count the sum.\n\n#cpp #cplusplus #moderncpp #cpp20 #interviewprep",
+   "first_comment": "👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C11-P9/s-01.png",
+    "C11-P9/s-02.png",
+    "C11-P9/s-03.png",
+    "C11-P9/s-04.png"
+   ],
+   "pdf": "C11-P9/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C11-P7",
+   "type": "code_puzzle",
+   "topic_no": 11,
+   "topic_short": "Modern C++",
+   "source": "topic_11 practice Q7",
+   "hook": "Two samples: same channel, both values NaN.\nThe comparison is a one-line = default.\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Five comparisons, then one more.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "cpp20",
+    "interviewprep"
+   ],
+   "post_text": "Two samples: same channel, both values NaN.\nThe comparison is a one-line = default.\n\nLock in your answer below, then swipe ➜ to verify.\n\nFive comparisons, then one more.\n\n#cpp #cplusplus #moderncpp #cpp20 #interviewprep",
+   "first_comment": "The answer is on the next page ➜ Comment your answer first, then compare.",
+   "slide_count": 4,
+   "slides": [
+    "C11-P7/s-01.png",
+    "C11-P7/s-02.png",
+    "C11-P7/s-03.png",
+    "C11-P7/s-04.png"
+   ],
+   "pdf": "C11-P7/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C11-P2",
+   "type": "code_puzzle",
+   "topic_no": 11,
+   "topic_short": "Modern C++",
+   "source": "topic_11 practice Q2",
+   "hook": "Timer t(); reads like \"make a Timer with no arguments\".\nThen t.start();\nDoes it compile?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Two lines in main. Read them like the compiler does.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "cpp20",
+    "interviewprep"
+   ],
+   "post_text": "Timer t(); reads like \"make a Timer with no arguments\".\nThen t.start();\nDoes it compile?\n\nLock in your answer below, then swipe ➜ to verify.\n\nTwo lines in main. Read them like the compiler does.\n\n#cpp #cplusplus #moderncpp #cpp20 #interviewprep",
+   "first_comment": "👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C11-P2/s-01.png",
+    "C11-P2/s-02.png",
+    "C11-P2/s-03.png",
+    "C11-P2/s-04.png"
+   ],
+   "pdf": "C11-P2/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C04-TH",
+   "type": "theory",
+   "topic_no": 4,
+   "topic_short": "Callables",
+   "source": "topic_04 theory",
+   "hook": "\"std::function is just a fancy function pointer.\"\nIt owns a copy of the callable, may allocate, and calls through an indirection.\n\nThe callables mental model, plus 6 myths. Swipe ➜ and save it.",
+   "body": "Inside:\n1. The callable family\n2. Template or type erasure?\n3. Inside std::function, and when it allocates\n4. Member pointers and how to accept a callable\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "lambdas",
+    "interviewprep"
+   ],
+   "post_text": "\"std::function is just a fancy function pointer.\"\nIt owns a copy of the callable, may allocate, and calls through an indirection.\n\nThe callables mental model, plus 6 myths. Swipe ➜ and save it.\n\nInside:\n1. The callable family\n2. Template or type erasure?\n3. Inside std::function, and when it allocates\n4. Member pointers and how to accept a callable\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.\n\n#cpp #cplusplus #moderncpp #lambdas #interviewprep",
+   "first_comment": "The myth busters are near the end ➜ Which one did you believe before reading? Reply below 👇",
+   "slide_count": 10,
+   "slides": [
+    "C04-TH/s-01.png",
+    "C04-TH/s-02.png",
+    "C04-TH/s-03.png",
+    "C04-TH/s-04.png",
+    "C04-TH/s-05.png",
+    "C04-TH/s-06.png",
+    "C04-TH/s-07.png",
+    "C04-TH/s-08.png",
+    "C04-TH/s-09.png",
+    "C04-TH/s-10.png"
+   ],
+   "pdf": "C04-TH/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C04-P3",
+   "type": "code_puzzle",
+   "topic_no": 4,
+   "topic_short": "Callables",
+   "source": "topic_04 practice Q3",
+   "hook": "addTen takes an int& and adds 10.\nstd::bind wires it to score, and the result is called twice.\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "It compiles without a warning. The output is the whole question.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "lambdas",
+    "interviewprep"
+   ],
+   "post_text": "addTen takes an int& and adds 10.\nstd::bind wires it to score, and the result is called twice.\n\nLock in your answer below, then swipe ➜ to verify.\n\nIt compiles without a warning. The output is the whole question.\n\n#cpp #cplusplus #moderncpp #lambdas #interviewprep",
+   "first_comment": "Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C04-P3/s-01.png",
+    "C04-P3/s-02.png",
+    "C04-P3/s-03.png",
+    "C04-P3/s-04.png"
+   ],
+   "pdf": "C04-P3/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C04-P8",
+   "type": "code_puzzle",
+   "topic_no": 4,
+   "topic_short": "Callables",
+   "source": "topic_04 practice Q8",
+   "hook": "A recursive factorial lives in a std::function.\nYou save a copy, then clear the original.\nThe copy still has the whole lambda. Right?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "No threads, no lifetimes ending. Just one copy and one assignment.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "lambdas",
+    "interviewprep"
+   ],
+   "post_text": "A recursive factorial lives in a std::function.\nYou save a copy, then clear the original.\nThe copy still has the whole lambda. Right?\n\nLock in your answer below, then swipe ➜ to verify.\n\nNo threads, no lifetimes ending. Just one copy and one assignment.\n\n#cpp #cplusplus #moderncpp #lambdas #interviewprep",
+   "first_comment": "Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C04-P8/s-01.png",
+    "C04-P8/s-02.png",
+    "C04-P8/s-03.png",
+    "C04-P8/s-04.png"
+   ],
+   "pdf": "C04-P8/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C04-P6",
+   "type": "code_puzzle",
+   "topic_no": 4,
+   "topic_short": "Callables",
+   "source": "topic_04 practice Q6",
+   "hook": "show() has an int overload and a string overload.\ntwice() only ever calls f(1) and f(2).\nSo it can only mean show(int). Right?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "One line in main. Will the compiler pick for you?",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "lambdas",
+    "interviewprep"
+   ],
+   "post_text": "show() has an int overload and a string overload.\ntwice() only ever calls f(1) and f(2).\nSo it can only mean show(int). Right?\n\nLock in your answer below, then swipe ➜ to verify.\n\nOne line in main. Will the compiler pick for you?\n\n#cpp #cplusplus #moderncpp #lambdas #interviewprep",
+   "first_comment": "The answer is on the next page ➜ Comment your answer first, then compare.",
+   "slide_count": 4,
+   "slides": [
+    "C04-P6/s-01.png",
+    "C04-P6/s-02.png",
+    "C04-P6/s-03.png",
+    "C04-P6/s-04.png"
+   ],
+   "pdf": "C04-P6/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C04-P11",
+   "type": "code_puzzle",
+   "topic_no": 4,
+   "topic_short": "Callables",
+   "source": "topic_04 practice Q11",
+   "hook": "The object is const. The std::function member is const too.\nSo calling it cannot change any state. Right?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Two levels of const. Count the tickets.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "lambdas",
+    "interviewprep"
+   ],
+   "post_text": "The object is const. The std::function member is const too.\nSo calling it cannot change any state. Right?\n\nLock in your answer below, then swipe ➜ to verify.\n\nTwo levels of const. Count the tickets.\n\n#cpp #cplusplus #moderncpp #lambdas #interviewprep",
+   "first_comment": "Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C04-P11/s-01.png",
+    "C04-P11/s-02.png",
+    "C04-P11/s-03.png",
+    "C04-P11/s-04.png"
+   ],
+   "pdf": "C04-P11/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C06-TH",
+   "type": "theory",
+   "topic_no": 6,
+   "topic_short": "Object Layout",
+   "source": "topic_06 theory",
+   "hook": "\"A C++ object is just its fields, in order.\"\nAdd one virtual function or a second base and that stops being true.\n\nThe object layout mental model, plus 6 myths. Swipe ➜ and save it.",
+   "body": "Inside:\n1. Subobjects and where base pointers point\n2. Real sizes on x86-64\n3. Thunks, step by step\n4. What virtual inheritance costs\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "oop",
+    "softwaredesign",
+    "interviewprep"
+   ],
+   "post_text": "\"A C++ object is just its fields, in order.\"\nAdd one virtual function or a second base and that stops being true.\n\nThe object layout mental model, plus 6 myths. Swipe ➜ and save it.\n\nInside:\n1. Subobjects and where base pointers point\n2. Real sizes on x86-64\n3. Thunks, step by step\n4. What virtual inheritance costs\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.\n\n#cpp #cplusplus #oop #softwaredesign #interviewprep",
+   "first_comment": "The myth busters are near the end ➜ Which one did you believe before reading? Reply below 👇",
+   "slide_count": 10,
+   "slides": [
+    "C06-TH/s-01.png",
+    "C06-TH/s-02.png",
+    "C06-TH/s-03.png",
+    "C06-TH/s-04.png",
+    "C06-TH/s-05.png",
+    "C06-TH/s-06.png",
+    "C06-TH/s-07.png",
+    "C06-TH/s-08.png",
+    "C06-TH/s-09.png",
+    "C06-TH/s-10.png"
+   ],
+   "pdf": "C06-TH/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C06-P6",
+   "type": "code_puzzle",
+   "topic_no": 6,
+   "topic_short": "Object Layout",
+   "source": "topic_06 practice Q6",
+   "hook": "A C callback API hands back void* user_data.\nThe handler casts it to the type it expects. Code review: approved.\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Two calls, same object, one void* in between.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "oop",
+    "softwaredesign",
+    "interviewprep"
+   ],
+   "post_text": "A C callback API hands back void* user_data.\nThe handler casts it to the type it expects. Code review: approved.\n\nLock in your answer below, then swipe ➜ to verify.\n\nTwo calls, same object, one void* in between.\n\n#cpp #cplusplus #oop #softwaredesign #interviewprep",
+   "first_comment": "Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C06-P6/s-01.png",
+    "C06-P6/s-02.png",
+    "C06-P6/s-03.png",
+    "C06-P6/s-04.png"
+   ],
+   "pdf": "C06-P6/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C06-P3",
+   "type": "code_puzzle",
+   "topic_no": 6,
+   "topic_short": "Object Layout",
+   "source": "topic_06 practice Q3",
+   "hook": "Input builds the shared base with 1.\nOutput builds it with 2.\nA Terminal has both. So which id wins?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Virtual inheritance, one shared Device, two constructors that disagree.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "oop",
+    "softwaredesign",
+    "interviewprep"
+   ],
+   "post_text": "Input builds the shared base with 1.\nOutput builds it with 2.\nA Terminal has both. So which id wins?\n\nLock in your answer below, then swipe ➜ to verify.\n\nVirtual inheritance, one shared Device, two constructors that disagree.\n\n#cpp #cplusplus #oop #softwaredesign #interviewprep",
+   "first_comment": "👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C06-P3/s-01.png",
+    "C06-P3/s-02.png",
+    "C06-P3/s-03.png",
+    "C06-P3/s-04.png"
+   ],
+   "pdf": "C06-P3/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C06-P9",
+   "type": "code_puzzle",
+   "topic_no": 6,
+   "topic_short": "Object Layout",
+   "source": "topic_06 practice Q9",
+   "hook": "reset() takes no arguments. reset(int) takes one.\ns.reset() can only mean one of them. Right?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Two base classes, two functions with the same name, one obvious call.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "oop",
+    "softwaredesign",
+    "interviewprep"
+   ],
+   "post_text": "reset() takes no arguments. reset(int) takes one.\ns.reset() can only mean one of them. Right?\n\nLock in your answer below, then swipe ➜ to verify.\n\nTwo base classes, two functions with the same name, one obvious call.\n\n#cpp #cplusplus #oop #softwaredesign #interviewprep",
+   "first_comment": "Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C06-P9/s-01.png",
+    "C06-P9/s-02.png",
+    "C06-P9/s-03.png",
+    "C06-P9/s-04.png"
+   ],
+   "pdf": "C06-P9/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C06-P11",
+   "type": "code_puzzle",
+   "topic_no": 6,
+   "topic_short": "Object Layout",
+   "source": "topic_06 practice Q11",
+   "hook": "Input and Output both derive from Device.\nWrite the id once through Input. Read it back through Output.\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "One base, two derived classes, and a Terminal that has both.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "oop",
+    "softwaredesign",
+    "interviewprep"
+   ],
+   "post_text": "Input and Output both derive from Device.\nWrite the id once through Input. Read it back through Output.\n\nLock in your answer below, then swipe ➜ to verify.\n\nOne base, two derived classes, and a Terminal that has both.\n\n#cpp #cplusplus #oop #softwaredesign #interviewprep",
+   "first_comment": "Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C06-P11/s-01.png",
+    "C06-P11/s-02.png",
+    "C06-P11/s-03.png",
+    "C06-P11/s-04.png"
+   ],
+   "pdf": "C06-P11/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C09-TH",
+   "type": "theory",
+   "topic_no": 9,
+   "topic_short": "Linkage & ODR",
+   "source": "topic_09 theory",
+   "hook": "\"A const global in a header is one shared object.\"\nIt is not: every .cpp that includes it gets its own copy.\n\nWhat the linker actually sees, plus 6 myths. Swipe ➜ and save it.",
+   "body": "Inside:\n1. Translation units and symbols\n2. The three kinds of linkage\n3. Sharing constants and globals\n4. extern \"C\" and templates\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "programming",
+    "softwaredesign",
+    "interviewprep"
+   ],
+   "post_text": "\"A const global in a header is one shared object.\"\nIt is not: every .cpp that includes it gets its own copy.\n\nWhat the linker actually sees, plus 6 myths. Swipe ➜ and save it.\n\nInside:\n1. Translation units and symbols\n2. The three kinds of linkage\n3. Sharing constants and globals\n4. extern \"C\" and templates\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.\n\n#cpp #cplusplus #programming #softwaredesign #interviewprep",
+   "first_comment": "📌 Save this for your next C++ interview. Which myth did you believe? Comment the slide number 👇",
+   "slide_count": 10,
+   "slides": [
+    "C09-TH/s-01.png",
+    "C09-TH/s-02.png",
+    "C09-TH/s-03.png",
+    "C09-TH/s-04.png",
+    "C09-TH/s-05.png",
+    "C09-TH/s-06.png",
+    "C09-TH/s-07.png",
+    "C09-TH/s-08.png",
+    "C09-TH/s-09.png",
+    "C09-TH/s-10.png"
+   ],
+   "pdf": "C09-TH/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C09-P4",
+   "type": "code_puzzle",
+   "topic_no": 9,
+   "topic_short": "Linkage & ODR",
+   "source": "topic_09 practice Q4",
+   "hook": "A tiny ID generator lives in a shared header.\nTwo .cpp files call it. Every ID is unique. Right?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "A function-local static counter, called from two files.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "programming",
+    "softwaredesign",
+    "interviewprep"
+   ],
+   "post_text": "A tiny ID generator lives in a shared header.\nTwo .cpp files call it. Every ID is unique. Right?\n\nLock in your answer below, then swipe ➜ to verify.\n\nA function-local static counter, called from two files.\n\n#cpp #cplusplus #programming #softwaredesign #interviewprep",
+   "first_comment": "👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C09-P4/s-01.png",
+    "C09-P4/s-02.png",
+    "C09-P4/s-03.png",
+    "C09-P4/s-04.png"
+   ],
+   "pdf": "C09-P4/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C09-P3",
+   "type": "code_puzzle",
+   "topic_no": 9,
+   "topic_short": "Linkage & ODR",
+   "source": "topic_09 practice Q3",
+   "hook": "A one-line helper in a header.\n#pragma once at the top, so it is safe to include anywhere. Right?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Two .cpp files, one header, one tiny function.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "programming",
+    "softwaredesign",
+    "interviewprep"
+   ],
+   "post_text": "A one-line helper in a header.\n#pragma once at the top, so it is safe to include anywhere. Right?\n\nLock in your answer below, then swipe ➜ to verify.\n\nTwo .cpp files, one header, one tiny function.\n\n#cpp #cplusplus #programming #softwaredesign #interviewprep",
+   "first_comment": "👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C09-P3/s-01.png",
+    "C09-P3/s-02.png",
+    "C09-P3/s-03.png",
+    "C09-P3/s-04.png"
+   ],
+   "pdf": "C09-P3/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C09-P2",
+   "type": "code_puzzle",
+   "topic_no": 9,
+   "topic_short": "Linkage & ODR",
+   "source": "topic_09 practice Q2",
+   "hook": "Two .cpp files each define inline int version().\nOne returns 1, the other returns 2.\nWhat does the program print?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Built twice: once at -O0, once at -O2. Same source.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "programming",
+    "softwaredesign",
+    "interviewprep"
+   ],
+   "post_text": "Two .cpp files each define inline int version().\nOne returns 1, the other returns 2.\nWhat does the program print?\n\nLock in your answer below, then swipe ➜ to verify.\n\nBuilt twice: once at -O0, once at -O2. Same source.\n\n#cpp #cplusplus #programming #softwaredesign #interviewprep",
+   "first_comment": "The answer is on the next page ➜ Comment your answer first, then compare.",
+   "slide_count": 4,
+   "slides": [
+    "C09-P2/s-01.png",
+    "C09-P2/s-02.png",
+    "C09-P2/s-03.png",
+    "C09-P2/s-04.png"
+   ],
+   "pdf": "C09-P2/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C09-P10",
+   "type": "code_puzzle",
+   "topic_no": 9,
+   "topic_short": "Linkage & ODR",
+   "source": "topic_09 practice Q10",
+   "hook": "\"It is a char string, so extern char*.\"\nTwo files, built with -Wall -Wextra, zero compiler warnings.\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "A global defined in one file, declared by hand in another.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "programming",
+    "softwaredesign",
+    "interviewprep"
+   ],
+   "post_text": "\"It is a char string, so extern char*.\"\nTwo files, built with -Wall -Wextra, zero compiler warnings.\n\nLock in your answer below, then swipe ➜ to verify.\n\nA global defined in one file, declared by hand in another.\n\n#cpp #cplusplus #programming #softwaredesign #interviewprep",
+   "first_comment": "The answer is on the next page ➜ Comment your answer first, then compare.",
+   "slide_count": 4,
+   "slides": [
+    "C09-P10/s-01.png",
+    "C09-P10/s-02.png",
+    "C09-P10/s-03.png",
+    "C09-P10/s-04.png"
+   ],
+   "pdf": "C09-P10/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C13-TH",
+   "type": "theory",
+   "topic_no": 13,
+   "topic_short": "SOLID",
+   "source": "topic_13 theory",
+   "hook": "\"SOLID means more classes and an interface for everything.\"\nIt does not.\n\nWhat each letter means for a C++ header, plus 6 myths that fail interviews. Swipe ➜ and save it.",
+   "body": "Inside:\n1. SOLID in five lines\n2. SRP: split by reason to change\n3. OCP: virtual vs std::variant\n4. ISP and DIP in C++ terms\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "softwaredesign",
+    "oop",
+    "interviewprep"
+   ],
+   "post_text": "\"SOLID means more classes and an interface for everything.\"\nIt does not.\n\nWhat each letter means for a C++ header, plus 6 myths that fail interviews. Swipe ➜ and save it.\n\nInside:\n1. SOLID in five lines\n2. SRP: split by reason to change\n3. OCP: virtual vs std::variant\n4. ISP and DIP in C++ terms\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.\n\n#cpp #cplusplus #softwaredesign #oop #interviewprep",
+   "first_comment": "📌 Save this for your next C++ interview. Which myth did you believe? Comment the slide number 👇",
+   "slide_count": 10,
+   "slides": [
+    "C13-TH/s-01.png",
+    "C13-TH/s-02.png",
+    "C13-TH/s-03.png",
+    "C13-TH/s-04.png",
+    "C13-TH/s-05.png",
+    "C13-TH/s-06.png",
+    "C13-TH/s-07.png",
+    "C13-TH/s-08.png",
+    "C13-TH/s-09.png",
+    "C13-TH/s-10.png"
+   ],
+   "pdf": "C13-TH/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C13-P1",
+   "type": "code_puzzle",
+   "topic_no": 13,
+   "topic_short": "SOLID",
+   "source": "topic_13 practice Q1",
+   "hook": "Every square is a rectangle. Geometry says so.\nresize() sets width 5, height 4 and expects area 20. Now pass it a Square.\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "One base class, one derived class, one function that trusts the base.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "oop",
+    "softwaredesign",
+    "interviewprep"
+   ],
+   "post_text": "Every square is a rectangle. Geometry says so.\nresize() sets width 5, height 4 and expects area 20. Now pass it a Square.\n\nLock in your answer below, then swipe ➜ to verify.\n\nOne base class, one derived class, one function that trusts the base.\n\n#cpp #cplusplus #oop #softwaredesign #interviewprep",
+   "first_comment": "The answer is on the next page ➜ Comment your answer first, then compare.",
+   "slide_count": 4,
+   "slides": [
+    "C13-P1/s-01.png",
+    "C13-P1/s-02.png",
+    "C13-P1/s-03.png",
+    "C13-P1/s-04.png"
+   ],
+   "pdf": "C13-P1/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C13-P5",
+   "type": "code_puzzle",
+   "topic_no": 13,
+   "topic_short": "SOLID",
+   "source": "topic_13 practice Q5",
+   "hook": "Textbook dependency injection: the logger comes in by const reference.\nThe caller passes a temporary. It compiles cleanly.\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "const& extends the lifetime of a temporary. Does that rule apply here?",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "softwaredesign",
+    "oop",
+    "interviewprep"
+   ],
+   "post_text": "Textbook dependency injection: the logger comes in by const reference.\nThe caller passes a temporary. It compiles cleanly.\n\nLock in your answer below, then swipe ➜ to verify.\n\nconst& extends the lifetime of a temporary. Does that rule apply here?\n\n#cpp #cplusplus #softwaredesign #oop #interviewprep",
+   "first_comment": "Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C13-P5/s-01.png",
+    "C13-P5/s-02.png",
+    "C13-P5/s-03.png",
+    "C13-P5/s-04.png"
+   ],
+   "pdf": "C13-P5/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C13-P2",
+   "type": "code_puzzle",
+   "topic_no": 13,
+   "topic_short": "SOLID",
+   "source": "topic_13 practice Q2",
+   "hook": "CountingList counts every item ever added.\n4 items go in. One add(), one add_all().\nThe count should be 4. Is it?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "No compiler or sanitizer will flag a single line of this.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "oop",
+    "softwaredesign",
+    "interviewprep"
+   ],
+   "post_text": "CountingList counts every item ever added.\n4 items go in. One add(), one add_all().\nThe count should be 4. Is it?\n\nLock in your answer below, then swipe ➜ to verify.\n\nNo compiler or sanitizer will flag a single line of this.\n\n#cpp #cplusplus #oop #softwaredesign #interviewprep",
+   "first_comment": "👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C13-P2/s-01.png",
+    "C13-P2/s-02.png",
+    "C13-P2/s-03.png",
+    "C13-P2/s-04.png"
+   ],
+   "pdf": "C13-P2/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C13-P4",
+   "type": "code_puzzle",
+   "topic_no": 13,
+   "topic_short": "SOLID",
+   "source": "topic_13 practice Q4",
+   "hook": "Dependency inversion, done by the book:\nCar depends on the Engine abstraction, not on Electric.\nDoes it start?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Engine is a pure interface. Car stores one as a member.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "softwaredesign",
+    "oop",
+    "interviewprep"
+   ],
+   "post_text": "Dependency inversion, done by the book:\nCar depends on the Engine abstraction, not on Electric.\nDoes it start?\n\nLock in your answer below, then swipe ➜ to verify.\n\nEngine is a pure interface. Car stores one as a member.\n\n#cpp #cplusplus #softwaredesign #oop #interviewprep",
+   "first_comment": "Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C13-P4/s-01.png",
+    "C13-P4/s-02.png",
+    "C13-P4/s-03.png",
+    "C13-P4/s-04.png"
+   ],
+   "pdf": "C13-P4/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C12-TH",
+   "type": "theory",
+   "topic_no": 12,
+   "topic_short": "Design Patterns",
+   "source": "topic_12 theory",
+   "hook": "\"I used five design patterns in this module.\"\nThat is not the answer interviewers want.\n\nClassic patterns in modern C++, plus 6 myths that fail interviews. Swipe ➜ and save it.",
+   "body": "Inside:\n1. What every pattern answer must cover\n2. Strategy three ways\n3. What a factory returns\n4. Observer without dangling pointers\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "designpatterns",
+    "softwaredesign",
+    "interviewprep"
+   ],
+   "post_text": "\"I used five design patterns in this module.\"\nThat is not the answer interviewers want.\n\nClassic patterns in modern C++, plus 6 myths that fail interviews. Swipe ➜ and save it.\n\nInside:\n1. What every pattern answer must cover\n2. Strategy three ways\n3. What a factory returns\n4. Observer without dangling pointers\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.\n\n#cpp #cplusplus #designpatterns #softwaredesign #interviewprep",
+   "first_comment": "📌 Save this for your next C++ interview. Which myth did you believe? Comment the slide number 👇",
+   "slide_count": 10,
+   "slides": [
+    "C12-TH/s-01.png",
+    "C12-TH/s-02.png",
+    "C12-TH/s-03.png",
+    "C12-TH/s-04.png",
+    "C12-TH/s-05.png",
+    "C12-TH/s-06.png",
+    "C12-TH/s-07.png",
+    "C12-TH/s-08.png",
+    "C12-TH/s-09.png",
+    "C12-TH/s-10.png"
+   ],
+   "pdf": "C12-TH/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C12-P1",
+   "type": "code_puzzle",
+   "topic_no": 12,
+   "topic_short": "Design Patterns",
+   "source": "topic_12 practice Q1",
+   "hook": "Textbook State pattern: Idle switches the machine to Running, then logs its own message.\nNo delete anywhere in the code.\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "unique_ptr manages every state object. What could go wrong?",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "designpatterns",
+    "softwaredesign",
+    "interviewprep"
+   ],
+   "post_text": "Textbook State pattern: Idle switches the machine to Running, then logs its own message.\nNo delete anywhere in the code.\n\nLock in your answer below, then swipe ➜ to verify.\n\nunique_ptr manages every state object. What could go wrong?\n\n#cpp #cplusplus #designpatterns #softwaredesign #interviewprep",
+   "first_comment": "👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C12-P1/s-01.png",
+    "C12-P1/s-02.png",
+    "C12-P1/s-03.png",
+    "C12-P1/s-04.png"
+   ],
+   "pdf": "C12-P1/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C12-P4",
+   "type": "code_puzzle",
+   "topic_no": 12,
+   "topic_short": "Design Patterns",
+   "source": "topic_12 practice Q4",
+   "hook": "Same builder, same settings.\nOnce in one chain, once in two statements.\nThe code review saw no difference.\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "No warning from GCC or Clang with -Wall -Wextra.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "designpatterns",
+    "softwaredesign",
+    "interviewprep"
+   ],
+   "post_text": "Same builder, same settings.\nOnce in one chain, once in two statements.\nThe code review saw no difference.\n\nLock in your answer below, then swipe ➜ to verify.\n\nNo warning from GCC or Clang with -Wall -Wextra.\n\n#cpp #cplusplus #designpatterns #softwaredesign #interviewprep",
+   "first_comment": "Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C12-P4/s-01.png",
+    "C12-P4/s-02.png",
+    "C12-P4/s-03.png",
+    "C12-P4/s-04.png"
+   ],
+   "pdf": "C12-P4/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C12-P8",
+   "type": "code_puzzle",
+   "topic_no": 12,
+   "topic_short": "Design Patterns",
+   "source": "topic_12 practice Q8",
+   "hook": "Paint it red. Paint it blue. Undo the blue.\nThe canvas should be red again.\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Each command remembers the old colour so it can undo itself.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "designpatterns",
+    "softwaredesign",
+    "interviewprep"
+   ],
+   "post_text": "Paint it red. Paint it blue. Undo the blue.\nThe canvas should be red again.\n\nLock in your answer below, then swipe ➜ to verify.\n\nEach command remembers the old colour so it can undo itself.\n\n#cpp #cplusplus #designpatterns #softwaredesign #interviewprep",
+   "first_comment": "Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C12-P8/s-01.png",
+    "C12-P8/s-02.png",
+    "C12-P8/s-03.png",
+    "C12-P8/s-04.png"
+   ],
+   "pdf": "C12-P8/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  },
+  {
+   "id": "C12-P6",
+   "type": "code_puzzle",
+   "topic_no": 12,
+   "topic_short": "Design Patterns",
+   "source": "topic_12 practice Q6",
+   "hook": "Zero-overhead Strategy: the policy is a template parameter.\nNow switch the picker to another policy with one assignment.\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Smaller and Larger have exactly the same interface.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "designpatterns",
+    "softwaredesign",
+    "interviewprep"
+   ],
+   "post_text": "Zero-overhead Strategy: the policy is a template parameter.\nNow switch the picker to another policy with one assignment.\n\nLock in your answer below, then swipe ➜ to verify.\n\nSmaller and Larger have exactly the same interface.\n\n#cpp #cplusplus #designpatterns #softwaredesign #interviewprep",
+   "first_comment": "👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇",
+   "slide_count": 4,
+   "slides": [
+    "C12-P6/s-01.png",
+    "C12-P6/s-02.png",
+    "C12-P6/s-03.png",
+    "C12-P6/s-04.png"
+   ],
+   "pdf": "C12-P6/slides.pdf",
+   "rendered": true,
+   "format": "carousel"
+  }
+ ]
+}

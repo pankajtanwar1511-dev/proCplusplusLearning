@@ -1,0 +1,13 @@
+=== POST TEXT ===
+Six lambdas, one loop counter.
+Three capture with [&], three with [=].
+Do they all see the same i?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+Compiles cleanly with -Wall -Wextra on GCC and Clang.
+
+#cpp #cplusplus #lambdas #moderncpp #interviewprep
+
+=== FIRST COMMENT ===
+Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇

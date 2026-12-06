@@ -1,0 +1,13 @@
+=== POST TEXT ===
+Double i until it goes negative, count the steps.
+Same source, same compiler, two optimization levels.
+How many iterations?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+No warning, even with -Wall -Wextra.
+
+#cpp #cplusplus #debugging #programming #interviewprep
+
+=== FIRST COMMENT ===
+👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇

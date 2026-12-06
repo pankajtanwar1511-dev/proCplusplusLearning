@@ -1,0 +1,19 @@
+=== POST TEXT ===
+"SOLID means more classes and an interface for everything."
+It does not.
+
+What each letter means for a C++ header, plus 6 myths that fail interviews. Swipe ➜ and save it.
+
+Inside:
+1. SOLID in five lines
+2. SRP: split by reason to change
+3. OCP: virtual vs std::variant
+4. ISP and DIP in C++ terms
+5. Six myths, busted (slides 8-9)
+
+Which myth did you believe? Comment the slide number.
+
+#cpp #cplusplus #softwaredesign #oop #interviewprep
+
+=== FIRST COMMENT ===
+📌 Save this for your next C++ interview. Which myth did you believe? Comment the slide number 👇

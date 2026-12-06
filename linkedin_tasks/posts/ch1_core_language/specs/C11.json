@@ -1,0 +1,420 @@
+[
+  {
+    "id": "C11-TH",
+    "type": "theory",
+    "topic_no": 11,
+    "topic_short": "Modern C++",
+    "source": "topic_11 theory",
+    "text": {
+      "hook": "\"Modern C++ means C++11.\"\nC++17, 20 and 23 changed everyday code too, and every feature brings a trap.\n\nThe feature map, plus 6 myths that fail interviews. Swipe ➜ and save it.",
+      "body": "Inside:\n1. One theme per standard\n2. Braces and initializer_list\n3. nullptr, enum class, C++17/20 helpers\n4. <=> and the newer library tools\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "moderncpp",
+        "cpp20",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "cover",
+        "hero": "Modern C++:<br>the feature map<br>+ 6 myths",
+        "lead": "What each feature from C++11 to C++23 is for, and the trap that comes with it.",
+        "cta": "Swipe ➜"
+      },
+      {
+        "layout": "table",
+        "kicker": "One theme per standard",
+        "title": "What each standard brought",
+        "header": [
+          "Standard",
+          "Everyday features"
+        ],
+        "rows": [
+          [
+            "C++11",
+            "move semantics, `auto`, lambdas, `nullptr`, `enum class`, braces"
+          ],
+          [
+            "C++17",
+            "structured bindings, `if (init; cond)`, `[[nodiscard]]`, `optional`"
+          ],
+          [
+            "C++20",
+            "concepts, ranges, `<=>`, designated initializers, `std::format`"
+          ],
+          [
+            "C++23",
+            "deducing `this`, `std::print`, `std::expected`"
+          ]
+        ],
+        "takeaway": "C++14 was polish: generic lambdas, relaxed `constexpr` (loops, locals), `std::make_unique`."
+      },
+      {
+        "layout": "table",
+        "kicker": "Brace initialization",
+        "title": "`Widget` has a default and an `initializer_list<int>` ctor",
+        "header": [
+          "Expression",
+          "Calls"
+        ],
+        "rows": [
+          [
+            "`Widget w{};`",
+            "the default constructor"
+          ],
+          [
+            "`Widget w{{}};`",
+            "the list ctor, 1 element"
+          ],
+          [
+            "`Widget w({});`",
+            "the list ctor, 0 elements"
+          ],
+          [
+            "`Widget w{1, 2};`",
+            "the list ctor, 2 elements"
+          ]
+        ],
+        "takeaway": "A non-empty braced list tries the `initializer_list` ctor first. Braces also reject narrowing: `int i{2.5};` is an error."
+      },
+      {
+        "layout": "cards",
+        "kicker": "Type safety",
+        "title": "`nullptr` and scoped enums",
+        "cards": [
+          {
+            "label": "nullptr (C++11)",
+            "text": "Type `std::nullptr_t`. With `f(int)` and `f(char*)`, `f(NULL)` is ambiguous on GCC and Clang; `f(nullptr)` picks the pointer."
+          },
+          {
+            "label": "enum class (C++11)",
+            "text": "Scoped names, no implicit conversion to `int`. Get the value with `std::to_underlying` (C++23)."
+          },
+          {
+            "label": "using enum (C++20)",
+            "text": "Brings the enumerators into scope: handy inside a `switch`."
+          }
+        ]
+      },
+      {
+        "layout": "checklist",
+        "kicker": "C++17 and C++20 helpers",
+        "title": "Small features, real traps",
+        "items": [
+          "`if (auto it = m.find(k); it != m.end())`: `it` is visible in the `else` branch too",
+          "`[[nodiscard]]` only **warns**; the reason string `[[nodiscard(\"why\")]]` is C++20",
+          "Designated initializers `Opt o{.width = 5, .height = 3};` work on aggregates only",
+          "Designators must follow declaration order: GCC 11 errors, Clang 14 only warns",
+          "No mixing with positional values, no `[2] =` or `.a.b =` as in C"
+        ]
+      },
+      {
+        "layout": "cards",
+        "kicker": "C++20",
+        "title": "Three-way comparison `<=>`",
+        "cards": [
+          {
+            "label": "Rewriting",
+            "text": "`a < b` becomes `(a <=> b) < 0`; `a != b` becomes `!(a == b)`."
+          },
+          {
+            "label": "= default",
+            "text": "Compares bases, then members, in **declaration order**. Also declares `==`."
+          },
+          {
+            "label": "Hand-written",
+            "text": "Does **not** give `==`: `a < b` compiles, `a == b` does not. Default `==` separately."
+          }
+        ]
+      },
+      {
+        "layout": "table",
+        "kicker": "Newer tools",
+        "title": "What arrived, and which GCC has it",
+        "header": [
+          "Feature",
+          "Why it matters"
+        ],
+        "rows": [
+          [
+            "`std::format` (C++20)",
+            "type-safe; a literal format string is checked at compile time. GCC 13+"
+          ],
+          [
+            "`std::print` (C++23)",
+            "formats straight to stdout. GCC 14+"
+          ],
+          [
+            "`std::source_location` (C++20)",
+            "`current()` as a default argument records the **caller**. GCC 11+"
+          ],
+          [
+            "deducing `this` (C++23)",
+            "one member template replaces the const and non-const overloads. GCC 14+"
+          ]
+        ]
+      },
+      {
+        "layout": "myths",
+        "items": [
+          {
+            "myth": "\"Braces always mean the same as parentheses.\"",
+            "truth": "A non-empty braced list tries the `initializer_list` constructor first."
+          },
+          {
+            "myth": "\"`NULL` and `nullptr` are interchangeable.\"",
+            "truth": "`NULL` is an integer constant: it picks, or ambiguates, integer overloads."
+          },
+          {
+            "myth": "\"`[[nodiscard]]` makes ignoring the result an error.\"",
+            "truth": "It is a warning, unless you build with `-Werror`."
+          }
+        ]
+      },
+      {
+        "layout": "myths",
+        "items": [
+          {
+            "myth": "\"Writing `operator<=>` gives me `==` too.\"",
+            "truth": "Only the defaulted `<=>` declares `==`. A hand-written one does not."
+          },
+          {
+            "myth": "\"Designated initializers work like C.\"",
+            "truth": "Declaration order, no mixing, no array or nested designators."
+          },
+          {
+            "myth": "\"Relaxed `constexpr` (loops, locals) is C++17.\"",
+            "truth": "It is C++14. `-std=c++11` rejects a loop in a `constexpr` function."
+          }
+        ]
+      },
+      {
+        "layout": "takeaway",
+        "hero": "Every feature<br>has a purpose,<br>and a trap.",
+        "lead": "Save this. Follow for a C++ interview puzzle every day."
+      }
+    ]
+  },
+  {
+    "id": "C11-P12",
+    "type": "code_puzzle",
+    "topic_no": 11,
+    "topic_short": "Modern C++",
+    "source": "topic_11 practice Q12",
+    "text": {
+      "hook": "Counter() needs the same setup as Counter(int).\nSo its body just calls Counter(42). Code reuse. Right?\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "GCC 11 compiles it without a single warning, even with -Wall -Wextra.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "moderncpp",
+        "cpp20",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · Constructors",
+        "title": "What does this print?",
+        "code": "struct Counter {\n  int value = -1;\n  Counter(int v) : value(v) {}\n  Counter() { Counter(42); }   // reuse it\n};\nint main() {\n  Counter c;\n  std::cout << c.value << '\\n';\n}",
+        "options": [
+          "42",
+          "-1",
+          "Garbage",
+          "Compile error"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "B. -1",
+        "verdict_sub": "`Counter(42);` builds a temporary, not `*this`",
+        "bullets": [
+          "Inside the body, `Counter(42);` creates a temporary `Counter` and destroys it at the `;`.",
+          "`*this` is never touched: `value` keeps its default member initializer `-1`.",
+          "No warning from GCC 11, even with `-Wall -Wextra`.",
+          "Delegation exists only in the member initializer list (C++11)."
+        ],
+        "wrong": "\"A: it calls the other constructor\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix (C++11)",
+        "title": "Delegate in the initializer list",
+        "code": "struct Counter {\n  int value = -1;\n  Counter(int v) : value(v) {}\n  Counter() : Counter(42) {}   // delegates\n};\n// Counter c;  c.value == 42",
+        "bullets": [
+          "The target constructor runs completely first, then the delegating body.",
+          "The initializer list may then contain **only** the delegation."
+        ],
+        "takeaway": "A constructor call in a body is a temporary. Delegate with `: Counter(42)`."
+      }
+    ]
+  },
+  {
+    "id": "C11-P9",
+    "type": "code_puzzle",
+    "topic_no": 11,
+    "topic_short": "Modern C++",
+    "source": "topic_11 practice Q9",
+    "text": {
+      "hook": "A C++20 views pipeline: transform every value, then keep the big ones.\n4 inputs. How many times does the transform run?\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "Count the calls before you count the sum.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "moderncpp",
+        "cpp20",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · Ranges (C++20)",
+        "title": "What are `sum` and `calls`?",
+        "code": "int calls = 0;\nint main() {\n  std::vector<int> v{1, 2, 3, 4};\n  auto r = v\n    | std::views::transform([](int x) {\n        ++calls; return x * 10; })\n    | std::views::filter([](int x) {\n        return x > 15; });\n  int sum = 0;\n  for (int x : r) sum += x;\n  std::cout << \"sum=\" << sum\n            << \" calls=\" << calls;\n}",
+        "options": [
+          "90 and 4",
+          "90 and 3",
+          "100 and 4",
+          "90 and 7"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "D. sum=90 calls=7",
+        "verdict_sub": "Views recompute on every dereference (GCC 11)",
+        "bullets": [
+          "`filter` must see each transformed value to test it: 4 calls.",
+          "The loop then dereferences each of the 3 accepted elements (20, 30, 40), and `transform` runs again: 3 more.",
+          "Nothing is cached: a view is a recipe, not a container.",
+          "An expensive or side-effecting transform pays twice for every match."
+        ],
+        "wrong": "\"A: one call per element\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Filter first, then transform",
+        "code": "auto r = v\n  | std::views::filter([](int x) {\n      return x > 1; })\n  | std::views::transform([](int x) {\n      ++calls; return x * 10; });\n// sum=90 calls=3",
+        "takeaway": "Put `filter` before `transform`: the function then runs once per accepted element."
+      }
+    ]
+  },
+  {
+    "id": "C11-P7",
+    "type": "code_puzzle",
+    "topic_no": 11,
+    "topic_short": "Modern C++",
+    "source": "topic_11 practice Q7",
+    "text": {
+      "hook": "Two samples: same channel, both values NaN.\nThe comparison is a one-line = default.\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "Five comparisons, then one more.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "moderncpp",
+        "cpp20",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · Defaulted <=> (C++20)",
+        "title": "What does this print?",
+        "code": "struct Sample {\n  int channel; double value;\n  auto operator<=>(const Sample&) const\n      = default;\n};\nint main() {\n  double nan = std::nan(\"\");\n  Sample a{1, nan}, b{1, nan}, c{0, nan};\n  std::cout << (a == b) << (a != b) << (a < b)\n            << (a > b) << (a <= b) << ' '\n            << (c < a);\n}",
+        "options": [
+          "01000 1",
+          "10001 1",
+          "00000 1",
+          "01000 0"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "A. 01000 1",
+        "verdict_sub": "A `double` member makes the defaulted `<=>` a `partial_ordering`",
+        "bullets": [
+          "Channels are equal, so `value` decides: NaN vs NaN is **unordered**.",
+          "`==`, `<`, `>` and `<=` are all false, so only `!=` is true: `01000`.",
+          "`c < a`: channel 0 < 1 decides before `value` is read: `1`.",
+          "Defaulted comparisons inherit the weakest member ordering."
+        ],
+        "wrong": "\"B: the two samples are identical, so they are equal\"",
+        "cta": "The twist ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The twist",
+        "title": "Not even equal to itself",
+        "code": "Sample a{1, std::nan(\"\")};\nstd::cout << (a == a) << '\\n';   // 0",
+        "bullets": [
+          "`std::sort`, `std::set` and hash maps assume `x == x`. A type like this breaks them (sort needs a strict weak ordering, or it is UB).",
+          "Reject NaN where values enter, or compare with `std::strong_order` (a total order on doubles; GCC 13 has it for `double`, GCC 11 does not)."
+        ],
+        "takeaway": "Floating-point members bring NaN's \"unordered\" into every defaulted comparison."
+      }
+    ]
+  },
+  {
+    "id": "C11-P2",
+    "type": "code_puzzle",
+    "topic_no": 11,
+    "topic_short": "Modern C++",
+    "source": "topic_11 practice Q2",
+    "text": {
+      "hook": "Timer t(); reads like \"make a Timer with no arguments\".\nThen t.start();\nDoes it compile?\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "Two lines in main. Read them like the compiler does.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "moderncpp",
+        "cpp20",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · Initialization",
+        "title": "Does this compile?",
+        "code": "struct Timer {\n  void start() {}\n};\nint main() {\n  Timer t();\n  t.start();\n}",
+        "options": [
+          "Yes",
+          "Yes, with a warning",
+          "No: `t` is a function",
+          "No: no constructor"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "C. No: `t` declares a function",
+        "verdict_sub": "GCC: request for member 'start' in 't', which is of non-class type 'Timer()'",
+        "bullets": [
+          "Most vexing parse: anything that can be a declaration is one.",
+          "`Timer t();` declares a function `t` taking nothing and returning `Timer`.",
+          "GCC 11 and Clang 14 warn on that line already: `-Wvexing-parse`.",
+          "Then `t.start()` asks for a member of a function: an error on both."
+        ],
+        "wrong": "\"A: empty parentheses mean default construction\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Braces cannot be a function declaration",
+        "code": "Timer t{};   // value-initialized object\nTimer u;     // default-initialized object\nt.start();\nu.start();",
+        "takeaway": "`T x();` declares a function. Write `T x{};` or `T x;`."
+      }
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+=== POST TEXT ===
+It is a template. It takes T&&. It calls std::forward<T>.
+So it accepts lvalues and rvalues. Right?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+Two calls to set(): a temporary, then a named string.
+
+#cpp #cplusplus #moderncpp #movesemantics #interviewprep
+
+=== FIRST COMMENT ===
+The answer is on the next page ➜ Comment your answer first, then compare.

@@ -1,0 +1,19 @@
+=== POST TEXT ===
+"std::forward converts its argument to an rvalue."
+Only sometimes. That "sometimes" is the whole point.
+
+Perfect forwarding on one page, plus 6 myths that fail interviews. Swipe ➜ and save it.
+
+Inside:
+1. Two ingredients of perfect forwarding
+2. What T becomes
+3. Reference collapsing
+4. move vs forward
+5. Six myths, busted (slides 8-9)
+
+Which myth did you believe? Comment the slide number.
+
+#cpp #cplusplus #moderncpp #movesemantics #interviewprep
+
+=== FIRST COMMENT ===
+📌 Save this for your next C++ interview. Which myth did you believe? Comment the slide number 👇

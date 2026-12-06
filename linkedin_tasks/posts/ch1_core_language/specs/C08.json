@@ -1,0 +1,389 @@
+[
+  {
+    "id": "C08-TH",
+    "type": "theory",
+    "topic_no": 8,
+    "topic_short": "Exceptions",
+    "source": "topic_08 theory",
+    "text": {
+      "hook": "\"An exception that escapes a noexcept function is UB.\"\nIt is not. It is well defined, and fatal.\n\nThe exception mental model, plus 6 myths that fail interviews. Swipe ➜ and save it.",
+      "body": "Inside:\n1. From throw to catch, in two phases\n2. Handler order\n3. What noexcept promises, and the noexcept operator\n4. Who is noexcept without saying so\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "exceptions",
+        "moderncpp",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "cover",
+        "hero": "Exceptions:<br>the mental model<br>+ 6 myths",
+        "lead": "What happens between `throw` and `catch`, and what `noexcept` really promises.",
+        "cta": "Swipe ➜"
+      },
+      {
+        "layout": "chain",
+        "kicker": "Typical implementation (GCC, Clang)",
+        "title": "From `throw` to `catch`",
+        "steps": [
+          "`throw expr;` creates the exception object in storage the runtime manages, not on the throwing function's stack",
+          "Phase 1, search: walk the stack with unwind tables to find a handler. Nothing is destroyed yet",
+          "Phase 2, cleanup: destroy every automatic object between throw and handler, in reverse order",
+          "The handler runs. No handler anywhere: `std::terminate`"
+        ]
+      },
+      {
+        "layout": "checklist",
+        "kicker": "Handler order",
+        "title": "First match wins, top to bottom",
+        "items": [
+          "Handlers are tried **in order**; the first one that matches runs",
+          "A handler for a public base catches derived types: `catch (const std::exception&)` takes a `std::runtime_error`",
+          "Base before derived makes the derived handler unreachable. GCC warns: \"will be caught by earlier handler\"",
+          "`catch (...)` matches everything: put it last",
+          "Derive your types **publicly** from `std::exception`: a private or ambiguous base does not match"
+        ],
+        "takeaway": "Order handlers from most derived to most general."
+      },
+      {
+        "layout": "statement",
+        "kicker": "noexcept, the specifier",
+        "hero": "`noexcept` is a promise,<br>enforced at run time.",
+        "lead": "If an exception escapes, `std::terminate` is called and the caller's `catch` never sees it. The compiler does not check the body; GCC only warns on a direct `throw`."
+      },
+      {
+        "layout": "table",
+        "kicker": "noexcept, the operator",
+        "title": "`noexcept(expr)` reads declarations",
+        "header": [
+          "Expression",
+          "Result"
+        ],
+        "rows": [
+          [
+            "`noexcept(mayFail())`, declared only",
+            "`false`: no `noexcept` on it"
+          ],
+          [
+            "`noexcept(safe())`, declared `noexcept`",
+            "`true`"
+          ],
+          [
+            "`noexcept([] {}())`",
+            "`false`: lambdas are not implicitly `noexcept`"
+          ],
+          [
+            "`noexcept(1 + 2)`",
+            "`true`"
+          ]
+        ],
+        "takeaway": "The operand is **unevaluated**, like `sizeof`: nothing is called, `mayFail` need not even be defined. Conditional form: `noexcept(noexcept(std::swap(a, b)))`."
+      },
+      {
+        "layout": "table",
+        "kicker": "Implicitly noexcept?",
+        "title": "Who is `noexcept` without saying so",
+        "header": [
+          "Function",
+          "Implicitly noexcept?"
+        ],
+        "rows": [
+          [
+            "Destructor",
+            "Yes, unless a member or base destructor is `noexcept(false)`"
+          ],
+          [
+            "`= default` special members",
+            "Yes, when every operation they call is"
+          ],
+          [
+            "Hand-written move constructor",
+            "No, unless you write `noexcept`"
+          ],
+          [
+            "Lambda call operator",
+            "No, unless declared"
+          ]
+        ],
+        "takeaway": "Forget `noexcept` on a hand-written move constructor and `std::vector` copies on reallocation (`move_if_noexcept`)."
+      },
+      {
+        "layout": "cards",
+        "kicker": "Keeping an exception (C++11)",
+        "title": "`exception_ptr` and nested exceptions",
+        "cards": [
+          {
+            "label": "current_exception()",
+            "text": "Inside a handler, captures the exception in a shared-ownership handle."
+          },
+          {
+            "label": "rethrow_exception(p)",
+            "text": "Throws it again later, even on another thread. `std::promise` and `std::future` use this."
+          },
+          {
+            "label": "throw_with_nested",
+            "text": "Adds context and keeps the cause; `rethrow_if_nested` walks the chain."
+          }
+        ],
+        "takeaway": "The exception object lives as long as any `exception_ptr` refers to it."
+      },
+      {
+        "layout": "myths",
+        "items": [
+          {
+            "myth": "\"An exception escaping a `noexcept` function is UB.\"",
+            "truth": "It calls `std::terminate`: well defined, just fatal."
+          },
+          {
+            "myth": "\"Destructors always run when an exception is thrown.\"",
+            "truth": "Only if a handler is found. With no handler, or at a `noexcept` boundary, GCC 11 terminates without unwinding (implementation-defined)."
+          },
+          {
+            "myth": "\"The compiler proves a `noexcept` function cannot throw.\"",
+            "truth": "It does not look. GCC warns only on a direct `throw`; calls to throwing functions compile silently."
+          }
+        ]
+      },
+      {
+        "layout": "myths",
+        "items": [
+          {
+            "myth": "\"Exceptions are slow even when nothing is thrown.\"",
+            "truth": "Table-based (\"zero-cost\") handling adds no instructions to the happy path. The cost is binary size and the throw."
+          },
+          {
+            "myth": "\"Marking everything `noexcept` makes code faster.\"",
+            "truth": "Gains are small, and a wrong `noexcept` turns a recoverable error into a crash. Use it for moves, swaps, destructors."
+          },
+          {
+            "myth": "\"A throw costs about as much as returning an error code.\"",
+            "truth": "Orders of magnitude more. One run, GCC 11 `-O2`: about 960 ns per throw vs 0.6 ns per error code."
+          }
+        ]
+      },
+      {
+        "layout": "takeaway",
+        "hero": "`noexcept` is a promise.<br>Break it, and the<br>program ends.",
+        "lead": "Save this. Follow for a C++ interview puzzle every day."
+      }
+    ]
+  },
+  {
+    "id": "C08-P2",
+    "type": "code_puzzle",
+    "topic_no": 8,
+    "topic_short": "Exceptions",
+    "source": "topic_08 practice Q2",
+    "text": {
+      "hook": "throw \"disk full\" meets catch (const std::string&).\nthrow 7 meets catch (long).\nBoth convert easily. Right?\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "Compiles cleanly with -Wall -Wextra.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "exceptions",
+        "moderncpp",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · Handler matching",
+        "title": "What does this print?",
+        "code": "int main() {\n  try { throw \"disk full\"; }\n  catch (const std::string& s)\n    { std::cout << \"string: \" << s; }\n  catch (const char* s)\n    { std::cout << \"c-string: \" << s; }\n  std::cout << '\\n';\n  try { throw 7; }\n  catch (long)     { std::cout << \"long\"; }\n  catch (unsigned) { std::cout << \"unsigned\"; }\n  catch (...)      { std::cout << \"unknown\"; }\n}",
+        "options": [
+          "string, long",
+          "c-string, long",
+          "string, unknown",
+          "c-string, unknown"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "D. c-string: disk full, then unknown",
+        "verdict_sub": "Handlers match by type, with almost no conversions",
+        "bullets": [
+          "`\"disk full\"` decays: the exception object is a `const char*`.",
+          "`const char*` to `std::string` is a user-defined conversion: never used for handlers.",
+          "`throw 7` throws an `int`. `int` to `long` or `unsigned` is not applied either.",
+          "Allowed: derived-to-public-base, pointer and qualification conversions. Nothing else."
+        ],
+        "wrong": "\"A: a string literal converts to std::string\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Throw types derived from `std::exception`",
+        "code": "try {\n  throw std::runtime_error(\"disk full\");\n} catch (const std::exception& e) {\n  std::cout << \"error: \" << e.what() << '\\n';\n}\n// error: disk full",
+        "tip": "Derived-to-base is the one class conversion handlers allow, so one `std::exception` handler catches the whole family.",
+        "takeaway": "Handlers match by type, not by convertibility."
+      }
+    ]
+  },
+  {
+    "id": "C08-P1",
+    "type": "code_puzzle",
+    "topic_no": 8,
+    "topic_short": "Exceptions",
+    "source": "topic_08 practice Q1",
+    "text": {
+      "hook": "The handler bumps attempts to 5, then rethrows.\nThe outer handler logs the count.\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "Read every character of the inner catch.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "exceptions",
+        "moderncpp",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · Rethrow",
+        "title": "What is `attempts` outside?",
+        "code": "struct UploadError { int attempts = 1; };\nint main() {\n  try {\n    try {\n      throw UploadError{};\n    } catch (UploadError e) {\n      e.attempts = 5;\n      throw;\n    }\n  } catch (const UploadError& e) {\n    std::cout << \"attempts = \" << e.attempts;\n  }\n}",
+        "options": [
+          "1",
+          "5",
+          "Compile error",
+          "terminate"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "A. attempts = 1",
+        "verdict_sub": "The handler changed a copy; `throw;` rethrows the original",
+        "bullets": [
+          "`catch (UploadError e)` copies the exception object into `e`.",
+          "`e.attempts = 5` changes that copy only.",
+          "`throw;` rethrows the **original** exception object: still `attempts == 1`.",
+          "`throw e;` would throw a new object copied from `e` instead."
+        ],
+        "wrong": "\"B: throw; rethrows what is in e\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Catch by reference to change the original",
+        "code": "} catch (UploadError& e) {   // reference\n  e.attempts = 5;\n  throw;                     // same object\n}\n// outer handler: attempts = 5",
+        "tip": "GCC's `-Wcatch-value` (in `-Wall`) flags polymorphic types caught by value. This plain struct gets no warning.",
+        "takeaway": "Catch by `const&` to read, by `&` to modify. Never by value."
+      }
+    ]
+  },
+  {
+    "id": "C08-P9",
+    "type": "code_puzzle",
+    "topic_no": 8,
+    "topic_short": "Exceptions",
+    "source": "topic_08 practice Q9",
+    "text": {
+      "hook": "A shared reportError() helper starts with try { throw; }.\nIt works in every catch block. Then validate() calls it directly.\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "A popular \"exception dispatcher\" idiom, used one call too far.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "exceptions",
+        "moderncpp",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · Rethrow helper",
+        "title": "What happens at run time?",
+        "code": "void reportError() {\n  try { throw; }   // rethrow current\n  catch (...) { std::cout << \"error\\n\"; }\n}\nbool validate(int qty) {\n  if (qty <= 0) reportError();\n  return qty > 0;\n}\nint main() {\n  std::cout << validate(5) << std::endl;\n  std::cout << validate(0) << std::endl;\n}",
+        "options": [
+          "1, error, 0",
+          "1, 0",
+          "1, then abort",
+          "Compile error"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "C. Prints 1, then std::terminate",
+        "verdict_sub": "libstdc++: \"terminate called without an active exception\", then abort",
+        "bullets": [
+          "`throw;` rethrows the exception **currently being handled**.",
+          "`validate(0)` calls the helper outside any handler: there is nothing to rethrow.",
+          "The standard then requires `std::terminate`. No exception exists, so `catch (...)` cannot help.",
+          "It compiles: the compiler cannot know who calls `reportError`."
+        ],
+        "wrong": "\"A: catch (...) catches anything\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Pass the exception explicitly",
+        "code": "void reportError(std::exception_ptr p) {\n  try { std::rethrow_exception(p); }\n  catch (...) { std::cout << \"error\\n\"; }\n}\n\ntry { parse(text); }\ncatch (...) {\n  reportError(std::current_exception());\n}",
+        "tip": "Capture with `std::current_exception()` inside a handler. Rethrowing a null `exception_ptr` is UB.",
+        "takeaway": "`throw;` needs an active exception. Make the dependency visible with `std::exception_ptr`."
+      }
+    ]
+  },
+  {
+    "id": "C08-P5",
+    "type": "code_puzzle",
+    "topic_no": 8,
+    "topic_short": "Exceptions",
+    "source": "topic_08 practice Q5",
+    "text": {
+      "hook": "A timer API demands a noexcept callback.\nYou pass a plain function that never throws.\nC++17. Does it compile?\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "One callback, one alias, one call.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "exceptions",
+        "moderncpp",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · noexcept (C++17)",
+        "title": "Compiles with `-std=c++17`?",
+        "code": "void onTick() { std::cout << \"tick\\n\"; }\n\nusing SafeCallback = void (*)() noexcept;\n\nvoid registerTimer(SafeCallback cb) { cb(); }\n\nint main() {\n  registerTimer(onTick);\n}",
+        "options": [
+          "Yes: tick",
+          "Compile error",
+          "Yes, may terminate",
+          "Yes, with a warning"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "B. No: compile error (C++17 and later)",
+        "verdict_sub": "GCC 11: invalid conversion from `void (*)()` to `SafeCallback`",
+        "bullets": [
+          "Since C++17, `noexcept` is part of the function **type**.",
+          "A potentially-throwing function does not convert to a pointer to a `noexcept` function.",
+          "The body is never inspected: `onTick` is not *declared* `noexcept`.",
+          "Before C++17 it was not part of the type; C++14 even forbids `noexcept` in an alias (Clang 14 errors, GCC 11 accepts)."
+        ],
+        "wrong": "\"A: onTick never throws\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Declare the promise",
+        "code": "void onTick() noexcept {\n  std::cout << \"tick\\n\";\n}\nvoid plain(void (*cb)()) { cb(); }\n\nregisterTimer(onTick);   // tick\nplain(onTick);           // OK: tick",
+        "tip": "The other direction always works: a `noexcept` function converts to a plain function pointer.",
+        "takeaway": "Since C++17 a function pointer type can demand `noexcept` at compile time."
+      }
+    ]
+  }
+]

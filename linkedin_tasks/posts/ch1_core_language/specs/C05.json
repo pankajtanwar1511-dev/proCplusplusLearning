@@ -1,0 +1,405 @@
+[
+  {
+    "id": "C05-TH",
+    "type": "theory",
+    "topic_no": 5,
+    "topic_short": "Virtual Dispatch",
+    "source": "topic_05 theory",
+    "text": {
+      "hook": "\"A base pointer calls the base function, then C++ redirects it.\"\nThat is not how virtual dispatch works.\n\nThe real model, plus 6 myths that fail interviews. Swipe ➜ and save it.",
+      "body": "Inside:\n1. Static type vs dynamic type\n2. The usual vptr/vtable implementation\n3. Destructor rules\n4. override, final, covariant returns\n5. Slicing, access and cost\n6. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "oop",
+        "softwaredesign",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "cover",
+        "hero": "Virtual dispatch:<br>the mental model<br>+ 6 myths",
+        "lead": "Static vs dynamic type, the vtable, destructors, slicing and cost.",
+        "cta": "Swipe ➜"
+      },
+      {
+        "layout": "cards",
+        "kicker": "The core idea",
+        "title": "Every call through a pointer has two types",
+        "cards": [
+          {
+            "label": "Static type",
+            "text": "What the compiler sees: `Base*`, `const Base&`. Fixed at compile time."
+          },
+          {
+            "label": "Dynamic type",
+            "text": "The most-derived object actually there: `Derived`. Known at run time."
+          },
+          {
+            "label": "Virtual call",
+            "text": "Runs the **final overrider** for the dynamic type."
+          }
+        ],
+        "takeaway": "Only pointers and references dispatch. An object held by value is always exactly its own type."
+      },
+      {
+        "layout": "table",
+        "kicker": "The usual implementation",
+        "title": "vptr and vtable (GCC 11, x86-64)",
+        "header": [
+          "Piece",
+          "What it is"
+        ],
+        "rows": [
+          [
+            "vtable",
+            "One read-only table **per class**: addresses of the final overriders"
+          ],
+          [
+            "vptr",
+            "Hidden pointer inside each polymorphic object, at offset 0"
+          ],
+          [
+            "`p->f()`",
+            "Load vptr, load the slot for `f`, indirect call"
+          ],
+          [
+            "`sizeof`",
+            "`struct { virtual void f(); }` is 8 bytes, 1 without `virtual`"
+          ]
+        ],
+        "takeaway": "The standard specifies the **behaviour** only. \"The vtable is mandatory\" is a precision miss."
+      },
+      {
+        "layout": "table",
+        "kicker": "Destructors",
+        "title": "What happens on `delete basePtr;`",
+        "header": [
+          "Base destructor",
+          "Result"
+        ],
+        "rows": [
+          [
+            "public virtual",
+            "Correct: `~Derived` runs, then `~Base`"
+          ],
+          [
+            "protected non-virtual",
+            "Compile error, by design: \"not an owner\" base"
+          ],
+          [
+            "public non-virtual",
+            "Compiles. **UB** if the object is a `Derived`"
+          ],
+          [
+            "pure virtual `= 0`",
+            "Still needs a definition, or the link fails"
+          ]
+        ],
+        "takeaway": "`~Derived() override` is a free check that the base destructor is virtual."
+      },
+      {
+        "layout": "cards",
+        "kicker": "C++11 keywords",
+        "title": "override, final, covariant returns",
+        "cards": [
+          {
+            "label": "override",
+            "text": "Compile error if the function does not override a base virtual. Write it on every override, destructors included."
+          },
+          {
+            "label": "final",
+            "text": "On a function: no further override. On a class: no derivation. Lets the compiler devirtualize."
+          },
+          {
+            "label": "Covariant return",
+            "text": "`Derived* clone() const override` may replace `Base*`. Raw pointers and references only, not `unique_ptr`."
+          }
+        ]
+      },
+      {
+        "layout": "statement",
+        "kicker": "Slicing",
+        "hero": "Pass a `Derived` by value<br>as a `Base`:<br>you get a `Base`.",
+        "lead": "`void process(Base b)` copies only the base part. `std::vector<Base>` slices on every `push_back`. Use references, `unique_ptr<Base>` or `std::variant`."
+      },
+      {
+        "layout": "cards",
+        "kicker": "Access and cost",
+        "title": "Two facts seniors are expected to know",
+        "cards": [
+          {
+            "label": "Private virtuals",
+            "text": "Can be overridden: access controls who may **call** a function by name, not who may override it. NVI builds on this."
+          },
+          {
+            "label": "Cost",
+            "text": "Two loads and an indirect branch. The real price: no inlining across the call."
+          },
+          {
+            "label": "Devirtualization",
+            "text": "With a `final` class, GCC 11 -O2 compiled `t.read()` to `movl $21, %eax`."
+          }
+        ]
+      },
+      {
+        "layout": "myths",
+        "items": [
+          {
+            "myth": "\"A base pointer calls the base function, then the runtime redirects it.\"",
+            "truth": "The compiler emits one indirect call. The base function is never entered."
+          },
+          {
+            "myth": "\"The standard requires a vtable.\"",
+            "truth": "It requires dispatch behaviour. vptr and vtable are the usual implementation."
+          },
+          {
+            "myth": "\"Non-virtual destructor: only `~Base` runs, that is all.\"",
+            "truth": "Undefined behaviour. Skipped derived cleanup is merely the typical symptom."
+          }
+        ]
+      },
+      {
+        "layout": "myths",
+        "items": [
+          {
+            "myth": "\"One virtual function makes every function virtual.\"",
+            "truth": "Virtuality is per function, the destructor included."
+          },
+          {
+            "myth": "\"A private virtual cannot be overridden.\"",
+            "truth": "It can. Access only limits who may call it by name."
+          },
+          {
+            "myth": "\"Destructors cannot be `final`.\"",
+            "truth": "They can. It makes the class effectively non-derivable."
+          }
+        ]
+      },
+      {
+        "layout": "takeaway",
+        "hero": "A virtual call<br>runs the body of<br>the object<br>actually there.",
+        "lead": "Save this. Follow for a C++ interview puzzle every day."
+      }
+    ]
+  },
+  {
+    "id": "C05-P2",
+    "type": "code_puzzle",
+    "topic_no": 5,
+    "topic_short": "Virtual Dispatch",
+    "source": "topic_05 practice Q2",
+    "text": {
+      "hook": "The base says scale = 1.\nThe override says scale = 2.\nThe call goes through a Shape reference. Which one wins?\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "One object, two calls, two default values.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "oop",
+        "softwaredesign",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · Default arguments",
+        "title": "What does it print?",
+        "code": "struct Shape {\n  virtual void draw(int s = 1) const\n  { std::cout << \"Shape \" << s; }\n};\nstruct Circle : Shape {\n  void draw(int s = 2) const override\n  { std::cout << \"Circle \" << s; }\n};\nint main() {\n  Circle c; const Shape& sh = c;\n  sh.draw(); std::cout << \" | \"; c.draw();\n}",
+        "options": [
+          "Circle 2 | Circle 2",
+          "Circle 1 | Circle 2",
+          "Shape 1 | Circle 2",
+          "Compile error"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "B. `Circle 1 | Circle 2`",
+        "verdict_sub": "Same on GCC 11 and Clang 14, no warning",
+        "bullets": [
+          "`sh.draw()`: the default argument comes from the declaration seen through the **static** type `Shape`, so the call is `draw(1)`.",
+          "Dispatch then picks the body from the **dynamic** type: `Circle::draw`.",
+          "`c.draw()`: static type `Circle`, so the default is 2."
+        ],
+        "wrong": "\"A: `Circle 2` twice, the override's default is used\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Keep the default in one non-virtual place",
+        "code": "struct Shape {\n  void draw(int s = 1) const   // plain\n  { do_draw(s); }\n  virtual ~Shape() = default;\nprivate:\n  virtual void do_draw(int) const;\n};\nstruct Circle : Shape {\nprivate:\n  void do_draw(int) const override;\n};",
+        "takeaway": "Defaults bind statically, bodies dynamically. Now both calls print `Circle 1`. Never redefine a default in an override."
+      }
+    ]
+  },
+  {
+    "id": "C05-P3",
+    "type": "code_puzzle",
+    "topic_no": 5,
+    "topic_short": "Virtual Dispatch",
+    "source": "topic_05 practice Q3",
+    "text": {
+      "hook": "The derived logger adds log(double).\nThe base already has a virtual log(int).\nCall log(7) twice, two different ways.\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "Same object, same argument, two call paths.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "oop",
+        "softwaredesign",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · Same name, new signature",
+        "title": "What does it print?",
+        "code": "struct Logger {\n  virtual void log(int c)\n  { std::cout << \"int \" << c << '\\n'; }\n};\nstruct FileLogger : Logger {\n  void log(double v)\n  { std::cout << \"double \" << v << '\\n'; }\n};\nint main() {\n  FileLogger f; Logger& base = f;\n  f.log(7);  base.log(7);\n}",
+        "options": [
+          "`int`, then `double`",
+          "`double`, twice",
+          "Compile error: ambiguous",
+          "`double`, then `int`"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "D. `double 7`, then `int 7`",
+        "verdict_sub": "Same on GCC 11 and Clang 14",
+        "bullets": [
+          "`log(double)` has a different signature: it does **not** override. It **hides** every `log` of the base.",
+          "`f.log(7)`: lookup stops in `FileLogger`, finds only `log(double)`, converts 7 to 7.0.",
+          "`base.log(7)`: lookup in `Logger` finds the virtual `log(int)`. Its final overrider is still `Logger::log`.",
+          "GCC 11 warns only with `-Woverloaded-virtual`. Clang 14 `-Wall` warns: \"hides overloaded virtual function\"."
+        ],
+        "wrong": "\"A: `f.log(7)` picks the exact match `log(int)`\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Bring the base overloads back",
+        "code": "struct FileLogger : Logger {\n  using Logger::log;    // log(int) visible\n  void log(double v)\n  { std::cout << \"double \" << v << '\\n'; }\n};\nf.log(7);     // int 7\nf.log(7.5);   // double 7.5",
+        "tip": "If you meant to override, write `override`: `void log(double) override` is a compile error.",
+        "takeaway": "Same name hides. Only the same signature overrides."
+      }
+    ]
+  },
+  {
+    "id": "C05-P6",
+    "type": "code_puzzle",
+    "topic_no": 5,
+    "topic_short": "Virtual Dispatch",
+    "source": "topic_05 practice Q6",
+    "text": {
+      "hook": "Copy one 3D point into another through a Point&.\nNo pointers, no casts.\nWhat does a hold afterwards?\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "A one-line assignment. The kind that passes code review.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "oop",
+        "softwaredesign",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · Assigning through a base",
+        "title": "What does it print?",
+        "code": "struct Point {\n  int x = 0; virtual ~Point() = default;\n};\nstruct Point3 : Point { int z = 0; };\n\nint main() {\n  Point3 a; a.x = 1; a.z = 1;\n  Point3 b; b.x = 2; b.z = 2;\n  Point& ref = a;\n  ref = b;\n  std::cout << \"x=\" << a.x << \" z=\" << a.z;\n}",
+        "options": [
+          "`x=2 z=1`",
+          "`x=2 z=2`",
+          "`x=1 z=1`",
+          "Compile error"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "A. `x=2 z=1`",
+        "verdict_sub": "Same on GCC 11 and Clang 14, no warning",
+        "bullets": [
+          "`ref = b;` calls `Point::operator=`: the static type of `ref` is `Point&`, and copy assignment is not virtual.",
+          "Only the `Point` part of `a` is overwritten: `x` becomes 2, `z` keeps 1.",
+          "`a` now holds a combination that never existed as a value."
+        ],
+        "wrong": "\"B: `x=2 z=2`, `a` is a `Point3`, so the whole object is copied\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Do not let a base reference assign",
+        "code": "struct Point {\n  int x = 0;\n  virtual ~Point() = default;\nprotected:\n  Point& operator=(const Point&) = default;\n};\nref = b;   // error: operator= is protected\na = b;     // OK: x=2 z=2",
+        "bullets": [
+          "Or `= delete` it, and copy polymorphic objects with a virtual `clone()`."
+        ],
+        "takeaway": "Assignment through a base reference slices the assignment."
+      }
+    ]
+  },
+  {
+    "id": "C05-P12",
+    "type": "code_puzzle",
+    "topic_no": 5,
+    "topic_short": "Virtual Dispatch",
+    "source": "topic_05 practice Q12",
+    "text": {
+      "hook": "The base constructor starts the task.\nstart() calls step(), which the derived class overrides.\nWhat happens when you build and run it?\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "A pattern found in many task and plugin base classes.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "oop",
+        "softwaredesign",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · GCC 11, libstdc++",
+        "title": "Build and run it. What happens?",
+        "code": "struct Task {\n  Task() { start(); }\n  void start()\n  { std::cout << \"starting\\n\"; step(); }\n  virtual void step() = 0;\n};\nstruct PrintTask : Task {\n  void step() override\n  { std::cout << \"step\\n\"; }\n};\nint main() {\n  PrintTask t; std::cout << \"done\\n\";\n}",
+        "options": [
+          "`starting`, `step`, `done`",
+          "Compile error",
+          "UB, typically aborts",
+          "`starting`, `done`"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "C. Undefined behaviour, typically aborts",
+        "verdict_sub": "GCC 11 / libstdc++ (Clang 14 the same): `starting`, \"pure virtual method called\", abort",
+        "bullets": [
+          "While `Task()` runs, the object is only a `Task`: the `PrintTask` part does not exist yet.",
+          "So `step()` reaches the pure `Task::step`. Calling it is UB.",
+          "In practice the slot holds `__cxa_pure_virtual`: message, then `std::terminate`.",
+          "A non-virtual helper hides the call from compiler and linker."
+        ],
+        "wrong": "\"A: the override runs, `t` is a `PrintTask`\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Construct first, then call the virtual",
+        "code": "template <class T>\nstd::unique_ptr<T> make_started() {\n  auto t = std::make_unique<T>();  // built\n  t->start();       // reaches T::step\n  return t;\n}\n\nauto t = make_started<PrintTask>();\n// starting, step",
+        "bullets": [
+          "Remove `start()` from the `Task` constructor.",
+          "Or a two-phase `init()` called after construction."
+        ],
+        "takeaway": "A base constructor cannot use derived behaviour."
+      }
+    ]
+  }
+]

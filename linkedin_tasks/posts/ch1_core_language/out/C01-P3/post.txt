@@ -1,0 +1,13 @@
+=== POST TEXT ===
+name() returns a const std::string&.
+auto a = w.name(); Then the widget is renamed.
+What does a hold now?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+Two variables, the same getter, one rename.
+
+#cpp #cplusplus #moderncpp #typededuction #interviewprep
+
+=== FIRST COMMENT ===
+👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇

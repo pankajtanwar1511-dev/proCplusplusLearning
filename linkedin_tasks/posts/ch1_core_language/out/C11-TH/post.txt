@@ -1,0 +1,19 @@
+=== POST TEXT ===
+"Modern C++ means C++11."
+C++17, 20 and 23 changed everyday code too, and every feature brings a trap.
+
+The feature map, plus 6 myths that fail interviews. Swipe ➜ and save it.
+
+Inside:
+1. One theme per standard
+2. Braces and initializer_list
+3. nullptr, enum class, C++17/20 helpers
+4. <=> and the newer library tools
+5. Six myths, busted (slides 8-9)
+
+Which myth did you believe? Comment the slide number.
+
+#cpp #cplusplus #moderncpp #cpp20 #interviewprep
+
+=== FIRST COMMENT ===
+The myth busters are near the end ➜ Which one did you believe before reading? Reply below 👇

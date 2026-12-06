@@ -1,0 +1,13 @@
+=== POST TEXT ===
+CountingList counts every item ever added.
+4 items go in. One add(), one add_all().
+The count should be 4. Is it?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+No compiler or sanitizer will flag a single line of this.
+
+#cpp #cplusplus #oop #softwaredesign #interviewprep
+
+=== FIRST COMMENT ===
+👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇

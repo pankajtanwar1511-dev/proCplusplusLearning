@@ -1,0 +1,412 @@
+[
+ {
+  "id": "C02-TH",
+  "type": "theory",
+  "topic_no": 2,
+  "topic_short": "Perfect Forwarding",
+  "source": "topic_02 theory",
+  "text": {
+   "hook": "\"std::forward converts its argument to an rvalue.\"\nOnly sometimes. That \"sometimes\" is the whole point.\n\nPerfect forwarding on one page, plus 6 myths that fail interviews. Swipe ➜ and save it.",
+   "body": "Inside:\n1. Two ingredients of perfect forwarding\n2. What T becomes\n3. Reference collapsing\n4. move vs forward\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "movesemantics",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "cover",
+    "hero": "Perfect forwarding:<br>the mental model<br>+ 6 myths",
+    "lead": "Forwarding references, reference collapsing, and the arguments that refuse to forward.",
+    "cta": "Swipe ➜"
+   },
+   {
+    "layout": "cards",
+    "kicker": "The core idea",
+    "title": "Two ingredients",
+    "cards": [
+     {
+      "label": "Forwarding reference",
+      "text": "`template<class T> void f(T&& x)` or `auto&&`: binds to anything and records lvalue or rvalue **in `T`**."
+     },
+     {
+      "label": "std::forward<T>(x)",
+      "text": "Restores that category when passing `x` on."
+     },
+     {
+      "label": "Why both",
+      "text": "A named parameter is always an lvalue expression, whatever its declared type."
+     }
+    ],
+    "takeaway": "Goal: the callee sees the same type and value category the original caller used."
+   },
+   {
+    "layout": "table",
+    "kicker": "Deduction",
+    "title": "What `T` becomes in `f(T&& x)`",
+    "header": [
+     "Call",
+     "`T` / type of `x`"
+    ],
+    "rows": [
+     [
+      "`int a; f(a);`",
+      "`int&` / `int&`"
+     ],
+     [
+      "`const int ca = 1; f(ca);`",
+      "`const int&` / `const int&`"
+     ],
+     [
+      "`f(10);`",
+      "`int` / `int&&`"
+     ],
+     [
+      "`f(std::move(a));`",
+      "`int` / `int&&`"
+     ]
+    ],
+    "takeaway": "`T` is `int&&` only if you write it: `f<int&&>(10)`. Deduction never produces it."
+   },
+   {
+    "layout": "table",
+    "kicker": "Reference collapsing",
+    "title": "Any `&` wins",
+    "header": [
+     "Formed",
+     "Collapses to"
+    ],
+    "rows": [
+     [
+      "`T&` with `T = int&`",
+      "`int&`"
+     ],
+     [
+      "`T&&` with `T = int&`",
+      "`int&`"
+     ],
+     [
+      "`T&` with `T = int&&`",
+      "`int&`"
+     ],
+     [
+      "`T&&` with `T = int&&`",
+      "`int&&`"
+     ]
+    ],
+    "takeaway": "Happens only through templates, `auto`, `using` and `decltype`. Writing `int& && r` directly is a compile error."
+   },
+   {
+    "layout": "cards",
+    "kicker": "Two casts, no moves",
+    "title": "`std::move` vs `std::forward`",
+    "cards": [
+     {
+      "label": "std::move(x)",
+      "text": "**Unconditional** cast to rvalue: `static_cast<std::remove_reference_t<T>&&>(x)`."
+     },
+     {
+      "label": "std::forward<T>(x)",
+      "text": "**Conditional** cast: `static_cast<T&&>(x)`. With `T = U&` it collapses to `U&` and stays an lvalue."
+     },
+     {
+      "label": "Why <T> is required",
+      "text": "Its parameter is a non-deduced context. The category lives only in `T`, so you pass `T`."
+     }
+    ]
+   },
+   {
+    "layout": "table",
+    "kicker": "Not so perfect",
+    "title": "What `fwd(arg)` cannot forward",
+    "header": [
+     "Argument",
+     "Why it fails, and the fix"
+    ],
+    "rows": [
+     [
+      "`{1, 2, 3}`",
+      "A braced list has no type: no deduction. Pass `std::vector<int>{1, 2, 3}`"
+     ],
+     [
+      "`0` or `NULL`",
+      "Deduced as an integer type: no longer a null pointer constant. Pass `nullptr`"
+     ],
+     [
+      "Bit-field `p.kind`",
+      "A non-const reference cannot bind to it. Copy the value first"
+     ]
+    ],
+    "takeaway": "Each one works in a direct call `f(arg)` and fails only through the wrapper."
+   },
+   {
+    "layout": "checklist",
+    "kicker": "Writing wrappers",
+    "title": "The forwarding toolkit",
+    "items": [
+     "Variadic: `std::forward<Args>(args)...`, the shape of `make_unique` and `emplace_back`",
+     "Return with `decltype(auto)` to keep a callee's `T&` a `T&`",
+     "Generic lambda, no `T`: `std::forward<decltype(x)>(x)`",
+     "C++23 `std::forward_like<Self>(m)`: forward a member like its owner (libstdc++ 14+)"
+    ]
+   },
+   {
+    "layout": "myths",
+    "items": [
+     {
+      "myth": "\"Inside `f(T&& x)`, `x` is an rvalue.\"",
+      "truth": "`x` has a name, so the expression `x` is an lvalue."
+     },
+     {
+      "myth": "\"For `f(10)`, `T` is `int&&`.\"",
+      "truth": "`T` is `int`; the parameter is `int&&`."
+     },
+     {
+      "myth": "\"`std::forward(x)` deduces what it needs.\"",
+      "truth": "It cannot: from the name `x` it would always see an lvalue. Write `std::forward<T>(x)`."
+     }
+    ]
+   },
+   {
+    "layout": "myths",
+    "items": [
+     {
+      "myth": "\"`const T&&` is a forwarding reference too.\"",
+      "truth": "`const` makes it a plain rvalue reference to const. `int a; f(a);` fails."
+     },
+     {
+      "myth": "\"Perfect forwarding forwards anything.\"",
+      "truth": "Braced lists, `0`/`NULL` and bit-fields fail through the wrapper."
+     },
+     {
+      "myth": "\"`emplace_back` is always better than `push_back`.\"",
+      "truth": "Same cost for an existing object, and it can call `explicit` constructors."
+     }
+    ]
+   },
+   {
+    "layout": "takeaway",
+    "hero": "`T` remembers.<br>`std::forward<T>`<br>restores.",
+    "lead": "Save this. Follow for a C++ interview puzzle every day."
+   }
+  ]
+ },
+ {
+  "id": "C02-P1",
+  "type": "code_puzzle",
+  "topic_no": 2,
+  "topic_short": "Perfect Forwarding",
+  "source": "topic_02 practice Q1",
+  "text": {
+   "hook": "add(user) should store a copy of the name.\nThe tests pass only temporaries. They are green.\nNow a caller passes a named string.\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "A generic add() taking T&&. Trace both calls.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "movesemantics",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "puzzle",
+    "kicker": "Puzzle · Forwarding references",
+    "title": "What does this print?",
+    "code": "struct Registry {\n  std::vector<std::string> names;\n  template <class T> void add(T&& name) {\n    names.push_back(std::move(name));\n  }\n};\nint main() {\n  Registry r; std::string user = \"alice\";\n  r.add(user); r.add(std::string(\"bob\"));\n  std::cout << r.names[0] << ' ' << r.names[1]\n            << \" user=[\" << user << \"]\\n\";\n}",
+    "options": [
+     "`alice bob user=[alice]`",
+     "`alice bob user=[]`",
+     "Compile error on `add(user)`",
+     "Undefined behaviour"
+    ],
+    "cta": "Work it out, then swipe ➜"
+   },
+   {
+    "layout": "answer",
+    "verdict": "B. alice bob user=[]",
+    "verdict_sub": "`add(user)` moved the caller's string away",
+    "bullets": [
+     "`add(user)` deduces `T = std::string&`: the parameter is an lvalue reference to `user`.",
+     "`std::move` casts it to an rvalue unconditionally: `push_back` steals the buffer.",
+     "`user` is left valid but unspecified: empty in libstdc++, observed with GCC 11 and Clang 14.",
+     "clang-tidy flags it: `bugprone-move-forwarding-reference`."
+    ],
+    "wrong": "\"`user=[alice]`: lvalues are copied\"",
+    "cta": "The fix ➜"
+   },
+   {
+    "layout": "code",
+    "kicker": "The fix",
+    "title": "Forward, do not move",
+    "code": "template <class T>\nvoid add(T&& name) {\n  names.push_back(std::forward<T>(name));\n}\n// alice bob user=[alice]",
+    "tip": "Tests that pass only temporaries never see this bug.",
+    "takeaway": "On a forwarding reference use `std::forward<T>`, never `std::move`."
+   }
+  ]
+ },
+ {
+  "id": "C02-P3",
+  "type": "code_puzzle",
+  "topic_no": 2,
+  "topic_short": "Perfect Forwarding",
+  "source": "topic_02 practice Q3",
+  "text": {
+   "hook": "Tag has a copy constructor and a generic one.\nCopy a const Tag, then a non-const Tag.\nDo both compile? What prints?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "A generic constructor next to a copy constructor. Which one does overload resolution pick?",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "movesemantics",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "puzzle",
+    "kicker": "Puzzle · Overload resolution",
+    "title": "Compiles? What prints?",
+    "code": "struct Tag {\n  std::string text_;\n  template <class T>\n  Tag(T&& t) : text_(std::forward<T>(t)) {}\n  Tag(const Tag& o) : text_(o.text_) {\n    std::cout << \"copy\\n\"; }\n};\nint main() {\n  Tag a(\"red\"); const Tag b(\"blue\");\n  Tag c(b);\n  Tag d(a);\n}",
+    "options": [
+     "Prints `copy` twice",
+     "Prints `copy` once",
+     "Compile error on `Tag d(a)`",
+     "Compile error on `Tag c(b)`"
+    ],
+    "cta": "Work it out, then swipe ➜"
+   },
+   {
+    "layout": "answer",
+    "verdict": "C. Compile error on `Tag d(a)`",
+    "verdict_sub": "GCC 11: \"no matching function for call to `basic_string(Tag&)`\". Clang 14 rejects it too",
+    "bullets": [
+     "`Tag c(b)`: `b` is const. Template (`T = const Tag&`) and copy constructor tie; the non-template wins.",
+     "`Tag d(a)`: the template deduces `T = Tag&`, an exact match. The copy constructor needs to add `const`.",
+     "The template wins and tries to build a `std::string` from a `Tag&`.",
+     "If `text_` accepted anything, it would compile and silently do the wrong thing."
+    ],
+    "wrong": "\"Prints `copy` twice: a template never replaces the copy constructor\"",
+    "cta": "The fix ➜"
+   },
+   {
+    "layout": "code",
+    "kicker": "The fix (C++20)",
+    "title": "Keep the template away from `Tag`",
+    "code": "template <class T>\n  requires (!std::is_base_of_v<Tag,\n               std::remove_cvref_t<T>>)\nTag(T&& t) : text_(std::forward<T>(t)) {}\n\n// copy\n// copy",
+    "tip": "Before C++20: the same test in `std::enable_if_t`. Or take the `std::string` by value and move it.",
+    "takeaway": "Constrain forwarding constructors so they never accept the class itself."
+   }
+  ]
+ },
+ {
+  "id": "C02-P4",
+  "type": "code_puzzle",
+  "topic_no": 2,
+  "topic_short": "Perfect Forwarding",
+  "source": "topic_02 practice Q4",
+  "text": {
+   "hook": "Broadcast one message to 3 inboxes.\nOnce with a named string, once with a temporary.\nWhat lands in the 6 inboxes?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "std::forward<T> is spelled correctly. Trace both calls.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "movesemantics",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "puzzle",
+    "kicker": "Puzzle · std::forward",
+    "title": "What does this print?",
+    "code": "using Box = std::vector<std::string>;\ntemplate <class T>\nvoid broadcast(T&& m, Box& v, int n) {\n  while (n--) v.push_back(std::forward<T>(m));\n}\nint main() {\n  Box a, b; std::string note = \"ping\";\n  broadcast(note, a, 3);\n  broadcast(std::string(\"pong\"), b, 3);\n  for (auto& x : a) std::cout << '['+x+']';\n  for (auto& x : b) std::cout << '('+x+')';\n}",
+    "options": [
+     "3 pings, 3 pongs",
+     "1 ping, 1 pong",
+     "Compile error",
+     "3 pings, 1 pong"
+    ],
+    "cta": "Work it out, then swipe ➜"
+   },
+   {
+    "layout": "answer",
+    "verdict": "D. [ping][ping][ping](pong)()()",
+    "verdict_sub": "The rvalue is moved on the first iteration",
+    "bullets": [
+     "With the lvalue `note`, `T = std::string&`: `std::forward` returns an lvalue every time. Three copies.",
+     "With a temporary, `T = std::string`: every iteration casts `m` to an rvalue.",
+     "The first `push_back` moves the string out. The next two push the moved-from string: empty in libstdc++."
+    ],
+    "wrong": "\"`[pong]` three times: `std::forward` is conditional\"",
+    "cta": "The fix ➜"
+   },
+   {
+    "layout": "code",
+    "kicker": "The fix",
+    "title": "Forward only at the last use",
+    "code": "if (n <= 0) return;\nwhile (--n) v.push_back(m);  // copies\nv.push_back(std::forward<T>(m));\n\n// [ping][ping][ping](pong)(pong)(pong)",
+    "tip": "Same bug: forwarding one argument into two calls in a row.",
+    "takeaway": "Forwarding inside a loop is forwarding more than once."
+   }
+  ]
+ },
+ {
+  "id": "C02-P2",
+  "type": "code_puzzle",
+  "topic_no": 2,
+  "topic_short": "Perfect Forwarding",
+  "source": "topic_02 practice Q2",
+  "text": {
+   "hook": "It is a template. It takes T&&. It calls std::forward<T>.\nSo it accepts lvalues and rvalues. Right?\n\nLock in your answer below, then swipe ➜ to verify.",
+   "body": "Two calls to set(): a temporary, then a named string.",
+   "hashtags": [
+    "cpp",
+    "cplusplus",
+    "moderncpp",
+    "movesemantics",
+    "interviewprep"
+   ]
+  },
+  "slides": [
+   {
+    "layout": "puzzle",
+    "kicker": "Puzzle · Forwarding references",
+    "title": "Compiles? What prints?",
+    "code": "template <class T> struct Slot {\n  T v{};\n  void set(T&& x) { v = std::forward<T>(x); }\n};\nint main() {\n  Slot<std::string> s;\n  s.set(std::string(\"temp\"));\n  std::string name = \"kept\";\n  s.set(name);\n  std::cout << s.v << '\\n';\n}",
+    "options": [
+     "Compile error on `s.set(name)`",
+     "Prints `kept`",
+     "Prints `temp`",
+     "Prints an empty line"
+    ],
+    "cta": "Work it out, then swipe ➜"
+   },
+   {
+    "layout": "answer",
+    "verdict": "A. Compile error on `s.set(name)`",
+    "verdict_sub": "GCC 11: *cannot bind rvalue reference ... to lvalue*. Clang 14 rejects it too",
+    "bullets": [
+     "`T` is fixed to `std::string` when `Slot<std::string>` is instantiated.",
+     "So `set` takes `std::string&&`: a plain rvalue reference. The call deduces nothing.",
+     "`std::forward<T>` inside does not change that: here it acts like `std::move`.",
+     "`s.set(std::string(\"temp\"))` is fine; the lvalue `name` cannot bind."
+    ],
+    "wrong": "\"Prints `kept`: `T&&` binds to anything\"",
+    "cta": "The fix ➜"
+   },
+   {
+    "layout": "code",
+    "kicker": "Two fixes",
+    "title": "Make `set` accept both",
+    "code": "// fix 1: sink by value\nvoid set(T x) { v = std::move(x); }\n\n// fix 2: member template, U deduced\ntemplate <class U>\nvoid set(U&& x) { v = std::forward<U>(x); }\n\n// both print: kept",
+    "tip": "That is why `vector::push_back` has two overloads, while `emplace_back` is a member template.",
+    "takeaway": "`T&&` is forwarding only when the call itself deduces `T`."
+   }
+  ]
+ }
+]

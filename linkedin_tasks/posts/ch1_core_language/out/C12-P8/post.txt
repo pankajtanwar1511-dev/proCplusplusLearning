@@ -1,0 +1,12 @@
+=== POST TEXT ===
+Paint it red. Paint it blue. Undo the blue.
+The canvas should be red again.
+
+Lock in your answer below, then swipe ➜ to verify.
+
+Each command remembers the old colour so it can undo itself.
+
+#cpp #cplusplus #designpatterns #softwaredesign #interviewprep
+
+=== FIRST COMMENT ===
+Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇

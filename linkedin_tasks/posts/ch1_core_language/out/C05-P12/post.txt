@@ -1,0 +1,13 @@
+=== POST TEXT ===
+The base constructor starts the task.
+start() calls step(), which the derived class overrides.
+What happens when you build and run it?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+A pattern found in many task and plugin base classes.
+
+#cpp #cplusplus #oop #softwaredesign #interviewprep
+
+=== FIRST COMMENT ===
+The answer is on the next page ➜ Comment your answer first, then compare.

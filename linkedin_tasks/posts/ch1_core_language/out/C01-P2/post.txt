@@ -1,0 +1,13 @@
+=== POST TEXT ===
+decltype(auto) returns exactly what you return.
+This function returns a local int, in parentheses.
+What does main print?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+C++14 decltype(auto). Trace the deduced return type.
+
+#cpp #cplusplus #moderncpp #typededuction #interviewprep
+
+=== FIRST COMMENT ===
+The answer is on the next page ➜ Comment your answer first, then compare.

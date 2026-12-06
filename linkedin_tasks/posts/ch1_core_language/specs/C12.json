@@ -1,0 +1,410 @@
+[
+  {
+    "id": "C12-TH",
+    "type": "theory",
+    "topic_no": 12,
+    "topic_short": "Design Patterns",
+    "source": "topic_12 theory",
+    "text": {
+      "hook": "\"I used five design patterns in this module.\"\nThat is not the answer interviewers want.\n\nClassic patterns in modern C++, plus 6 myths that fail interviews. Swipe ➜ and save it.",
+      "body": "Inside:\n1. What every pattern answer must cover\n2. Strategy three ways\n3. What a factory returns\n4. Observer without dangling pointers\n5. Six myths, busted (slides 8-9)\n\nWhich myth did you believe? Comment the slide number.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "designpatterns",
+        "softwaredesign",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "cover",
+        "hero": "Design patterns<br>in modern C++<br>+ 6 myths",
+        "lead": "Lambdas, `unique_ptr` and `std::variant` change how every classic pattern is written.",
+        "cta": "Swipe ➜"
+      },
+      {
+        "layout": "cards",
+        "kicker": "The core idea",
+        "title": "A pattern is a shape of dependencies",
+        "cards": [
+          {
+            "label": "Intent",
+            "text": "What changes independently of what."
+          },
+          {
+            "label": "Ownership",
+            "text": "Who owns the collaborators, and who may outlive whom. Often the real C++ question."
+          },
+          {
+            "label": "Cost",
+            "text": "Would a lambda, a template or a `std::variant` be simpler?"
+          }
+        ],
+        "takeaway": "\"I used Strategy because the algorithm comes from config\" is a good answer. \"I used five patterns\" is not."
+      },
+      {
+        "layout": "table",
+        "kicker": "Strategy",
+        "title": "One pattern, three C++ forms",
+        "header": [
+          "Form",
+          "Cost"
+        ],
+        "rows": [
+          [
+            "Interface + `std::unique_ptr<Compressor>`",
+            "indirect call, usually a heap object"
+          ],
+          [
+            "Template policy `Archiver<Zip>`",
+            "none at run time, inlinable; code bloat"
+          ],
+          [
+            "`std::function<R(Args...)>`",
+            "any lambda, no interface class; may allocate"
+          ]
+        ],
+        "takeaway": "A virtual call is a few cycles and can be devirtualized (`final`, LTO). Lost inlining and the heap allocation cost more."
+      },
+      {
+        "layout": "table",
+        "kicker": "Factories",
+        "title": "What should `create()` return?",
+        "header": [
+          "Return type",
+          "Verdict"
+        ],
+        "rows": [
+          [
+            "`std::unique_ptr<Base>`",
+            "default: sole owner, converts to `shared_ptr`"
+          ],
+          [
+            "`std::shared_ptr<Base>`",
+            "forces refcounting on every caller"
+          ],
+          [
+            "raw `Base*`",
+            "every caller must remember `delete`"
+          ],
+          [
+            "registry of `std::function` creators",
+            "new types register, factory never changes"
+          ]
+        ],
+        "takeaway": "Self-registration from globals in each `.cpp` is fragile (init order, static libraries). Register explicitly in `main`."
+      },
+      {
+        "layout": "chain",
+        "kicker": "Observer",
+        "title": "Snapshot, then notify",
+        "steps": [
+          "The subject stores `std::weak_ptr<Observer>`: it never owns observers",
+          "Under the lock: `lock()` each entry into a `shared_ptr` snapshot, prune expired ones",
+          "Unlock before calling anyone: a callback may unsubscribe or be slow",
+          "Notify from the snapshot with no lock held"
+        ]
+      },
+      {
+        "layout": "table",
+        "kicker": "Structural patterns",
+        "title": "Same wrapper, different intent",
+        "header": [
+          "Pattern",
+          "Intent"
+        ],
+        "rows": [
+          [
+            "Decorator",
+            "same interface, adds behaviour, stacks"
+          ],
+          [
+            "Proxy",
+            "same interface, controls access (lazy, cached)"
+          ],
+          [
+            "Adapter",
+            "converts interface A into interface B"
+          ],
+          [
+            "Facade",
+            "one simple interface over a subsystem"
+          ]
+        ],
+        "takeaway": "Hold a decorator stack in one `std::unique_ptr<Renderer>`. A `unique_ptr<Bold>` cannot take a `unique_ptr<Border>`."
+      },
+      {
+        "layout": "cards",
+        "kicker": "Visitor and friends",
+        "title": "Polymorphism without a hierarchy",
+        "cards": [
+          {
+            "label": "Classic Visitor",
+            "text": "`accept` + `visit`: double dispatch, because overloads use the static type."
+          },
+          {
+            "label": "std::variant + visit",
+            "text": "Closed set of types: no base class, no heap, every case checked at compile time."
+          },
+          {
+            "label": "Type erasure",
+            "text": "`std::vector<Drawable>` by value. Unrelated types fit; one allocation unless small-buffer optimized."
+          }
+        ]
+      },
+      {
+        "layout": "myths",
+        "items": [
+          {
+            "myth": "\"Patterns require inheritance.\"",
+            "truth": "Many are a lambda, a template or a `std::variant` in modern C++."
+          },
+          {
+            "myth": "\"The Meyers singleton is thread-safe.\"",
+            "truth": "Its construction is (C++11). Later use of shared state still needs a mutex, and the dependency stays hidden."
+          },
+          {
+            "myth": "\"The subject should own its observers with `shared_ptr`.\"",
+            "truth": "A subscription then keeps the observer alive forever. Store `weak_ptr`."
+          }
+        ]
+      },
+      {
+        "layout": "myths",
+        "items": [
+          {
+            "myth": "\"Snapshotting raw observer pointers fixes lifetime.\"",
+            "truth": "It fixes iterator invalidation and lock re-entrancy. A raw pointer in the snapshot can still dangle."
+          },
+          {
+            "myth": "\"Decorator and Proxy are different structures.\"",
+            "truth": "Same structure. Decorator adds behaviour and stacks, Proxy controls access."
+          },
+          {
+            "myth": "\"A template strategy is always faster than a virtual one.\"",
+            "truth": "Devirtualization can remove the gap, and template bloat can cost instruction cache."
+          }
+        ]
+      },
+      {
+        "layout": "takeaway",
+        "hero": "Name the pattern.<br>Then say who<br>owns what.",
+        "lead": "Save this. Follow for a C++ interview puzzle every day."
+      }
+    ]
+  },
+  {
+    "id": "C12-P1",
+    "type": "code_puzzle",
+    "topic_no": 12,
+    "topic_short": "Design Patterns",
+    "source": "topic_12 practice Q1",
+    "text": {
+      "hook": "Textbook State pattern: Idle switches the machine to Running, then logs its own message.\nNo delete anywhere in the code.\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "unique_ptr manages every state object. What could go wrong?",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "designpatterns",
+        "softwaredesign",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · State pattern",
+        "title": "What happens?",
+        "code": "using Ptr = std::unique_ptr<struct State>;\nstruct State { virtual ~State() = default;\n  virtual void press(Ptr& cur) = 0; };\nstruct Running : State\n  { void press(Ptr&) override {} };\nstruct Idle : State {\n  std::string msg = \"leaving idle, motor on\";\n  void press(Ptr& cur) override {\n    cur = std::make_unique<Running>();\n    std::cout << msg << '\\n';\n  } };\nint main() { Ptr s = std::make_unique<Idle>();\n             s->press(s); }",
+        "options": [
+          "Undefined behaviour",
+          "Prints the message",
+          "Prints nothing",
+          "Compile error"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "A. Undefined behaviour: use-after-free",
+        "verdict_sub": "ASan (GCC 11, Clang 14): heap-use-after-free in `Idle::press`. Plain builds crashed",
+        "bullets": [
+          "`cur` is the `unique_ptr` that owns the running `Idle`. Assigning to it destroys `*this` while `press` still runs.",
+          "`std::cout << msg` then reads a member of a destroyed object.",
+          "Nothing looks like `delete this`: the `unique_ptr` assignment is the delete.",
+          "It often \"works\" in tests: freed memory still holds old bytes."
+        ],
+        "wrong": "\"B: unique_ptr makes it safe\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Return the next state, swap later",
+        "code": "struct State { virtual ~State() = default;\n  virtual Ptr press() = 0; };  // next or null\nstruct Idle : State {\n  std::string msg = \"leaving idle, motor on\";\n  Ptr press() override {\n    std::cout << msg << '\\n';  // still alive\n    return std::make_unique<Running>();\n  } };\n// the owner swaps after the call returns:\nif (Ptr n = s->press()) s = std::move(n);",
+        "takeaway": "A state must not replace itself and then touch its own members."
+      }
+    ]
+  },
+  {
+    "id": "C12-P4",
+    "type": "code_puzzle",
+    "topic_no": 12,
+    "topic_short": "Design Patterns",
+    "source": "topic_12 practice Q4",
+    "text": {
+      "hook": "Same builder, same settings.\nOnce in one chain, once in two statements.\nThe code review saw no difference.\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "No warning from GCC or Clang with -Wall -Wextra.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "designpatterns",
+        "softwaredesign",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · Builder",
+        "title": "What does it print?",
+        "code": "struct Request { int ms = 1000, tries = 0; };\nstruct Builder { Request r;\n  Builder timeout(int v)\n    { r.ms = v; return *this; }\n  Builder retries(int v)\n    { r.tries = v; return *this; } };\nint main() {\n  Request a = Builder{}.timeout(250)\n                       .retries(3).r;\n  Builder b; b.timeout(250).retries(3);\n  std::cout << a.ms << ' ' << a.tries << '\\n'\n            << b.r.ms << ' ' << b.r.tries; }",
+        "options": [
+          "250 3<br>250 3",
+          "250 3<br>1000 0",
+          "1000 0<br>1000 0",
+          "250 3<br>250 0"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "D. `250 3`, then `250 0`",
+        "verdict_sub": "Same on GCC 11 and Clang 14, no warnings",
+        "bullets": [
+          "Each setter returns the builder **by value**: `return *this;` makes a copy.",
+          "One chain works by accident: every call works on the previous copy, and `a` takes the last one.",
+          "`b.timeout(250)` changes `b` and returns a copy. `.retries(3)` changes that temporary, destroyed at the `;`.",
+          "Every by-value setter also copies the whole `Request`."
+        ],
+        "wrong": "\"A: both configure the same builder\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Fluent setters return `Builder&`",
+        "code": "struct Builder { Request r;\n  Builder& timeout(int v)\n    { r.ms = v; return *this; }\n  Builder& retries(int v)\n    { r.tries = v; return *this; } };\n// same main now prints 250 3 twice",
+        "tip": "`[[nodiscard]]` on the by-value setters makes GCC and Clang warn about the discarded copy.",
+        "takeaway": "A by-value setter chain loses every setting made after the first statement ends."
+      }
+    ]
+  },
+  {
+    "id": "C12-P8",
+    "type": "code_puzzle",
+    "topic_no": 12,
+    "topic_short": "Design Patterns",
+    "source": "topic_12 practice Q8",
+    "text": {
+      "hook": "Paint it red. Paint it blue. Undo the blue.\nThe canvas should be red again.\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "Each command remembers the old colour so it can undo itself.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "designpatterns",
+        "softwaredesign",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · Command + undo",
+        "title": "What colour is the canvas?",
+        "code": "struct Canvas { std::string color = \"white\"; };\nstruct Paint {\n  Canvas& cv; std::string next, prev;\n  Paint(Canvas& c, std::string col)\n    : cv(c), next(col), prev(c.color) {}\n  void execute() { cv.color = next; }\n  void undo() { cv.color = prev; }\n};\nint main() {\n  Canvas c; Paint a(c, \"red\"), b(c, \"blue\");\n  a.execute(); b.execute(); b.undo();\n  std::cout << c.color << '\\n';\n}",
+        "options": [
+          "red",
+          "white",
+          "blue",
+          "An empty string"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "B. `white`",
+        "verdict_sub": "Same on GCC 11 and Clang 14",
+        "bullets": [
+          "`prev` is recorded in the **constructor**.",
+          "Both commands were created while the canvas was still white, so both remember `white`.",
+          "`b.undo()` restores the colour from creation time and skips the effect of `a`.",
+          "Commands are often created long before they run (queued, batched), so this appears as soon as a queue does."
+        ],
+        "wrong": "\"A: undo restores the previous colour\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Capture undo state in `execute()`",
+        "code": "struct Paint {\n  Canvas& cv; std::string next, prev;\n  Paint(Canvas& c, std::string col)\n    : cv(c), next(col) {}\n  void execute() {\n    prev = cv.color;   // capture here\n    cv.color = next;\n  }\n  void undo() { cv.color = prev; }\n};\n// same main now prints: red",
+        "takeaway": "Record what undo needs right before changing the receiver, not when the command is built."
+      }
+    ]
+  },
+  {
+    "id": "C12-P6",
+    "type": "code_puzzle",
+    "topic_no": 12,
+    "topic_short": "Design Patterns",
+    "source": "topic_12 practice Q6",
+    "text": {
+      "hook": "Zero-overhead Strategy: the policy is a template parameter.\nNow switch the picker to another policy with one assignment.\n\nLock in your answer below, then swipe ➜ to verify.",
+      "body": "Smaller and Larger have exactly the same interface.",
+      "hashtags": [
+        "cpp",
+        "cplusplus",
+        "designpatterns",
+        "softwaredesign",
+        "interviewprep"
+      ]
+    },
+    "slides": [
+      {
+        "layout": "puzzle",
+        "kicker": "Puzzle · Policy strategy",
+        "title": "What happens?",
+        "code": "template <class Policy> struct Picker {\n  Policy p;\n  int pick(int a, int b) { return p(a, b); }\n};\nstruct Smaller { int operator()(int a, int b)\n  const { return std::min(a, b); } };\nstruct Larger { int operator()(int a, int b)\n  const { return std::max(a, b); } };\nint main() { Picker<Smaller> picker;\n  Picker<Larger> other;\n  picker = other;   // switch strategy\n  std::cout << picker.pick(3, 4) << '\\n';\n}",
+        "options": [
+          "Prints 4",
+          "Prints 3",
+          "Compile error",
+          "Undefined behaviour"
+        ],
+        "cta": "Work it out, then swipe ➜"
+      },
+      {
+        "layout": "answer",
+        "verdict": "C. Compile error",
+        "verdict_sub": "GCC 11: no match for 'operator=' (operand types are 'Picker<Smaller>' and 'Picker<Larger>'). Clang 14: same",
+        "bullets": [
+          "A compile-time strategy is part of the type: `Picker<Smaller>` and `Picker<Larger>` are unrelated classes.",
+          "That is the price of zero overhead: no switching at run time, no common container.",
+          "Same interface does not mean same type."
+        ],
+        "wrong": "\"A: the policies are compatible\"",
+        "cta": "The fix ➜"
+      },
+      {
+        "layout": "code",
+        "kicker": "The fix",
+        "title": "Switch at run time: type-erase it",
+        "code": "struct Picker {\n  std::function<int(int, int)> p;\n  int pick(int a, int b) { return p(a, b); }\n};\nint main() { Picker picker{Smaller{}};\n  picker.p = Larger{};     // OK at run time\n  std::cout << picker.pick(3, 4) << '\\n'; // 4\n}",
+        "tip": "Also run-time: a virtual interface, or `std::variant<Smaller, Larger>`.",
+        "takeaway": "Choose a template strategy only when the choice is fixed at compile time."
+      }
+    ]
+  }
+]

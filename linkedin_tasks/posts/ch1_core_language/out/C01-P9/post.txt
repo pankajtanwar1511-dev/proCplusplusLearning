@@ -1,0 +1,13 @@
+=== POST TEXT ===
+Two structured bindings of one pair:
+auto [a, b] = p; and auto& [c, d] = p;
+Four writes later, which of them reached p?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+C++17 structured bindings. The names are not what most people think they are.
+
+#cpp #cplusplus #moderncpp #typededuction #interviewprep
+
+=== FIRST COMMENT ===
+👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇

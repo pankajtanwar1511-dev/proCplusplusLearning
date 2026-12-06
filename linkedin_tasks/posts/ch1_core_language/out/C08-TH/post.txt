@@ -1,0 +1,19 @@
+=== POST TEXT ===
+"An exception that escapes a noexcept function is UB."
+It is not. It is well defined, and fatal.
+
+The exception mental model, plus 6 myths that fail interviews. Swipe ➜ and save it.
+
+Inside:
+1. From throw to catch, in two phases
+2. Handler order
+3. What noexcept promises, and the noexcept operator
+4. Who is noexcept without saying so
+5. Six myths, busted (slides 8-9)
+
+Which myth did you believe? Comment the slide number.
+
+#cpp #cplusplus #exceptions #moderncpp #interviewprep
+
+=== FIRST COMMENT ===
+📌 Save this for your next C++ interview. Which myth did you believe? Comment the slide number 👇

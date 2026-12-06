@@ -1,0 +1,12 @@
+=== POST TEXT ===
+Two samples: same channel, both values NaN.
+The comparison is a one-line = default.
+
+Lock in your answer below, then swipe ➜ to verify.
+
+Five comparisons, then one more.
+
+#cpp #cplusplus #moderncpp #cpp20 #interviewprep
+
+=== FIRST COMMENT ===
+The answer is on the next page ➜ Comment your answer first, then compare.

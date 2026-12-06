@@ -1,0 +1,13 @@
+=== POST TEXT ===
+dynamic_cast is the safe cast.
+It returns nullptr when the type is wrong.
+Here the type is right. So this prints 3. Right?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+Eight lines, one dynamic_cast, a hierarchy you have written many times.
+
+#cpp #cplusplus #moderncpp #programming #interviewprep
+
+=== FIRST COMMENT ===
+👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇

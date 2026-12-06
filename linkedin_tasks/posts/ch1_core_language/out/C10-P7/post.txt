@@ -1,0 +1,13 @@
+=== POST TEXT ===
+Print a vector in reverse.
+Four lines, standard types, it passed code review.
+What does it print?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+Which line would you flag in review?
+
+#cpp #cplusplus #debugging #programming #interviewprep
+
+=== FIRST COMMENT ===
+Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇

@@ -1,0 +1,13 @@
+=== POST TEXT ===
+[=] copies everything the lambda uses.
+So this reader snapshots level = 1.
+The member changes later. Right?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+A pattern from every callback and getter factory. Built with -std=c++20.
+
+#cpp #cplusplus #lambdas #moderncpp #interviewprep
+
+=== FIRST COMMENT ===
+👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇

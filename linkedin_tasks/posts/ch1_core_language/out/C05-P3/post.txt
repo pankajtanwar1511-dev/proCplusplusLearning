@@ -1,0 +1,13 @@
+=== POST TEXT ===
+The derived logger adds log(double).
+The base already has a virtual log(int).
+Call log(7) twice, two different ways.
+
+Lock in your answer below, then swipe ➜ to verify.
+
+Same object, same argument, two call paths.
+
+#cpp #cplusplus #oop #softwaredesign #interviewprep
+
+=== FIRST COMMENT ===
+Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇

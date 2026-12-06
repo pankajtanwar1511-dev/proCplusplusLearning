@@ -1,0 +1,12 @@
+=== POST TEXT ===
+Textbook dependency injection: the logger comes in by const reference.
+The caller passes a temporary. It compiles cleanly.
+
+Lock in your answer below, then swipe ➜ to verify.
+
+const& extends the lifetime of a temporary. Does that rule apply here?
+
+#cpp #cplusplus #softwaredesign #oop #interviewprep
+
+=== FIRST COMMENT ===
+Swipe ➜ for the answer and the common wrong answer. Got it on the first try? Reply below 👇

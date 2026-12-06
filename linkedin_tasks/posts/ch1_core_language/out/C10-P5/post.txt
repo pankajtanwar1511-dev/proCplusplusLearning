@@ -1,0 +1,13 @@
+=== POST TEXT ===
+Two helper calls inside one function call.
+Each prints one letter.
+LR or RL? And is it even legal?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+Tried on GCC 11 and Clang 14 with -Wall -Wextra: no warnings.
+
+#cpp #cplusplus #debugging #programming #interviewprep
+
+=== FIRST COMMENT ===
+👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇

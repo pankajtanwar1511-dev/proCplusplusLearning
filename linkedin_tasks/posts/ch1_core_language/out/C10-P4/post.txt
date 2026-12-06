@@ -1,0 +1,13 @@
+=== POST TEXT ===
+Every numbered line here was UB in C++14.
+Compile it with -std=c++17 instead.
+Is it still UB? If not, what prints?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+GCC still prints -Wsequence-point warnings in C++17 mode.
+
+#cpp #cplusplus #debugging #programming #interviewprep
+
+=== FIRST COMMENT ===
+The answer is on the next page ➜ Comment your answer first, then compare.

@@ -1,0 +1,12 @@
+=== POST TEXT ===
+A one-line helper in a header.
+#pragma once at the top, so it is safe to include anywhere. Right?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+Two .cpp files, one header, one tiny function.
+
+#cpp #cplusplus #programming #softwaredesign #interviewprep
+
+=== FIRST COMMENT ===
+👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇

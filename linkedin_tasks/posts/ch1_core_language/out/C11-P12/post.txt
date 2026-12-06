@@ -1,0 +1,12 @@
+=== POST TEXT ===
+Counter() needs the same setup as Counter(int).
+So its body just calls Counter(42). Code reuse. Right?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+GCC 11 compiles it without a single warning, even with -Wall -Wextra.
+
+#cpp #cplusplus #moderncpp #cpp20 #interviewprep
+
+=== FIRST COMMENT ===
+👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇

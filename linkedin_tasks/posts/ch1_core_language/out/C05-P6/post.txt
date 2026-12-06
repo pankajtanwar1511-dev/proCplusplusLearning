@@ -1,0 +1,13 @@
+=== POST TEXT ===
+Copy one 3D point into another through a Point&.
+No pointers, no casts.
+What does a hold afterwards?
+
+Lock in your answer below, then swipe ➜ to verify.
+
+A one-line assignment. The kind that passes code review.
+
+#cpp #cplusplus #oop #softwaredesign #interviewprep
+
+=== FIRST COMMENT ===
+👉 Swipe right for the answer and the fix. Did your reasoning match? Drop your answer below 👇

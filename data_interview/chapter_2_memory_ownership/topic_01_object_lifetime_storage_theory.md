@@ -152,7 +152,7 @@ Low addresses
 - If the initializer throws, the static is not considered initialized; the next caller tries again.
 - Recursive initialization (the initializer calls the same function again) is UB; GCC throws `__gnu_cxx::recursive_init_error` or deadlocks.
 - Only the **initialization** is thread-safe. Later reads and writes to the object need their own synchronization.
-- GCC flag `-fno-threadsafe-statics` removes the guard (only for code that is known to be single-threaded).
+- GCC flag `-fno-threadsafe-statics` removes the thread-safety locking (`__cxa_guard_acquire`/`release`); a plain "already initialized?" flag check remains. Use it only for code known to be single-threaded.
 
 #### 10. thread_local: one object per thread
 - Each thread has its own instance; `&tls` differs per thread.
