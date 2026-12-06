@@ -10,6 +10,7 @@ Scopes needed: w_member_social (post + comment), openid + profile (token check).
 """
 import logging
 import os
+import re
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -19,6 +20,24 @@ import requests
 
 log = logging.getLogger("linkedin")
 REST = "https://api.linkedin.com/rest"
+
+
+_LITTLE_RESERVED = set('\\|{}@[]()<>#*_~')
+_HASHTAG = re.compile(r'(?:(?<=\s)|^)#([A-Za-z]\w*)', re.M)
+
+
+def to_little_text(text):
+    """The /rest/posts `commentary` field is LinkedIn "little text": the characters
+    \\ | { } @ [ ] ( ) < > # * _ ~ are reserved, and LinkedIn silently drops everything after
+    the first unescaped one (posts were cut at "v(10)", "std::unique_ptr", ...).
+    Escape them all; turn "#tag" (at line start or after whitespace) into a real hashtag."""
+    out, pos = [], 0
+    for m in _HASHTAG.finditer(text):
+        out.append(''.join('\\' + c if c in _LITTLE_RESERVED else c for c in text[pos:m.start()]))
+        out.append('{hashtag|\\#|' + m.group(1) + '}')
+        pos = m.end()
+    out.append(''.join('\\' + c if c in _LITTLE_RESERVED else c for c in text[pos:]))
+    return ''.join(out)
 
 
 class TokenError(RuntimeError):
@@ -140,7 +159,7 @@ class LinkedInClient:
         if title:
             media["title"] = title
         body = {
-            "author": self.author, "commentary": commentary, "visibility": "PUBLIC",
+            "author": self.author, "commentary": to_little_text(commentary), "visibility": "PUBLIC",
             "distribution": {"feedDistribution": "MAIN_FEED", "targetEntities": [],
                              "thirdPartyDistributionChannels": []},
             "content": {"media": media},
