@@ -1,0 +1,13 @@
+Double i until it goes negative, count the steps.
+Same source, same compiler, two optimization levels.
+How many iterations?
+
+❓ How many iterations at -O0 and at -O2?
+
+⚙️ Setup: GCC 11, x86-64
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+No warning, even with -Wall -Wextra.
+
+#cpp #cplusplus #debugging #programming #interviewprep

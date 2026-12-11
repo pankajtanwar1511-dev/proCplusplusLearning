@@ -1,0 +1,13 @@
+✅ Answer: A. 1 3
+Measured, libstdc++ x86-64: make_shared<int> = one 24-byte block; new int form = 4 + 24 bytes
+
+• make_shared: object and control block in one allocation.
+• shared_ptr(new int): new int, then a separate control block. Two calls.
+• One allocator call: less time, less per-allocation overhead.
+• Counts next to the object: often better locality. A bonus, not the reason.
+
+❌ Common wrong answer: "2 4: a shared_ptr always needs two allocations"
+
+💡 One allocation, no naked new. Skip it for custom deleters, private constructors, and big objects with long-lived weak_ptrs.
+
+Did you get it? Reply with what you picked 👇

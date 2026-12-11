@@ -1,0 +1,10 @@
+The author wanted to free a 1 MiB buffer early.
+One call on a unique_ptr. Did it work?
+
+❓ "Done with it." What happens to the buffer?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+The compiler stays silent, even with -Wall -Wextra.
+
+#cpp #cplusplus #smartpointers #memorymanagement #interviewprep

@@ -1,0 +1,13 @@
+✅ Answer: C. 20 16
+Same on GCC 11 and Clang 14, no warnings
+
+• Rect implies a contract: set_w changes only the width.
+• Square keeps its own invariant (equal sides) by breaking it: set_h(4) also sets w = 4.
+• Code written against Rect& gets 16 instead of 20, with no error: a Liskov violation.
+• The compiler checks signatures. LSP is about behaviour, which it cannot check.
+
+❌ Common wrong answer: "A: a square is a rectangle, so it works"
+
+💡 Siblings under Shape, or immutable values. Inheritance means "substitutable for", not "is-a in geometry".
+
+Did you get it? Reply with what you picked 👇

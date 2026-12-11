@@ -1,0 +1,13 @@
+✅ Answer: C. Prints 1 2 3
+Well-defined here, but one 2 survives
+
+• it = v.erase(it) already points at the next element: the second 2.
+• The loop header's ++it then skips it. Double advance.
+• No UB with this input: it is always valid. It is a logic bug.
+• With {1, 3, 2} it becomes UB: erasing the last element returns end(), then ++it steps past it.
+
+❌ Common wrong answer: "B: erase invalidates it" (it was reassigned first)
+
+💡 When the header increments, the body must not move the iterator too.
+
+Did you get it? Reply with what you picked 👇

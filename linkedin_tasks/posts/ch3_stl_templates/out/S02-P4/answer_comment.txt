@@ -1,0 +1,13 @@
+✅ Answer: A. UB: name dangles
+GCC 11 printed garbage. ASan: heap-use-after-free
+
+• record.substr(...) is std::string::substr: a new owning string, not a view of record.
+• The view binds to that temporary, which dies at the semicolon.
+• The 30-char substring lives on the heap, so the print reads freed memory.
+• A short substring sits in the SSO buffer and may print correctly: still UB.
+
+❌ Common wrong answer: "Prints the identifier: string_view slices are zero-copy"
+
+💡 string_view::substr is O(1). std::string::substr allocates a temporary.
+
+Did you get it? Reply with what you picked 👇

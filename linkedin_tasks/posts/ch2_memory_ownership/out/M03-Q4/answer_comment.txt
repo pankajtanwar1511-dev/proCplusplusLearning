@@ -1,0 +1,13 @@
+✅ Answer: C. copy
+std::move(a) is const Data&&: only Data(const Data&) binds
+
+• std::move keeps const.
+• Data(Data&&) cannot bind a const rvalue: moving would modify the source.
+• Data(const Data&) accepts it, so the copy is selected.
+• Silent in GCC and Clang. clang-tidy performance-move-const-arg flags it.
+
+❌ Common wrong answer: "Compile error: cannot move from const"
+
+💡 Never move from something declared const: const rvalues copy.
+
+Did you get it? Reply with what you picked 👇

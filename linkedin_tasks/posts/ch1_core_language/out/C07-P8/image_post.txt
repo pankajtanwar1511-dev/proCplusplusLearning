@@ -1,0 +1,9 @@
+Four overloads: int, double, bool, std::string.
+You call put("hello").
+The string overload is right there. Which one runs?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Five calls, five overload resolutions. Every one follows the same ranking.
+
+#cpp #cplusplus #moderncpp #programming #interviewprep

@@ -1,0 +1,13 @@
+✅ Answer: B. | ctor
+operator new = allocate only. new T = allocate + construct
+
+• operator new(std::size_t) returns raw bytes, like malloc. No constructor.
+• new T calls operator new, then constructs a T in that storage.
+• delete p mirrors it: destructor first, then operator delete(p).
+• You can overload or replace operator new. You cannot change the new-expression.
+
+❌ Common wrong answer: "operator new is just the name of the new keyword"
+
+💡 Pools, allocation counters and custom heaps hook in at operator new. Construction always stays with the new-expression.
+
+Did you get it? Reply with what you picked 👇

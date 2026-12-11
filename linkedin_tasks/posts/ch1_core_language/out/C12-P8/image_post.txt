@@ -1,0 +1,10 @@
+Paint it red. Paint it blue. Undo the blue.
+The canvas should be red again.
+
+❓ What colour is the canvas?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Each command remembers the old colour so it can undo itself.
+
+#cpp #cplusplus #designpatterns #softwaredesign #interviewprep

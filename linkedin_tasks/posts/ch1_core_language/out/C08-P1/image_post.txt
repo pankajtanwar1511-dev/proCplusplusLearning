@@ -1,0 +1,10 @@
+The handler bumps attempts to 5, then rethrows.
+The outer handler logs the count.
+
+❓ What is attempts outside?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Read every character of the inner catch.
+
+#cpp #cplusplus #exceptions #moderncpp #interviewprep

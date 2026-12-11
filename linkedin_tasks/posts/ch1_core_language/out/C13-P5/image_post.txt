@@ -1,0 +1,10 @@
+Textbook dependency injection: the logger comes in by const reference.
+The caller passes a temporary. It compiles cleanly.
+
+❓ What does s.run() print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+const& extends the lifetime of a temporary. Does that rule apply here?
+
+#cpp #cplusplus #softwaredesign #oop #interviewprep

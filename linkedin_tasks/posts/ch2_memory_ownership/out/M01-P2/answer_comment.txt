@@ -1,0 +1,13 @@
+✅ Answer: C. Undefined behaviour
+m refers to a temporary 5 that died at the ;
+
+• std::max takes and returns const int&.
+• The literal 5 becomes a temporary bound to its parameter. std::max returns a reference to it.
+• The temporary dies at the end of the full-expression. m was not bound to it directly: no extension.
+• A plain -O0 build printed 5. ASan: stack-use-after-scope.
+
+❌ Common wrong answer: "Prints 5: const& extends the temporary"
+
+💡 Lifetime extension never passes through a function that returns a reference.
+
+Did you get it? Reply with what you picked 👇

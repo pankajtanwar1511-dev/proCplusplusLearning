@@ -1,0 +1,13 @@
+✅ Answer: C. 000 700, then UB
+Line 1 is guaranteed. Reading a[0] reads an indeterminate value
+
+• std::array is an aggregate. a is default-initialized: for int, no initialization at all.
+• b{} value-initializes every element to 0.
+• c{7} sets the first element and value-initializes the rest: 7 0 0.
+• Our GCC 11 runs printed a different garbage number each time.
+
+❌ Common wrong answer: "std::array always zero-fills"
+
+💡 std::array follows C array initialization rules. {} gives zeros.
+
+Did you get it? Reply with what you picked 👇

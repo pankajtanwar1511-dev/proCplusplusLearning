@@ -1,0 +1,13 @@
+✅ Answer: A. A whole time slice (ms)
+Observed on one Linux 6.8 x86-64 machine: contended lock() calls spun 5 to 330 ms
+
+• The OS sees a busy thread. It does not know it waits for the holder.
+• The holder cannot unlock until it runs, and the spinner holds its core.
+• More threads than cores: it cascades. Ticket locks convoy too.
+• User code cannot disable preemption. Kernel spinlocks do.
+
+❌ Common wrong answer: "Waiters just wait a bit longer"
+
+💡 A spinlock assumes the holder is running. Preemption breaks that assumption badly.
+
+Did you get it? Reply with what you picked 👇

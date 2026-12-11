@@ -1,0 +1,10 @@
+"This function gives the basic exception guarantee."
+It just threw. What do you actually know?
+
+❓ add_all throws. What is in out?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+"Exception safe" has four levels. Interviewers expect you to name them.
+
+#cpp #cplusplus #raii #memorymanagement #interviewprep

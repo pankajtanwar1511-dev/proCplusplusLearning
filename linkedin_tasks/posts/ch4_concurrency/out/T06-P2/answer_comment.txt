@@ -1,0 +1,13 @@
+✅ Answer: C. Still a data race
+undefined behaviour, not "maybe 100"
+
+• An acquire load synchronizes-with a release store whose value it reads.
+• A relaxed store has no release semantics: no happens-before edge.
+• So payload = 500 and the read race: UB for the whole program.
+• "The producer probably runs first" is irrelevant. Execution order is not synchronization.
+
+❌ Common wrong answer: "acquire on the consumer is enough"
+
+💡 Release on the store, acquire on the load.
+
+Did you get it? Reply with what you picked 👇

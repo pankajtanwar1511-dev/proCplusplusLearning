@@ -1,0 +1,11 @@
+Six lambdas, one loop counter.
+Three capture with [&], three with [=].
+Do they all see the same i?
+
+❓ [&] vs [=]. What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Compiles cleanly with -Wall -Wextra on GCC and Clang.
+
+#cpp #cplusplus #lambdas #moderncpp #interviewprep

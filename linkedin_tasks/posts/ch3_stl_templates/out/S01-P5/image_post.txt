@@ -1,0 +1,11 @@
+"Config value missing? Pass nullptr.
+std::string makes it an empty string."
+A review comment. True in C++20?
+
+❓ Built with -std=c++20. What happens?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+C++23 changed half of this story. Slide 3 shows which half.
+
+#cpp #cplusplus #stl #moderncpp #interviewprep

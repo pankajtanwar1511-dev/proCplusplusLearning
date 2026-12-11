@@ -1,0 +1,13 @@
+✅ Answer: A. Undefined behaviour
+Our GCC 11 run aborted: free(): invalid size. ASan: heap-buffer-overflow
+
+• A comparator must be a strict weak ordering: comp(a, a) must be false. With >= it is true.
+• libstdc++'s partition uses the pivot as a sentinel. It never stops on an equal element and scans past the end.
+• It shows up only with many equal keys (17 or more in libstdc++), so tests with distinct prices pass.
+• -D_GLIBCXX_DEBUG: "comparison doesn't meet irreflexive requirements".
+
+❌ Common wrong answer: "Prints sorted 40: >= just allows equal prices"
+
+💡 <= in a std::set is UB too: libstdc++ inserts duplicates it then cannot find.
+
+Did you get it? Reply with what you picked 👇

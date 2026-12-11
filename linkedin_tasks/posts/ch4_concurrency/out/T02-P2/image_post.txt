@@ -1,0 +1,11 @@
+Two threads. One mutex. 100000 locked increments each. 🔒
+
+The author expects 200000. What does it actually print?
+
+❓ The author expects 200000. What is printed?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+This exact bug shows up in code reviews and interviews. The compiler even warns about it, and people still miss it.
+
+#cpp #cplusplus #concurrency #multithreading #interviewprep

@@ -1,0 +1,11 @@
+"A plain function always beats a template."
+Two plain overloads, one template, three calls.
+The last one is a short.
+
+❓ What does this print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+The first two calls are warm-up. The third is the interview question.
+
+#cpp #cplusplus #templates #moderncpp #interviewprep

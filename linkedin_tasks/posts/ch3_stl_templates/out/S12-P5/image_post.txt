@@ -1,0 +1,11 @@
+The unit test is a static_assert.
+The expected sum is correct.
+Green build?
+
+❓ Does the test pass?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Sum the last k elements of an array.
+
+#cpp #cplusplus #moderncpp #metaprogramming #interviewprep

@@ -1,0 +1,10 @@
+Greatest key <= k: lower_bound, then step back once.
+Works for 25. Ship it?
+
+❓ Greatest key <= k. What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Two calls, one of them a key that exists.
+
+#cpp #cplusplus #stl #datastructures #interviewprep

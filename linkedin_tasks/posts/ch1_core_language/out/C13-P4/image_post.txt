@@ -1,0 +1,9 @@
+Dependency inversion, done by the book:
+Car depends on the Engine abstraction, not on Electric.
+Does it start?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Engine is a pure interface. Car stores one as a member.
+
+#cpp #cplusplus #softwaredesign #oop #interviewprep

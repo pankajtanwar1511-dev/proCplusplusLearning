@@ -1,0 +1,13 @@
+✅ Answer: C. UB, in practice size 0:
+GCC 11 printed size 0:. ASan is silent
+
+• reserve(n) allocates room for n ints but creates no elements: size() stays 0.
+• r[i] writes raw memory inside the block: UB, no check, no exception.
+• r still has begin == end, so the loop prints nothing.
+• -D_GLIBCXX_ASSERTIONS aborts on the first r[...].
+
+❌ Common wrong answer: "size 5: 4 5 1 2 3: the memory was reserved"
+
+💡 Reserved slots are not elements.
+
+Did you get it? Reply with what you picked 👇

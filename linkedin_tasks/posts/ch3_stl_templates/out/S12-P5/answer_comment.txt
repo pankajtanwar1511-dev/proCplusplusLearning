@@ -1,0 +1,13 @@
+✅ Answer: C. Compile error
+GCC 11: non-constant condition for static assertion. Subscript '5' is outside the bounds
+
+• The loop condition i <= 5 reads a[5]: one past the end.
+• During constant evaluation, UB must be diagnosed.
+• The static_assert turns the off-by-one into a build failure.
+• Without the test: run-time UB. One plain GCC 11 -O0 build printed 681087.
+
+❌ Common wrong answer: "B: the test passes, the bug only shows at run time"
+
+💡 static_assert tests of constexpr functions are a free UB detector.
+
+Did you get it? Reply with what you picked 👇

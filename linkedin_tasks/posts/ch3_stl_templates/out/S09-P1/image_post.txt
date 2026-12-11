@@ -1,0 +1,11 @@
+Five int keys: 0, 10, 20, 30, 40.
+Print the map, call rehash, print it again.
+The keys did not change. Does the output?
+
+⚙️ Setup: GCC 11, libstdc++
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Measured on GCC 11 / libstdc++, x86-64. Another library may differ, which is the point.
+
+#cpp #cplusplus #stl #datastructures #interviewprep

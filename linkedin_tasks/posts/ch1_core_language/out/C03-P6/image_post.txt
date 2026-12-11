@@ -1,0 +1,11 @@
+"Add mutable and the lambda can change its copy."
+So this retry counter decrements its captured value.
+Does it compile?
+
+❓ Does this compile? If yes, what does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Tried with -std=c++20 on GCC 11 and Clang 14.
+
+#cpp #cplusplus #lambdas #moderncpp #interviewprep

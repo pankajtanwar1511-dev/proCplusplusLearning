@@ -1,0 +1,14 @@
+The visitor has no double handler.
+The variant holds 101.75.
+Does std::visit catch the gap?
+
+❓ No double handler. What prints?
+
+⚙️ Setup: C++20
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+std::visit promises exhaustiveness. What exactly does it check?
+C++20 (aggregate CTAD). In C++17, add the usual overloaded deduction guide.
+
+#cpp #cplusplus #stl #moderncpp #interviewprep

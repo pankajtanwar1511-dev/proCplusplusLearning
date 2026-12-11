@@ -1,0 +1,13 @@
+✅ Answer: B. -C-B, and A leaks
+Full output +A+B+C-C-B. LeakSanitizer: one leaked R
+
+• Early return destroys locals in reverse order: c (-C), then b, which deletes B (-B).
+• The raw pointer a is destroyed too, but destroying a pointer does nothing.
+• delete a; is a statement. A path that skips it never runs it.
+• Scope exit destroys owners, not pointees.
+
+❌ Common wrong answer: "-A at the end, the pointer goes out of scope"
+
+💡 No delete statement to forget: every exit path releases everything, in reverse order.
+
+Did you get it? Reply with what you picked 👇

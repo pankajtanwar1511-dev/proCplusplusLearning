@@ -1,0 +1,10 @@
+An Order built with placement new in a stack buffer.
+Four engineers, four cleanup lines. Three of them are bugs.
+
+❓ Which cleanup is correct?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Pool slots, inline storage and shared memory all use this exact pattern.
+
+#cpp #cplusplus #memorymanagement #moderncpp #interviewprep

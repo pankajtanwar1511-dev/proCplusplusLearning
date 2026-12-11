@@ -1,0 +1,13 @@
+✅ Answer: D. ctor only (output: ctor dtor)
+One object, built directly in x (guaranteed since C++17)
+
+• Each T(...) around a prvalue of type T is a prvalue with the same result object.
+• So T(make()) and T(T(T())) collapse into x.
+• No copy, no move: it compiles even with deleted copy and move constructors.
+• C++14 with -fno-elide-constructors prints a chain of moves instead.
+
+❌ Common wrong answer: "ctor + 2 moves" (one temporary per layer)
+
+💡 A prvalue is a recipe, not a temporary: there is nothing to elide. Only NRVO can be switched off.
+
+Did you get it? Reply with what you picked 👇

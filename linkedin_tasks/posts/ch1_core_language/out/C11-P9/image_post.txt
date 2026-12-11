@@ -1,0 +1,12 @@
+A C++20 views pipeline: transform every value, then keep the big ones.
+4 inputs. How many times does the transform run?
+
+❓ What are sum and calls?
+
+⚙️ Setup: C++20
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Count the calls before you count the sum.
+
+#cpp #cplusplus #moderncpp #cpp20 #interviewprep

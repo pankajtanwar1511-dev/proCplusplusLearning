@@ -1,0 +1,10 @@
+The worker thread finished 100 ms ago.
+So leaving main is safe, right?
+
+❓ The worker finishes long before main ends. What happens?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+One of the most common std::thread bugs. The fix is one line, but the reason is what interviewers ask about.
+
+#cpp #cplusplus #concurrency #multithreading #interviewprep

@@ -1,0 +1,13 @@
+✅ Answer: D. 250 3, then 250 0
+Same on GCC 11 and Clang 14, no warnings
+
+• Each setter returns the builder by value: return *this; makes a copy.
+• One chain works by accident: every call works on the previous copy, and a takes the last one.
+• b.timeout(250) changes b and returns a copy. .retries(3) changes that temporary, destroyed at the ;.
+• Every by-value setter also copies the whole Request.
+
+❌ Common wrong answer: "A: both configure the same builder"
+
+💡 A by-value setter chain loses every setting made after the first statement ends.
+
+Did you get it? Reply with what you picked 👇

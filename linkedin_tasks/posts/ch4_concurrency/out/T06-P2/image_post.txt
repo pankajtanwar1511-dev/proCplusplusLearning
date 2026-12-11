@@ -1,0 +1,12 @@
+The consumer was "fixed" to use memory_order_acquire.
+The producer was left alone. 🧵
+
+Is it thread-safe now?
+
+❓ The consumer now uses acquire. Thread-safe?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+This is the most common half-fix in memory ordering code reviews. Look at both sides before you answer.
+
+#cpp #cplusplus #memorymodel #concurrency #interviewprep

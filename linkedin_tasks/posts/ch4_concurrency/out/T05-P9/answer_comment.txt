@@ -1,0 +1,13 @@
+✅ Answer: B. true true false
+std::atomic<Large> compiles, but hides a lock
+
+• Pointers and 8-byte trivially copyable structs fit one native atomic instruction.
+• 24 bytes do not: GCC uses a lock inside libatomic (link with -latomic).
+• Still fully atomic. Just not lock-free.
+• Platform-specific: only std::atomic_flag is guaranteed lock-free.
+
+❌ Common wrong answer: "std::atomic always means lock-free"
+
+💡 A "lock-free" algorithm built on std::atomic<Large> silently contains a lock.
+
+Did you get it? Reply with what you picked 👇

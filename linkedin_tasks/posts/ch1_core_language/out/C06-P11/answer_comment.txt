@@ -1,0 +1,13 @@
+✅ Answer: C. 0 7
+GCC 11 and Clang 14 agree
+
+• Without virtual, Terminal holds two Device subobjects, one per path.
+• t.Input::id and t.Output::id are different ints. The Output copy stays 0.
+• Converting through Input* first makes Device* unambiguous: d sees the 7.
+• Plain t.id or Device* d = &t; would not compile: ambiguous.
+
+❌ Common wrong answer: "A: there is only one Device"
+
+💡 A plain diamond holds two copies of the base that never sync.
+
+Did you get it? Reply with what you picked 👇

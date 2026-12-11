@@ -1,0 +1,12 @@
+✅ Answer: A. No. It is a hand-rolled lock
+Lock-free is about who can stall whom, not which headers you include
+
+• Preempt a thread between test_and_set and clear: every other push spins, nobody progresses.
+• atomic_flag itself is lock-free. The algorithm still waits on another thread's state.
+• push_back may allocate, and allocators can take locks too.
+
+❌ Common wrong answer: "No std::mutex, therefore lock-free"
+
+💡 Lock-free: no step waits on another thread's state, and every failed CAS implies someone else succeeded.
+
+Did you get it? Reply with what you picked 👇

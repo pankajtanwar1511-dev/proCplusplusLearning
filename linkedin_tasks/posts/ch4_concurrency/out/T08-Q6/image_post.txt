@@ -1,0 +1,10 @@
+The CAS succeeded. The stack is still corrupted.
+No data race, no wrong memory order.
+
+❓ T1 is preempted inside pop(). What does its CAS do?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Follow the interleaving in the comments line by line.
+
+#cpp #cplusplus #lockfree #concurrency #interviewprep

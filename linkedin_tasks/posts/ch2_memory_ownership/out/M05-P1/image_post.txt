@@ -1,0 +1,10 @@
+One raw pointer, one unique_ptr, one stack object.
+Then an early return.
+
+❓ handle(true) prints +A+B+C. What comes next?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+What does it print, and which object leaks?
+
+#cpp #cplusplus #raii #memorymanagement #interviewprep

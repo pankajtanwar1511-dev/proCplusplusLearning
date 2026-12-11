@@ -1,0 +1,13 @@
+✅ Answer: C. 122 10 099
+C++17 and later: well defined. GCC 11 and Clang 14 agree
+
+• (1) The right side of = is sequenced first: i++ yields 5 (i becomes 6), then i = 10.
+• (2) k on the right is read first (0), then a[k++] picks a[0]: a = {0, 9, 9}.
+• (3) << operands run left to right: 1, then ++n is 2, then n++ yields 2.
+• With -std=c++14, GCC 11 printed 199 for the array: it evaluated a[k++] first.
+
+❌ Common wrong answer: "A: still UB, i is modified twice"
+
+💡 C++17 sequenced assignment, shift and subscript. Not everything.
+
+Did you get it? Reply with what you picked 👇

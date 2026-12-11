@@ -1,0 +1,13 @@
+✅ Answer: C. Hangs forever
+GCC 11 -O2 reads running once, then loops forever. At -O0 it stops.
+
+• One thread writes, one reads, not atomic, no sync: a data race, UB.
+• So the optimizer may assume no other thread changes running and hoist the load.
+• Hardware atomicity is not C++ synchronization. The compiler reasons with the language rules.
+• volatile bool forces re-reads in practice, but it is still a data race.
+
+❌ Common wrong answer: "It stops within an iteration or two"
+
+💡 Any variable written by one thread and read by another needs an atomic or a lock, even a bool.
+
+Did you get it? Reply with what you picked 👇

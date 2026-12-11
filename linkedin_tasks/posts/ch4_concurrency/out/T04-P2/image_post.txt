@@ -1,0 +1,12 @@
+The producer sets ready = true and notifies.
+Only then does the consumer start waiting.
+
+What is printed?
+
+❓ Producer finishes first. Output?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Four plausible outputs. One rule about notifications decides which one you will see.
+
+#cpp #cplusplus #concurrency #multithreading #interviewprep

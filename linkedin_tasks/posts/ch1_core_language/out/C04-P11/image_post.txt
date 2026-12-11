@@ -1,0 +1,8 @@
+The object is const. The std::function member is const too.
+So calling it cannot change any state. Right?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Two levels of const. Count the tickets.
+
+#cpp #cplusplus #moderncpp #lambdas #interviewprep

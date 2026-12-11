@@ -1,0 +1,12 @@
+✅ Answer: A. x=2 z=1
+Same on GCC 11 and Clang 14, no warning
+
+• ref = b; calls Point::operator=: the static type of ref is Point&, and copy assignment is not virtual.
+• Only the Point part of a is overwritten: x becomes 2, z keeps 1.
+• a now holds a combination that never existed as a value.
+
+❌ Common wrong answer: "B: x=2 z=2, a is a Point3, so the whole object is copied"
+
+💡 Assignment through a base reference slices the assignment.
+
+Did you get it? Reply with what you picked 👇

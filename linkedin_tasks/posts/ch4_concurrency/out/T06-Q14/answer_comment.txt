@@ -1,0 +1,13 @@
+✅ Answer: B. A plain mov
+GCC 11 -O2: movb $1, ready(%rip). No flush at all.
+
+• C++ defines release by happens-before: if the acquire reads true, payload == 42 holds.
+• x86 is TSO: stores already stay in order. On ARMv8 a release store is stlr.
+• Coherence (MESI) alone gives no ordering: a core can still delay stores in a store buffer.
+• Answer in 3 layers: C++, compiler, hardware. Go to hardware only if asked.
+
+❌ Common wrong answer: "Release flushes the store buffer"
+
+💡 Define release/acquire with happens-before. Store buffers and MESI are implementation details (x86-64, GCC).
+
+Did you get it? Reply with what you picked 👇

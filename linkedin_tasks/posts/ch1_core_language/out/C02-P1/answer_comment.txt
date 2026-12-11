@@ -1,0 +1,13 @@
+✅ Answer: B. alice bob user=[]
+add(user) moved the caller's string away
+
+• add(user) deduces T = std::string&: the parameter is an lvalue reference to user.
+• std::move casts it to an rvalue unconditionally: push_back steals the buffer.
+• user is left valid but unspecified: empty in libstdc++, observed with GCC 11 and Clang 14.
+• clang-tidy flags it: bugprone-move-forwarding-reference.
+
+❌ Common wrong answer: "user=[alice]: lvalues are copied"
+
+💡 On a forwarding reference use std::forward<T>, never std::move.
+
+Did you get it? Reply with what you picked 👇

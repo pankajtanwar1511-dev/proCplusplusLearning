@@ -1,0 +1,13 @@
+✅ Answer: A. loaded: config file not found
+Observed with GCC 13, -std=c++23
+
+• A plain return x; always constructs the value.
+• E and T are both std::string, so the message converts to T without complaint.
+• The error message became the config contents.
+• Only return std::unexpected(...) creates the error state.
+
+❌ Common wrong answer: "B: returning the message from the error branch makes it an error"
+
+💡 In std::expected, success is implicit. Errors must be wrapped in std::unexpected.
+
+Did you get it? Reply with what you picked 👇

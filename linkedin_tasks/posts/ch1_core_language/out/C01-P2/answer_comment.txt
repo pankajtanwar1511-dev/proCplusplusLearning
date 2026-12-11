@@ -1,0 +1,13 @@
+✅ Answer: D. Undefined behaviour
+next_value() returns int& to a dead local
+
+• (v) is an lvalue expression, not a plain name: decltype((v)) is int&.
+• v dies when the function returns. const int& r cannot rescue it: no lifetime extension through a returned reference.
+• GCC warns -Wreturn-local-addr. GCC 11 -O0 crashed (it returns a null address); Clang 14 printed 1.
+• UBSan: reference binding to null pointer.
+
+❌ Common wrong answer: "Prints 1: const& extends the lifetime"
+
+💡 In decltype(auto), return (name); returns a reference. Never parenthesize a local.
+
+Did you get it? Reply with what you picked 👇

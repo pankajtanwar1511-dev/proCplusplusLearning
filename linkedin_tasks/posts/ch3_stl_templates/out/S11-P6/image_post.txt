@@ -1,0 +1,13 @@
+A C++20 concept for types bigger than 4 bytes.
+Is char Big? Is double?
+Two versions, one keyword apart.
+
+❓ What does this print?
+
+⚙️ Setup: C++20
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Each concept is tested with char (1 byte) and double (8 bytes on x86-64).
+
+#cpp #cplusplus #templates #metaprogramming #interviewprep

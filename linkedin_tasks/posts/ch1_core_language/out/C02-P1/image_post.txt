@@ -1,0 +1,11 @@
+add(user) should store a copy of the name.
+The tests pass only temporaries. They are green.
+Now a caller passes a named string.
+
+❓ What does this print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+A generic add() taking T&&. Trace both calls.
+
+#cpp #cplusplus #moderncpp #movesemantics #interviewprep

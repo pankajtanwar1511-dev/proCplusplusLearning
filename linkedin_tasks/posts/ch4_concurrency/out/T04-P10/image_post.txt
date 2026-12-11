@@ -1,0 +1,11 @@
+Nobody ever calls notify in this program. 🔔
+
+Does it hang? If not, what does it print?
+
+❓ Nobody ever calls notify. What is printed?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Two numbers to predict: how often the predicate runs, and whether the lock is held at the end.
+
+#cpp #cplusplus #concurrency #multithreading #interviewprep

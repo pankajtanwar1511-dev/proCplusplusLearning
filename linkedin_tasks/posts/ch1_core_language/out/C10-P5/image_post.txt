@@ -1,0 +1,11 @@
+Two helper calls inside one function call.
+Each prints one letter.
+LR or RL? And is it even legal?
+
+⚙️ Setup: GCC 11 vs Clang 14, x86-64
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Tried on GCC 11 and Clang 14 with -Wall -Wextra: no warnings.
+
+#cpp #cplusplus #debugging #programming #interviewprep

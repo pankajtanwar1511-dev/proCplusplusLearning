@@ -1,0 +1,12 @@
+"binary_semaphore is just a lighter, faster mutex."
+So someone swapped it in for std::mutex.
+
+❓ A semaphore replaces the mutex. What happens?
+
+⚙️ Setup: C++20
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+The difference is one word, and it decides which tool you reach for.
+
+#cpp #cplusplus #cpp20 #concurrency #multithreading #interviewprep

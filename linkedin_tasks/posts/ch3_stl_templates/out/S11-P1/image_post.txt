@@ -1,0 +1,9 @@
+A special print for floating point, enable_if guarded.
+A generic print for everything else.
+Classic SFINAE. Ship it?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Two calls: one int, one double.
+
+#cpp #cplusplus #templates #metaprogramming #interviewprep

@@ -1,0 +1,11 @@
+Same builder, same settings.
+Once in one chain, once in two statements.
+The code review saw no difference.
+
+❓ What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+No warning from GCC or Clang with -Wall -Wextra.
+
+#cpp #cplusplus #designpatterns #softwaredesign #interviewprep

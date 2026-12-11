@@ -1,0 +1,10 @@
+Lock, work, unlock. Three lines. It passed code review.
+Then one bad input made the work throw.
+
+❓ parse() throws. Output?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+The exception is caught. So everything is fine afterwards. Right?
+
+#cpp #cplusplus #raii #memorymanagement #interviewprep

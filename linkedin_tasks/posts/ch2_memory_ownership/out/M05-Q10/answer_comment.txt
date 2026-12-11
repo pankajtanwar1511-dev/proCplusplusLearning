@@ -1,0 +1,13 @@
+✅ Answer: C. 1 2: valid, nothing leaked
+Basic guarantee: invariants hold, values may have changed
+
+• Each push_back is strong: the failed 3rd one left out as it was.
+• The loop as a whole is only basic: orders 1 and 2 stay in.
+• No-throw: never fails (destructors, swap). Strong: commit or rollback.
+• Each level includes the weaker ones. RAII gets you basic, design gets you strong.
+
+❌ Common wrong answer: "Empty: exception safe means rollback"
+
+💡 Strong is built from no-throw steps. It costs a copy, so libraries choose it only where it is cheap or essential.
+
+Did you get it? Reply with what you picked 👇

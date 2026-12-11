@@ -1,0 +1,9 @@
+No assignment. No function call around it.
+Just std::move(a); on its own line.
+The string is gone now. Right?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+The answer is the foundation of every move semantics question.
+
+#cpp #cplusplus #movesemantics #moderncpp #interviewprep

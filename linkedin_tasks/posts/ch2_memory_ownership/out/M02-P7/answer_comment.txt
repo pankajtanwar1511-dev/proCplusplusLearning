@@ -1,0 +1,13 @@
+✅ Answer: D. | copy | copy copy |
+Cause: the move constructor is not noexcept
+
+• emplace_back builds the new element in place: nothing printed for it.
+• libstdc++ grows capacity 1 ➜ 2 ➜ 4: relocates one element, then two.
+• To keep the strong guarantee, vector uses std::move_if_noexcept.
+• Move may throw and a copy exists: it copies.
+
+❌ Common wrong answer: "| move | move move |: it has a move constructor"
+
+💡 A move constructor that is not noexcept is ignored by vector growth whenever copying is possible.
+
+Did you get it? Reply with what you picked 👇

@@ -1,0 +1,10 @@
+The loader builds a vector in a fast local arena and returns it by value.
+Move semantics make that safe, right?
+
+❓ What does main print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+It looks like textbook modern C++. Read it the way a reviewer would.
+
+#cpp #cplusplus #memorymanagement #lowlatency #interviewprep

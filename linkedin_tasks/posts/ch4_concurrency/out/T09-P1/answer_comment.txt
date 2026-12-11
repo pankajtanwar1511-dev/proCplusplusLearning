@@ -1,0 +1,12 @@
+✅ Answer: C: accepted=4 empty=true
+A full queue now looks empty: 4 items silently lost
+
+• At tail == 3: (3) + 1 == 0 compares 4 == 0. False, so the 4th push is accepted.
+• tail becomes 4, and 4 & MASK == 0 == head & MASK: the ring reports empty.
+• The left side can reach N, which no masked value ever equals. The check can never fire at the wrap point.
+
+❌ Common wrong answer: "accepted=3 empty=false"
+
+💡 A masked index plus one can equal N. Never compare it with another masked index.
+
+Did you get it? Reply with what you picked 👇

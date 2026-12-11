@@ -1,0 +1,13 @@
+✅ Answer: A. buf is null, and the buffer leaks
+LeakSanitizer: the vector and its 1 MiB buffer. GCC 11: no warning
+
+• release() only gives up ownership: it nulls the stored pointer and returns the old one.
+• The returned pointer is discarded here. Nothing is deleted.
+• libstdc++ 11 does not mark release() [[nodiscard]], so -Wall -Wextra are silent.
+• release() hands responsibility to the caller. reset() is the one that frees.
+
+❌ Common wrong answer: "B: release() releases the memory"
+
+💡 release() without using its result is always a leak.
+
+Did you get it? Reply with what you picked 👇

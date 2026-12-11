@@ -1,0 +1,12 @@
+✅ Answer: B. Yes, every time
+glibc: prints the "upgrading" line, then hangs. Self-deadlock, formally UB
+
+• The exclusive lock waits until all shared owners release.
+• The thread itself is still a shared owner, and it is now blocked. It waits for itself forever.
+• std::shared_mutex has no upgrade operation.
+
+❌ Common wrong answer: "A single thread cannot deadlock"
+
+💡 Shared to exclusive: release, acquire, re-check.
+
+Did you get it? Reply with what you picked 👇

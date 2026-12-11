@@ -1,0 +1,7 @@
+✅ Answer: B. Succeeds: head = freed B
+The ABA problem: the value went A, then B, then A again
+
+• CAS compares values, not history. head is A again, so it matches.
+• The bug is the cached next, computed from a state that no longer exists.
+
+Did you get it? Reply with what you picked 👇

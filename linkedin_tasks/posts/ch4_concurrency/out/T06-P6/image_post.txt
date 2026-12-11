@@ -1,0 +1,12 @@
+Two threads. Two flags. Four possible outputs.
+Only some of them can actually happen. 🧵
+
+Lock in your picks below, then swipe ➜ to verify.
+
+❓ Two threads, two flags. Which outputs are possible?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+This is the classic store-buffering (Dekker) test. Slide 3 shows why one small change in memory order changes the answer.
+
+#cpp #cplusplus #memorymodel #concurrency #interviewprep

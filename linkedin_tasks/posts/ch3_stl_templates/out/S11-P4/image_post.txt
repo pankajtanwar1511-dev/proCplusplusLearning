@@ -1,0 +1,11 @@
+Only process<int> is ever called.
+The else branch of if constexpr is discarded.
+So its broken code never compiles. Right?
+
+⚙️ Setup: C++17
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+There are two suspicious calls in the else branch. Only one of them matters.
+
+#cpp #cplusplus #templates #metaprogramming #interviewprep

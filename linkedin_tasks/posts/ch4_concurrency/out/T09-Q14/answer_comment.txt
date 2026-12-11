@@ -1,0 +1,9 @@
+✅ Answer: D. Flag the gap, then resync
+For incremental data, overflow means resync, not silent loss
+
+• Each message changes replicated state. Lose one and that state is silently wrong.
+• Count the overflow, alarm, resynchronise from a snapshot.
+• Keeping only the latest per key is valid only if messages are full snapshots.
+• A ring that stays full means the consumer is too slow: profile and fix it.
+
+Did you get it? Reply with what you picked 👇

@@ -1,0 +1,10 @@
+if (text.find("key")) reads like "contains".
+It passed code review.
+
+❓ What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Two ifs and one comparison. Three characters of output.
+
+#cpp #cplusplus #stl #moderncpp #interviewprep

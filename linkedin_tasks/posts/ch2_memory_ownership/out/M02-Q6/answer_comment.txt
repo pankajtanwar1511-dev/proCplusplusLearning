@@ -1,0 +1,13 @@
+✅ Answer: B. copy twice
+Cause: the user-declared destructor removed the implicit move
+
+• Declare only a destructor: the copies are still generated, the moves are not declared.
+• So Logged has no move constructor. Rvalues bind to the copy constructor.
+• reserve(3) exceeds capacity 2: both elements are relocated by copy.
+• ~Logged() = default; gives the same result: still user-declared.
+
+❌ Common wrong answer: "move twice: Item's move is noexcept"
+
+💡 "Not declared" is not "deleted": rvalues silently fall back to the copy.
+
+Did you get it? Reply with what you picked 👇

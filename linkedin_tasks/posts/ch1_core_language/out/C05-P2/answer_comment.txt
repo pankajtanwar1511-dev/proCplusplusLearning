@@ -1,0 +1,12 @@
+✅ Answer: B. Circle 1 | Circle 2
+Same on GCC 11 and Clang 14, no warning
+
+• sh.draw(): the default argument comes from the declaration seen through the static type Shape, so the call is draw(1).
+• Dispatch then picks the body from the dynamic type: Circle::draw.
+• c.draw(): static type Circle, so the default is 2.
+
+❌ Common wrong answer: "A: Circle 2 twice, the override's default is used"
+
+💡 Defaults bind statically, bodies dynamically. Now both calls print Circle 1. Never redefine a default in an override.
+
+Did you get it? Reply with what you picked 👇

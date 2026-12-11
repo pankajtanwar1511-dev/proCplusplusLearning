@@ -1,0 +1,12 @@
+✅ Answer: A. 2 5 2
+Size depends on who counts: the string or '\0'
+
+• a("ab\0cd") uses the const char* constructor, which finds the length with strlen: size 2.
+• The s literal (C++14) receives the array length: all 5 characters, size 5.
+• strlen(b.c_str()) stops at the first '\0': 2, although b.size() is 5.
+
+❌ Common wrong answer: "2 5 5: b keeps 5 chars, so strlen sees 5"
+
+💡 std::string tracks its size. C APIs track a terminator.
+
+Did you get it? Reply with what you picked 👇

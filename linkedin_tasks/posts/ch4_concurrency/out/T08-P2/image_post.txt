@@ -1,0 +1,10 @@
+A lock-free order stack. push() is two lines and uses compare_exchange.
+4 threads push 100,000 orders each.
+
+❓ 4 threads x 100,000 pushes. What happens to the orders?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+No data race here. TSan stays silent. Something else goes wrong.
+
+#cpp #cplusplus #lockfree #concurrency #interviewprep

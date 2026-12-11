@@ -1,0 +1,13 @@
+✅ Answer: C. Prints 20 10
+The second answer is wrong: 20 exists, so it should be 20
+
+• lower_bound(k) is the first key not less than k: >= k.
+• For 25 it returns 30, one step back gives 20: correct.
+• For 20 it returns 20 itself, one step back gives 10: wrong.
+• For any k < 10 it returns begin(), and --it is UB.
+
+❌ Common wrong answer: "20 20: lower_bound means first key below k"
+
+💡 lower_bound = first not before k. upper_bound = first after k.
+
+Did you get it? Reply with what you picked 👇

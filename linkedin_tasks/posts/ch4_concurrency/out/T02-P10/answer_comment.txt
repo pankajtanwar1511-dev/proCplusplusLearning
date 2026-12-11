@@ -1,0 +1,12 @@
+✅ Answer: C. Yes, always
+Prints main: joining, then hangs forever
+
+• main owns m (g lives until the end of main), then waits in join().
+• The worker blocks in lock() on m, so it can never finish.
+• Circular wait with one mutex: the second "resource" is the worker has finished.
+
+❌ Common wrong answer: "Impossible, there is only one mutex"
+
+💡 A deadlock needs a cycle of waits, not two mutexes.
+
+Did you get it? Reply with what you picked 👇

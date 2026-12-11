@@ -1,0 +1,13 @@
+✅ Answer: C. 1 0 bad cast
+Only the exact stored type matches
+
+• any remembers the exact type: int.
+• Pointer form: any_cast<long>(&a) returns nullptr (prints 1). int matches (prints 0).
+• Value form: any_cast<unsigned>(a) throws std::bad_any_cast.
+• The check is a type_info comparison. No promotions, no conversions.
+
+❌ Common wrong answer: "B: any_cast converts like static_cast"
+
+💡 any_cast matches the exact stored type. There are no conversions.
+
+Did you get it? Reply with what you picked 👇

@@ -1,0 +1,12 @@
+✅ Answer: C. Compile error
+GCC 11: no match for 'operator=' (operand types are 'Picker<Smaller>' and 'Picker<Larger>'). Clang 14: same
+
+• A compile-time strategy is part of the type: Picker<Smaller> and Picker<Larger> are unrelated classes.
+• That is the price of zero overhead: no switching at run time, no common container.
+• Same interface does not mean same type.
+
+❌ Common wrong answer: "A: the policies are compatible"
+
+💡 Choose a template strategy only when the choice is fixed at compile time.
+
+Did you get it? Reply with what you picked 👇

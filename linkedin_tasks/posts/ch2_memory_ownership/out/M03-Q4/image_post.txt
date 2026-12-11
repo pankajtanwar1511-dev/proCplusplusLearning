@@ -1,0 +1,11 @@
+a is const. You write std::move(a).
+The class has a noexcept move constructor.
+No warning from GCC or Clang.
+
+❓ What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+That silence is exactly why it hides in real code.
+
+#cpp #cplusplus #movesemantics #moderncpp #interviewprep

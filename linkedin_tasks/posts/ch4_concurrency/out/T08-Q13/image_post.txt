@@ -1,0 +1,10 @@
+We replaced the mutex stack with a lock-free one.
+"No locks, so it must be much faster." Is it?
+
+❓ Same work, 4 threads. How do the two stacks compare?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Slide 2 has a real measurement: same work on both stacks.
+
+#cpp #cplusplus #lockfree #concurrency #performance #interviewprep

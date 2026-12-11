@@ -1,0 +1,10 @@
+A tiny ID generator lives in a shared header.
+Two .cpp files call it. Every ID is unique. Right?
+
+❓ g++ a.cpp main.cpp prints?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+A function-local static counter, called from two files.
+
+#cpp #cplusplus #programming #softwaredesign #interviewprep

@@ -1,0 +1,10 @@
+One std::async per incoming message.
+Clean, modern C++. It passed code review.
+
+❓ Called once per message. What does each call cost?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Think about what each call really does on Linux, not what the code looks like.
+
+#cpp #cplusplus #concurrency #multithreading #interviewprep

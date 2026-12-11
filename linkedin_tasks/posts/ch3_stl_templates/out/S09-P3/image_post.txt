@@ -1,0 +1,11 @@
+reserve(1000) forces a rehash.
+A reference, a pointer and an iterator all point at the same element.
+Which ones are still safe?
+
+❓ Which lines are well-defined?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+All three lines print "one" on GCC. That proves less than it seems.
+
+#cpp #cplusplus #stl #datastructures #interviewprep

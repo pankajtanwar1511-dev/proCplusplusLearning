@@ -1,0 +1,11 @@
+v(10), v{10}, v(10, 5), v{10, 5}.
+Then emplace_back(10) vs push_back({10}).
+Six sizes.
+
+❓ What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Every C++ developer has written one of these by accident.
+
+#cpp #cplusplus #stl #datastructures #interviewprep

@@ -1,0 +1,12 @@
+✅ Answer: In practice it prints 2
+and it is a data race (undefined behaviour)
+
+• No braces: the loop body is only the lock_guard declaration.
+• The guard locks and unlocks 100000 times, protecting nothing.
+• ++counter runs once per thread, after the loop, unlocked.
+
+❌ Common wrong answer: "a bit less than 200000"
+
+💡 A lock protects exactly the scope of its guard object. Always check where that scope ends.
+
+Did you get it? Reply with what you picked 👇

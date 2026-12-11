@@ -1,0 +1,11 @@
+A lambda captures a unique_ptr by move.
+Then it goes into a std::function.
+Does this compile?
+
+❓ Does this compile? If yes, what does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+A pattern that shows up in every task queue and callback API.
+
+#cpp #cplusplus #smartpointers #memorymanagement #interviewprep

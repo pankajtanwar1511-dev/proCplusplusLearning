@@ -1,0 +1,11 @@
+dynamic_cast is the safe cast.
+It returns nullptr when the type is wrong.
+Here the type is right. So this prints 3. Right?
+
+❓ Does this compile? What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Eight lines, one dynamic_cast, a hierarchy you have written many times.
+
+#cpp #cplusplus #moderncpp #programming #interviewprep

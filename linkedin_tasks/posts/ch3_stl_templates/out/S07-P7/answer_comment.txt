@@ -1,0 +1,13 @@
+✅ Answer: D. 5 4 2 1 | 1 2 4 5
+The default is a max-heap. std::greater gives a min-heap
+
+• The comparator means "has lower priority than", not "comes first".
+• With std::less (default), the largest value has the highest priority: max-heap.
+• With std::greater, a larger value counts as lower priority, so the smallest comes out first.
+• pop() returns void: read top() before popping.
+
+❌ Common wrong answer: "std::greater puts the greatest on top"
+
+💡 "Earliest first" needs a.time > b.time, the opposite of what the name suggests.
+
+Did you get it? Reply with what you picked 👇

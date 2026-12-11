@@ -1,0 +1,11 @@
+Wrap any struct in std::atomic and it is lock-free, right?
+
+x86-64, GCC. Three types, three booleans. 🧩
+
+❓ x86-64, GCC. What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+This one decides whether your "lock-free" design really is.
+
+#cpp #cplusplus #concurrency #lockfree #interviewprep

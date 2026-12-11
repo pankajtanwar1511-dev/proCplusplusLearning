@@ -1,0 +1,13 @@
+✅ Answer: A. Slots collide
+i & 5 for i = 0..7 gives 0 1 0 1 4 5 4 5: slots 2 and 3 are never used
+
+• i & (N - 1) == i % N only for unsigned i and N a power of two.
+• That is why rings use power-of-two N: one AND instead of a much slower integer division.
+• For a compile-time constant N, compilers already turn unsigned % N into a mask.
+• In bounds, though: i & 5 never exceeds 5.
+
+❌ Common wrong answer: "Same result, the mask is just faster"
+
+💡 A power of two makes wrapping a mask. It also keeps monotonic size_t indices correct across wraparound.
+
+Did you get it? Reply with what you picked 👇

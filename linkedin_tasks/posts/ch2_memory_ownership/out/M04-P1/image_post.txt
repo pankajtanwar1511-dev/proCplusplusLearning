@@ -1,0 +1,10 @@
+Four constructor calls in the source.
+How many actually run in C++17?
+
+❓ C++17. Which constructors run?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Count the objects, not the parentheses.
+
+#cpp #cplusplus #movesemantics #moderncpp #interviewprep

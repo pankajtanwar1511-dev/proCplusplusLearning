@@ -3,6 +3,7 @@
 
 Usage:
   python3 render.py <specs_dir> <out_dir> [post_id ...]
+  python3 render.py --images-only <specs_dir> <out_dir> [post_id ...]   (cream q.png only)
 
 Each spec file holds one post (or a list of posts). Per post the renderer writes
   <out_dir>/<id>/slides.pdf      1080x1080 vector PDF (upload to LinkedIn as a document)
@@ -12,6 +13,9 @@ Pages are square: in the LinkedIn mobile feed a square page shows nearly full wi
 with only a sliver (~10%) of the next page, which falls inside the 72px margin and
 never reveals the answer. (An optional pause page exists: AUTO_PAUSE_PAGE.)
   <out_dir>/<id>/post.txt        post text + first comment, ready to paste
+  <out_dir>/<id>/q.png           code puzzles: cream single-image question (no answer), 2160x2160
+  <out_dir>/<id>/image_post.txt  post text for the image version
+  <out_dir>/<id>/answer_comment.txt  next-day answer comment for the image version
 and <out_dir>/render_report.json with fit results. Any slide that still
 overflows after auto-fit is reported as an error (exit code 1).
 
@@ -250,16 +254,18 @@ def with_pause_page(post):
     return [slides[0], {"layout": "pause", "cta": "Swipe for the answer ➜"}] + slides[1:]
 
 
-def render_page(slide, n, total, topic_label):
-    inner = LAYOUTS[slide["layout"]](slide)
+def render_page(slide, n, total, topic_label, cls="", right=None, inner=None, attrs=""):
+    inner = inner if inner is not None else LAYOUTS[slide["layout"]](slide)
     left = (f'<b class="ctaf">{md(slide["cta"])}</b>' if slide.get("cta")
             else f'<span>{html.escape(BRAND)} · {html.escape(topic_label)}</span>')
-    return (f'<section class="pg" data-n="{n}"><div class="body"><div class="inner">{inner}</div></div>'
-            f'<footer>{left}<span>{n}/{total}</span></footer></section>')
+    right = html.escape(right) if right is not None else f"{n}/{total}"
+    return (f'<section class="pg {cls}" data-n="{n}"{attrs}><div class="body"><div class="inner">{inner}</div></div>'
+            f'<footer>{left}<span>{right}</span></footer></section>')
 
 
 CSS = ((Path(__file__).with_name("slides.css")).read_text().replace("1350px", f"{PAGE_H}px")
-       + HtmlFormatter(style="monokai").get_style_defs(".code"))
+       + HtmlFormatter(style="monokai").get_style_defs(".code")
+       + HtmlFormatter(style="xcode").get_style_defs(".cream .code"))
 
 FIT_JS = """<script>
 const report = [];
@@ -273,7 +279,7 @@ for (const pg of document.querySelectorAll('.pg')) {
   const room = () => body.clientHeight - parseFloat(getComputedStyle(body).paddingBottom);
   const tall = () => inner.getBoundingClientRect().height / (parseFloat(body.style.zoom) || 1) > room() + 1;
   const set = v => pres.forEach(p => p.style.fontSize = v + 'px');
-  let size = 44;
+  let size = +(pg.dataset.max || 44);
   if (pres.length) { set(size); while (size > 22 && (wide() || tall())) { size -= 1; set(size); } }
   let zoom = 1.0;
   while (zoom > 0.74 && (tall() || wide())) { zoom = +(zoom - 0.02).toFixed(2); body.style.zoom = zoom; }
@@ -284,10 +290,11 @@ for (const pg of document.querySelectorAll('.pg')) {
 </script>"""
 
 
-def build_html(post):
-    slides = with_pause_page(post)
-    pages = "".join(render_page(s, i + 1, len(slides), post.get("topic_short", "Concurrency"))
-                    for i, s in enumerate(slides))
+def build_html(post, pages=None):
+    if pages is None:
+        slides = with_pause_page(post)
+        pages = "".join(render_page(s, i + 1, len(slides), post.get("topic_short", "Concurrency"))
+                        for i, s in enumerate(slides))
     return f"""<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>{pages}{FIT_JS}</body></html>"""
@@ -312,6 +319,124 @@ def post_text(post):
     return body.rstrip() + ("\n\n" + tags if tags else "")
 
 
+IMAGE_CTA = "Comment your answer below. The full explanation goes up in the comments tomorrow."
+CAROUSEL_CTA = re.compile(r"Lock in your answer below, then swipe ➜ to verify\.?")
+
+
+_SETUP = re.compile(r'C\+\+\d\d|GCC(?: \d+)?|Clang(?: \d+)?|libstdc\+\+|libc\+\+|x86-64|MSVC')
+
+
+def setup_label(post):
+    """Version / compiler / platform from the puzzle kicker ("Puzzle · std::expected (C++23, GCC 13)"
+    -> "C++23, GCC 13"). The image no longer shows the kicker, so the post text carries it."""
+    k = post["slides"][0].get("kicker") or ""
+    parts = list(dict.fromkeys(_SETUP.findall(k)))
+    if " vs " in k and len(parts) >= 2:
+        parts[:2] = [f"{parts[0]} vs {parts[1]}"]
+    return ", ".join(parts)
+
+
+_GENERIC_Q = re.compile(r"(Is this well-defined\? )?(What does (this|it) print\?|What happens\?|Does this compile\?|"
+                        r"What prints\?|What is printed\?|What is the output\?)")
+
+
+def image_question(post):
+    """Question line for the post text ("" when it is generic and the hook already ends with a
+    question). The options are on the image."""
+    s = post["slides"][0]
+    q = plain(re.sub(r"<br\s*/?>", " ", s.get("title", ""))).strip()
+    hook = CAROUSEL_CTA.sub("", plain(post["text"]["hook"])).rstrip()
+    show_q = q and not (_GENERIC_Q.fullmatch(q) and hook.endswith("?"))
+    return q if show_q else ""
+
+
+def image_post_text(post):
+    """Post text for the code-only image: hook, the question (and options when needed),
+    the setup line when the answer depends on version/compiler, then the comment CTA."""
+    t = {k: (plain(v) if isinstance(v, str) else v) for k, v in post["text"].items()}
+    hook = CAROUSEL_CTA.sub("", t["hook"]).rstrip()
+    q = image_question(post)
+    parts = [hook]
+    if q:
+        parts.append("❓ " + q)
+    if setup_label(post):
+        parts.append(f"⚙️ Setup: {setup_label(post)}")
+    parts.append(IMAGE_CTA)
+    if t.get("body", "").strip():
+        parts.append(t["body"].strip())
+    tags = " ".join("#" + h for h in t.get("hashtags", []))
+    if tags:
+        parts.append(tags)
+    return "\n\n".join(parts)
+
+
+def answer_comment(post):
+    """Next-day comment with the answer, built from the answer slide and the fix/twist slide."""
+    ans = next((s for s in post["slides"] if s["layout"] == "answer"), None)
+    if not ans:
+        return ""
+    out = [f"✅ Answer: {plain(ans['verdict'])}"]
+    if ans.get("verdict_sub"):
+        out.append(plain(ans["verdict_sub"]))
+    out += [""] + [f"• {plain(b)}" for b in ans.get("bullets", [])]
+    if ans.get("wrong"):
+        out += ["", f"❌ Common wrong answer: {plain(ans['wrong'])}"]
+    fix = next((s for s in post["slides"] if s["layout"] == "code" and s.get("takeaway")), None)
+    if fix:
+        out += ["", f"💡 {plain(fix['takeaway'])}"]
+    out += ["", "Did you get it? Reply with what you picked 👇"]
+    return "\n".join(out)
+
+
+def image_inner(s):
+    """Code + options (the style of the old Q&A posts that did best): no title or footer."""
+    h = ""
+    if s.get("code"):
+        h += code(s["code"], "big")
+    if s.get("shared_code"):
+        h += code(s["shared_code"], "mid")
+    if s.get("columns"):
+        h += columns(s["columns"])
+    if s.get("options"):
+        h += '<div class="opts">' + "".join(
+            f'<span><i><b>{chr(65 + i)}</b>{md(o)}</i></span>' for i, o in enumerate(s["options"])) + "</div>"
+    return h
+
+
+def crop_to_code(png, margin=64, max_wide=1.91, max_tall=1.25):
+    """Trim the cream page to the code plus a margin, keeping a ratio LinkedIn shows uncropped
+    (1.91:1 landscape .. 4:5 portrait)."""
+    from PIL import Image, ImageChops
+    im = Image.open(png).convert("RGB")
+    bg = Image.new("RGB", im.size, im.getpixel((2, 2)))
+    l, t, r, b = ImageChops.difference(im, bg).getbbox()
+    w, h = r - l + 2 * margin, b - t + 2 * margin
+    w, h = max(w, round(h / max_tall)), max(h, round(w / max_wide))
+    out = Image.new("RGB", (w, h), im.getpixel((2, 2)))
+    out.paste(im.crop((l, t, r, b)), ((w - (r - l)) // 2, (h - (b - t)) // 2))
+    out.save(png)
+
+
+IMAGE_THEME = "dark"   # "dark": VS Code Monokai look of the old Q&A posts; "cream": light variant
+
+
+def render_image(post, d, tmp):
+    """Cream single-image question (page 1 only, no answer): <id>/q.png at 2x."""
+    s = post["slides"][0]
+    page = render_page(s, 1, 1, "", cls=f"{'cream' if IMAGE_THEME == 'cream' else 'dark'} q", right="", inner=image_inner(s), attrs=" data-max=\"40\"")
+    src = Path(tmp) / f"{post['id']}-q.html"
+    src.write_text(build_html(post, page))
+    dom = chrome(["--dump-dom", f"file://{src}"]).stdout
+    fit = [json.loads(html.unescape(m)) for m in re.findall(r'data-fit="([^"]*)"', dom)]
+    pdf = Path(tmp) / f"{post['id']}-q.pdf"
+    chrome([f"--print-to-pdf={pdf}", f"file://{src}"])
+    subprocess.run(["pdftoppm", "-r", "192", "-png", "-singlefile", str(pdf), str(d / "q")], capture_output=True)
+    crop_to_code(d / "q.png")
+    (d / "image_post.txt").write_text(image_post_text(post) + "\n")
+    (d / "answer_comment.txt").write_text(answer_comment(post) + "\n")
+    return fit[0] if fit else {}
+
+
 def render_post(post, out_dir, tmp):
     pid = post["id"]
     d = out_dir / pid
@@ -329,6 +454,9 @@ def render_post(post, out_dir, tmp):
     for p in sorted(d.glob("s-*.png")):
         n = int(re.search(r'-(\d+)\.png$', p.name).group(1))
         p.rename(d / f"s-{n:02d}.png")
+    img = render_image(post, d, tmp) if post.get("type") == "code_puzzle" else None
+    if img:
+        fits.append(dict(img, n="q"))
     txt = post_text(post)
     (d / "post.txt").write_text(
         f"=== POST TEXT ===\n{txt}\n\n=== FIRST COMMENT ===\n{first_comment(post)}\n")
@@ -336,7 +464,8 @@ def render_post(post, out_dir, tmp):
             "overflow": [f["n"] for f in fits if f.get("overflow")],
             "small_code": [f["n"] for f in fits if f.get("code_px") and f["code_px"] < MIN_CODE_PX],
             "small_text": [f["n"] for f in fits if f.get("zoom", 1) < MIN_ZOOM],
-            "chars": len(txt), "png": len(list(d.glob("s-*.png")))}
+            "chars": len(txt), "png": len(list(d.glob("s-*.png"))),
+            "image": (d / "q.png").exists() if img is not None else None}
 
 
 def load_specs(specs_dir):
@@ -356,8 +485,25 @@ def load_specs(specs_dir):
 
 
 def main():
-    specs_dir, out_dir = Path(sys.argv[1]), Path(sys.argv[2])
-    only = set(sys.argv[3:])
+    args = [a for a in sys.argv[1:] if a != "--images-only"]
+    images_only = len(args) != len(sys.argv) - 1
+    specs_dir, out_dir = Path(args[0]), Path(args[1])
+    only = set(args[2:])
+    if images_only:   # cream single-image questions only; carousels are left untouched
+        bad = 0
+        with tempfile.TemporaryDirectory() as tmp:
+            for p in load_specs(specs_dir):
+                if p.get("type") != "code_puzzle" or (only and p["id"] not in only):
+                    continue
+                d = out_dir / p["id"]
+                d.mkdir(parents=True, exist_ok=True)
+                f = render_image(p, d, tmp)
+                ok = (d / "q.png").exists() and not f.get("overflow") and (f.get("code_px") or 99) >= MIN_CODE_PX \
+                    and f.get("zoom", 1) >= MIN_ZOOM
+                bad += not ok
+                print(f'{p["id"]:12s} image  code {f.get("code_px")}px  zoom {f.get("zoom")}  {"ok" if ok else "PROBLEM"}')
+        print(f"\nimages done, {bad} with problems")
+        sys.exit(1 if bad else 0)
     out_dir.mkdir(parents=True, exist_ok=True)
     posts = [p for p in load_specs(specs_dir) if not only or p["id"] in only]
     rep_path = out_dir / "render_report.json"

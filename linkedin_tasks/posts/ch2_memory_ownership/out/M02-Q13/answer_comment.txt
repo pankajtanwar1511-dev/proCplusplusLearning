@@ -1,0 +1,13 @@
+✅ Answer: D. 0 1
+Deep copy and a noexcept move, both for free
+
+• The implicit copy calls vector's copy: separate storage, so b.data[0] = 7 never touches a.
+• The implicit move calls vector's move: O(1) buffer transfer, noexcept.
+• The implicit destructor frees the buffer. All five are correct, none written.
+• Add a member later: the implicit functions pick it up. Hand-written ones silently skip it.
+
+❌ Common wrong answer: "7: the implicit copy is shallow"
+
+💡 Rule of 0: let members own resources. The compiler-generated members then compose correctly.
+
+Did you get it? Reply with what you picked 👇

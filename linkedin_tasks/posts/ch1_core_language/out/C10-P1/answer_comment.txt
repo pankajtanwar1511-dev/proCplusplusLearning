@@ -1,0 +1,13 @@
+✅ Answer: A. Undefined behaviour: depends on compiler and flags
+GCC 11, x86-64: -O0 prints 31, -O2 never terminates. Clang 14 -O2: main compiled to nothing, no output
+
+• After 31 doublings i would be 2^31, which does not fit in int: signed overflow is UB.
+• -O0: the hardware wraps to INT_MIN, i > 0 fails, 31 is printed.
+• -O2: GCC reasons that a positive int that is only doubled stays positive, so i > 0 is always true.
+• -fsanitize=undefined: "signed integer overflow: 1073741824 * 2 cannot be represented in type 'int'".
+
+❌ Common wrong answer: "B: 31, the value wraps to negative"
+
+💡 Never use signed overflow as a loop exit.
+
+Did you get it? Reply with what you picked 👇

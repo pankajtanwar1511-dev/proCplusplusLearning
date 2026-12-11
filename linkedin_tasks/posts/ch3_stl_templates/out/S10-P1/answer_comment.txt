@@ -1,0 +1,12 @@
+✅ Answer: A. Compile error
+GCC: deduced conflicting types for parameter 'T' ('int' and 'double')
+
+• T is deduced from each argument separately: int from 10, double from 20.5.
+• All deductions of T must agree exactly. They do not.
+• Deduction never tries conversions, so the template is not viable: "no matching function".
+
+❌ Common wrong answer: "B: 10 is promoted to 10.0"
+
+💡 Conversions happen only after T is fixed.
+
+Did you get it? Reply with what you picked 👇

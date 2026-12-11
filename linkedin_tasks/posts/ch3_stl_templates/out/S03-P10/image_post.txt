@@ -1,0 +1,13 @@
+The parser correctly returns std::nullopt.
+The caller skipped one check.
+What does *port do now?
+
+❓ The input is empty. What happens?
+
+⚙️ Setup: GCC 11
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Two accessors look alike. Only one is checked.
+
+#cpp #cplusplus #stl #moderncpp #interviewprep

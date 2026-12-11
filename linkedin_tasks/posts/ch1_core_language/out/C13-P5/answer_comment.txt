@@ -1,0 +1,12 @@
+✅ Answer: D. Undefined behaviour: log_ dangles
+ASan (GCC 11, Clang 14): heap-use-after-free. Plain builds printed garbage bytes
+
+• Logger{...} binds to the ctor parameter and dies at the end of the full expression: the declaration of s.
+• Lifetime extension does not pass through a function parameter: log_ is bound to l, not to the temporary, so it extends nothing.
+• s.run() reads a destroyed string.
+
+❌ Common wrong answer: "A: const& keeps the temporary alive"
+
+💡 A constructor that stores a reference must say who keeps the object alive.
+
+Did you get it? Reply with what you picked 👇

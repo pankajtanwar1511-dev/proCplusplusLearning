@@ -1,0 +1,12 @@
+✅ Answer: A. 1101
+Big<char> is true: the size is never tested
+
+• Big uses a simple requirement: it checks that sizeof(T) > 4 is a valid expression.
+• For char it is valid (and false), so the concept is satisfied.
+• ReallyBig uses a nested requirement, which checks that the value is true.
+
+❌ Common wrong answer: "B: Big<char> is false because sizeof(char) is 1"
+
+💡 A simple requirement asks "does it compile?", not "is it true?".
+
+Did you get it? Reply with what you picked 👇

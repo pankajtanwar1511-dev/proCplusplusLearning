@@ -1,0 +1,13 @@
+✅ Answer: A. Undefined behaviour: use-after-free
+ASan (GCC 11, Clang 14): heap-use-after-free in Idle::press. Plain builds crashed
+
+• cur is the unique_ptr that owns the running Idle. Assigning to it destroys *this while press still runs.
+• std::cout << msg then reads a member of a destroyed object.
+• Nothing looks like delete this: the unique_ptr assignment is the delete.
+• It often "works" in tests: freed memory still holds old bytes.
+
+❌ Common wrong answer: "B: unique_ptr makes it safe"
+
+💡 A state must not replace itself and then touch its own members.
+
+Did you get it? Reply with what you picked 👇

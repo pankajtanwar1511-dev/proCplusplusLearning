@@ -1,0 +1,8 @@
+list::unique(). The name says it all:
+every value appears once afterwards. Right?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Seven values, three distinct. Count what is left.
+
+#cpp #cplusplus #stl #datastructures #interviewprep

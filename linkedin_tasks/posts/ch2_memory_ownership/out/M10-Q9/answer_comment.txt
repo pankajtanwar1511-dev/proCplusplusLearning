@@ -1,0 +1,11 @@
+✅ Answer: D. Call the destructor only
+Placement new allocates nothing: it constructs in storage you own
+
+• End the lifetime: p->~Order(), or std::destroy_at(p) (C++17).
+• Whoever owns the storage releases it: here, the stack frame.
+• Afterwards the storage can hold another object.
+• The storage must be big enough, aligned for Order, and free of live objects.
+
+❌ Common wrong answer: "delete p frees the buffer so it can't be reused"
+
+Did you get it? Reply with what you picked 👇

@@ -1,0 +1,10 @@
+Review flagged a data race on the init flag.
+The fix: make it std::atomic<bool>. Done?
+
+❓ initialized is atomic now. Is this safe?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+The most common answer is only half right.
+
+#cpp #cplusplus #concurrency #multithreading #interviewprep

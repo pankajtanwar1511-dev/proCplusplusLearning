@@ -1,0 +1,13 @@
+The config file does not exist.
+The function returns an error message.
+What does the caller see?
+
+❓ The file is missing. What prints?
+
+⚙️ Setup: C++23, GCC 13
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+C++23 std::expected. Both branches look right.
+
+#cpp #cplusplus #stl #moderncpp #interviewprep

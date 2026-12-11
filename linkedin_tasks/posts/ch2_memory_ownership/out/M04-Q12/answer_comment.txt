@@ -1,0 +1,12 @@
+✅ Answer: D. 3: copy copy copy
+const& forces a copy into the member, even from a temporary
+
+• id_(id): id is a const lvalue, so the member is always copy-constructed.
+• std::move(t) and Str{} bind to const& and lose their rvalue-ness.
+• For a stored parameter, the const& reflex wastes every temporary.
+
+❌ Common wrong answer: "1: only the lvalue copies, rvalues get moved"
+
+💡 Stored parameter: by value + std::move. Read-only parameter: const& or a view.
+
+Did you get it? Reply with what you picked 👇

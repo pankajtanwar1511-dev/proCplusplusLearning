@@ -1,0 +1,13 @@
+✅ Answer: C. over / within / 1 -1
+Same -5, same 10, two different comparisons
+
+• int < unsigned: -5 converts to unsigned, becomes 4294967291 (32-bit), not less than 10.
+• unsigned short is promoted to int first: a signed -5 < 10.
+• v.size() - 1 on an empty vector wraps to SIZE_MAX. Converting the size to int first gives -1.
+• GCC -Wall warns -Wsign-compare on the first comparison only.
+
+❌ Common wrong answer: "within, -5 is obviously less than 10"
+
+💡 Promotion first. Then signed meets unsigned of equal or higher rank: unsigned wins.
+
+Did you get it? Reply with what you picked 👇

@@ -1,0 +1,10 @@
+T1 is started first. Both threads lock the same mutex.
+So T1 always prints first. Right?
+
+❓ T1 is started first. Which line prints first?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Most answers assume some kind of queue. The standard promises less than you think.
+
+#cpp #cplusplus #concurrency #multithreading #interviewprep

@@ -1,0 +1,8 @@
+A 3-character view of "abcdef".
+Hand its data() to strlen. What comes back?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Every C API boundary in your codebase asks this question.
+
+#cpp #cplusplus #stl #moderncpp #interviewprep

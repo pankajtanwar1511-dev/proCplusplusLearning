@@ -1,0 +1,12 @@
+✅ Answer: B. Only f1
+Prvalue return: yes. Named return: never.
+
+• return NM{1}; is a prvalue: it initializes the caller's object directly. No constructor needed.
+• return x; relies on NRVO, which is optional. The code must be valid without it: "use of deleted function".
+• In C++14 f1 fails too. Guaranteed elision is C++17.
+
+❌ Common wrong answer: "Both: the compiler elides it anyway"
+
+💡 Non-movable types are returnable as prvalues only. They cannot live in a std::vector that grows.
+
+Did you get it? Reply with what you picked 👇

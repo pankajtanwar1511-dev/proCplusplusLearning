@@ -1,0 +1,10 @@
+Only one mutex in the whole program.
+So a deadlock is impossible. Right?
+
+❓ One mutex. Can this deadlock?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+The usual suspect is two mutexes locked in opposite order. This one hides somewhere else.
+
+#cpp #cplusplus #concurrency #multithreading #interviewprep

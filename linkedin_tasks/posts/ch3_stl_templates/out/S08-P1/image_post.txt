@@ -1,0 +1,10 @@
+Only checking stock. Nothing is written.
+So the map cannot grow. Right?
+
+❓ Read-only check. What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+One map, three lookups, one size at the end.
+
+#cpp #cplusplus #stl #datastructures #interviewprep

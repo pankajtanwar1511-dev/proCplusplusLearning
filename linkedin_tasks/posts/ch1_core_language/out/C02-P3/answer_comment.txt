@@ -1,0 +1,13 @@
+✅ Answer: C. Compile error on Tag d(a)
+GCC 11: "no matching function for call to basic_string(Tag&)". Clang 14 rejects it too
+
+• Tag c(b): b is const. Template (T = const Tag&) and copy constructor tie; the non-template wins.
+• Tag d(a): the template deduces T = Tag&, an exact match. The copy constructor needs to add const.
+• The template wins and tries to build a std::string from a Tag&.
+• If text_ accepted anything, it would compile and silently do the wrong thing.
+
+❌ Common wrong answer: "Prints copy twice: a template never replaces the copy constructor"
+
+💡 Constrain forwarding constructors so they never accept the class itself.
+
+Did you get it? Reply with what you picked 👇

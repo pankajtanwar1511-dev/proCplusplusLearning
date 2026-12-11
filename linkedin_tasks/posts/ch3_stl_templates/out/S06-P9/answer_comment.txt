@@ -1,0 +1,13 @@
+✅ Answer: D. Undefined behaviour
+Our GCC 11 run: 10 30 50, then garbage, then a segfault
+
+• After 50, it += 2 forms begin() + 6: one past end().
+• So it != v.end() is never false. Forming that iterator is already UB.
+• ASan: heap-buffer-overflow. -D_GLIBCXX_DEBUG: "attempt to advance ... outside its valid range".
+• With an even size the loop lands exactly on end(), so the bug hides.
+
+❌ Common wrong answer: "Prints 10 30 50: the loop stops at end()"
+
+💡 != only works when every step can land exactly on end().
+
+Did you get it? Reply with what you picked 👇

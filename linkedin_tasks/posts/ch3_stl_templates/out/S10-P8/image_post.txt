@@ -1,0 +1,11 @@
+Three vectors built from the same source.
+C++17 CTAD deduces every element type.
+They all hold 4 ints. Right?
+
+⚙️ Setup: C++17
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Braces vs parentheses is the whole puzzle.
+
+#cpp #cplusplus #templates #moderncpp #interviewprep

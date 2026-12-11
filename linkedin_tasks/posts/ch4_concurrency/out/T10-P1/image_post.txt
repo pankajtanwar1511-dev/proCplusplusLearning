@@ -1,0 +1,9 @@
+Three threads, one counter variable, 100 increments each. 🧵
+
+No mutex, no atomic. What prints?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Read every line before you answer.
+
+#cpp #cplusplus #concurrency #multithreading #interviewprep

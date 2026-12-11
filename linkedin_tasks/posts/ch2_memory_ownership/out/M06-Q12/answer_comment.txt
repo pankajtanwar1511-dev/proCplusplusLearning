@@ -1,0 +1,13 @@
+✅ Answer: D. Undefined behaviour
+Base needs a virtual destructor
+
+• The converting move turns the deleter into default_delete<Base>: delete (Base*)p.
+• Without a virtual destructor that is UB. In practice ~Derived never runs.
+• ASan: new-delete-type-mismatch. With that check off, LSan reports big's 65-byte buffer.
+• GCC -Wall is silent: Base has no other virtual functions.
+
+❌ Common wrong answer: "Fine: unique_ptr remembers the real type"
+
+💡 Polymorphic ownership through unique_ptr<Base> requires virtual ~Base().
+
+Did you get it? Reply with what you picked 👇

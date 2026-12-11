@@ -1,0 +1,10 @@
+The reference count is atomic.
+One thread copies a global shared_ptr, another replaces it.
+
+❓ The count is atomic. Race-free?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Most engineers answer this one from the word "atomic". The program disagrees.
+
+#cpp #cplusplus #smartpointers #concurrency #interviewprep

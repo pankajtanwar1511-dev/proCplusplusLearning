@@ -1,0 +1,13 @@
+✅ Answer: C. 70
+GCC 11 also warns: implicit capture of 'this' via '[=]' is deprecated in C++20 (Clang 14: silent)
+
+• level is a member, so the body really uses this->level.
+• [=] captured the pointer this, not a copy of level.
+• The value is read at call time, after g.level = 7.
+• g is still alive, so this is well defined. Destroy g first and the same call is UB.
+
+❌ Common wrong answer: "A: 10, [=] copied level"
+
+💡 In a member function, [=] gives you the object by reference.
+
+Did you get it? Reply with what you picked 👇

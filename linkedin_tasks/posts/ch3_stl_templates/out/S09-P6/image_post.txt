@@ -1,0 +1,11 @@
+The key "order" is in the map.
+The lookup string is "order" too.
+Same characters. Same count?
+
+❓ Same text. What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+The lookup text arrives at runtime, e.g. read from a socket.
+
+#cpp #cplusplus #stl #datastructures #interviewprep

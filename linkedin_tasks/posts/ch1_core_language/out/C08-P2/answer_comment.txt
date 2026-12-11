@@ -1,0 +1,13 @@
+✅ Answer: D. c-string: disk full, then unknown
+Handlers match by type, with almost no conversions
+
+• "disk full" decays: the exception object is a const char*.
+• const char* to std::string is a user-defined conversion: never used for handlers.
+• throw 7 throws an int. int to long or unsigned is not applied either.
+• Allowed: derived-to-public-base, pointer and qualification conversions. Nothing else.
+
+❌ Common wrong answer: "A: a string literal converts to std::string"
+
+💡 Handlers match by type, not by convertibility.
+
+Did you get it? Reply with what you picked 👇

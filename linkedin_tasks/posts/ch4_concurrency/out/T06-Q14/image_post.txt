@@ -1,0 +1,10 @@
+"Release works because it flushes the store buffer."
+An interviewer said this. Sounds senior. Is it right?
+
+❓ x86-64, GCC -O2. What does the release store compile to?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+The best answer here is about layers, not about hardware.
+
+#cpp #cplusplus #memorymodel #concurrency #interviewprep

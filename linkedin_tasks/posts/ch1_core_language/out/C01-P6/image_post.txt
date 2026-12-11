@@ -1,0 +1,9 @@
+Uppercase the first letter of "cat".
+Print the letter, the word and a two-letter tag.
+What appears on screen?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+No casts gone wrong, no UB. Just auto doing exactly what it is told.
+
+#cpp #cplusplus #moderncpp #typededuction #interviewprep

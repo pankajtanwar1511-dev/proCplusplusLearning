@@ -1,0 +1,13 @@
+✅ Answer: A. Lines A and B only
+Line C is UB. GCC 11 / libstdc++ still prints one, ASan is silent
+
+• reserve(1000) changes the bucket count (13 to 1031 on libstdc++): a rehash.
+• Rehash allocates a new bucket array and relinks nodes. Nodes stay put, so ref and ptr are valid.
+• Every iterator, end() included, is invalidated by the standard.
+• It works on libstdc++ (iterators are node pointers; even -D_GLIBCXX_DEBUG is silent). The standard still makes it UB.
+
+❌ Common wrong answer: "B: it printed one, so all three are fine"
+
+💡 Rehash invalidates iterators, never references or pointers.
+
+Did you get it? Reply with what you picked 👇

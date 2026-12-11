@@ -1,0 +1,12 @@
+✅ Answer: B. Compile error at reset()
+GCC: there are no arguments to 'reset' that depend on a template parameter
+
+• Storage<T> is a dependent base: unqualified lookup at definition time (phase 1) does not search it.
+• reset() has no dependent arguments, so it is looked up immediately. Nothing is found.
+• Reason: Storage<T> might be specialized later without reset.
+
+❌ Common wrong answer: "A: inherited members are always visible"
+
+💡 Members of a dependent base need this-> or qualification.
+
+Did you get it? Reply with what you picked 👇

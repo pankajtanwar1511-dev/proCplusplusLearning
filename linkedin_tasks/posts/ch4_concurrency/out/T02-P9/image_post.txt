@@ -1,0 +1,10 @@
+std::scoped_lock is deadlock-free.
+So a self-transfer is harmless... right? ⚠️
+
+❓ scoped_lock, self-transfer. What happens?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+One aliasing case that "deadlock-free" code forgets. Self-transfers, self-swaps and self-merges all hit it.
+
+#cpp #cplusplus #concurrency #multithreading #interviewprep

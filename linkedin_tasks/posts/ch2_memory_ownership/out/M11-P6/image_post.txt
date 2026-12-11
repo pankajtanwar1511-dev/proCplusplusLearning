@@ -1,0 +1,8 @@
+One arena-backed vector, passed by value twice: once copied, once moved.
+Which call still uses the arena?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Same function, same vector, two calls. The only difference is std::move.
+
+#cpp #cplusplus #memorymanagement #lowlatency #interviewprep

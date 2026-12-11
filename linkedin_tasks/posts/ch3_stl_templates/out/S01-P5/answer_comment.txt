@@ -1,0 +1,12 @@
+✅ Answer: C. Compiles, UB at run time
+libstdc++ (GCC 11) throws std::logic_error: _M_construct null not valid
+
+• Before C++23, nullptr converts to const char* and picks the C-string constructor.
+• That constructor calls strlen on a null pointer: UB.
+• libstdc++ happens to check and throw; other libraries may simply crash.
+
+❌ Common wrong answer: "Prints 0: a null pointer is an empty string"
+
+💡 A null const char* is not an empty string. Check it before constructing.
+
+Did you get it? Reply with what you picked 👇

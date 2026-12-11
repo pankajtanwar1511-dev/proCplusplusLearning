@@ -1,0 +1,13 @@
+✅ Answer: D. Undefined behaviour
+Line 1 is 10,20, then UB in handle(&k)
+
+• static_cast<Click*> compiles because Click derives from Event. It never checks the dynamic type.
+• For the Key, x and y are read from bytes holding code and padding.
+• GCC 11 -O0 printed garbage, e.g. -573446293,32482.
+• UBSan: downcast of address ... which does not point to an object of type 'Click'.
+
+❌ Common wrong answer: "Throws std::bad_cast"
+
+💡 static_cast downcasts are unchecked. If the type is not guaranteed, use dynamic_cast.
+
+Did you get it? Reply with what you picked 👇

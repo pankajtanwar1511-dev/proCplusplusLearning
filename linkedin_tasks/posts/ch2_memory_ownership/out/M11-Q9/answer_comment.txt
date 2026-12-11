@@ -1,0 +1,13 @@
+✅ Answer: A. new block
+deallocate does nothing: it is an arena
+
+• Allocate = align + bump a pointer. When full, ask upstream for a bigger chunk.
+• No per-block free list or merging: that is why allocation is so cheap.
+• Memory comes back only on release() or destruction, all at once.
+• A free list is a pool resource (unsynchronized_pool_resource).
+
+❌ Common wrong answer: "A freed block is reused by the next allocation"
+
+💡 Monotonic = bump allocate, never free individually, release everything together.
+
+Did you get it? Reply with what you picked 👇

@@ -1,0 +1,9 @@
+Timer t(); reads like "make a Timer with no arguments".
+Then t.start();
+Does it compile?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Two lines in main. Read them like the compiler does.
+
+#cpp #cplusplus #moderncpp #cpp20 #interviewprep

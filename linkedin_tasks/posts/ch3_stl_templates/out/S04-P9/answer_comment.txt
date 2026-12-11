@@ -1,0 +1,13 @@
+✅ Answer: A. Compile error
+GCC 11: use of deleted function std::variant<...>::variant()
+
+• A default-constructed variant holds a value-initialized first alternative.
+• Order has no default constructor, so the variant's default constructor is deleted.
+• A variant is never "empty by default".
+• Even with a default Order, a fake order is a poor initial state.
+
+❌ Common wrong answer: "D: a default variant is empty"
+
+💡 The first alternative decides default construction. Use std::monostate for an explicit empty state.
+
+Did you get it? Reply with what you picked 👇

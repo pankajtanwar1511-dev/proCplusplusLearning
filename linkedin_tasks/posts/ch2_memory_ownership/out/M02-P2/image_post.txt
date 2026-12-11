@@ -1,0 +1,8 @@
+The class frees its buffer in the destructor.
+The program only prints the size. What can go wrong?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+No assignment, no move, no explicit copy anywhere in main. Look at the parameter.
+
+#cpp #cplusplus #raii #moderncpp #interviewprep

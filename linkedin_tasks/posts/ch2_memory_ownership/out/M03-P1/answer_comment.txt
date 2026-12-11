@@ -1,0 +1,13 @@
+✅ Answer: B. copy, move, copy, move
+A named rvalue reference is an lvalue
+
+• Inside wrap, x has type T&&, but the expression x is an lvalue: it has a name.
+• So f(x) picks f(const T&).
+• f(std::move(x)) casts back to an xvalue and picks f(T&&).
+• xvalue or prvalue at the call site: no difference once it is bound to a name.
+
+❌ Common wrong answer: "move, move: x is an rvalue reference"
+
+💡 If it has a name, it is an lvalue. std::move it again on its last use.
+
+Did you get it? Reply with what you picked 👇

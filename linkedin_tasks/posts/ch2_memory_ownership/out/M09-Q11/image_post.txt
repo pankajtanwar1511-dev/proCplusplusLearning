@@ -1,0 +1,10 @@
+enable_shared_from_this, and an object on the stack.
+A common answer: "shared_from_this() returns nullptr".
+
+❓ C++17. What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+C++17 changed what this line does.
+
+#cpp #cplusplus #smartpointers #memorymanagement #interviewprep

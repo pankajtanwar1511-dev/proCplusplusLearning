@@ -1,0 +1,12 @@
+Capacity is reserved. Nothing reallocates.
+So the iterator to 300 is still fine. Right?
+
+❓ No reallocation. What does *it give?
+
+⚙️ Setup: GCC 11, libstdc++
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+The buffer address does not change. ASan stays silent.
+
+#cpp #cplusplus #stl #datastructures #interviewprep

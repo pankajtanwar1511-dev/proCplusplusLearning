@@ -1,0 +1,13 @@
+✅ Answer: C. calls=1, owns lock=1
+it never blocks at all
+
+• wait(lk, pred) is while (!pred()) wait(lk);.
+• The predicate runs once, before any blocking. It is already true.
+• So the thread never sleeps and no notification is needed.
+• The lock was never released, so it is still owned on return.
+
+❌ Common wrong answer: "It hangs: nobody notifies"
+
+💡 A CV wait on an already-true condition costs one function call.
+
+Did you get it? Reply with what you picked 👇

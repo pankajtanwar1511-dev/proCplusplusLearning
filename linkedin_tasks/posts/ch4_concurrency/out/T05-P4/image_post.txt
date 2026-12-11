@@ -1,0 +1,10 @@
+The single most asked detail about compare-and-swap.
+What happens to expected when CAS fails? 🧠
+
+❓ What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Two CAS calls, two lines of output. Read the second call carefully.
+
+#cpp #cplusplus #concurrency #lockfree #interviewprep

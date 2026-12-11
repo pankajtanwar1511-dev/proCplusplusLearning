@@ -1,0 +1,9 @@
+This passed code review.
+The vector is alive the whole time,
+so the reference is fine. Right?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+It even prints the right number in testing. That is why it survives.
+
+#cpp #cplusplus #memorymanagement #moderncpp #interviewprep

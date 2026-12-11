@@ -1,0 +1,13 @@
+✅ Answer: D. Safe: prints fast
+happens-before is transitive. GCC 11 + TSan: no race reported
+
+• T1: write config, then release a.
+• T2's acquire of a syncs with it. T2 then releases b.
+• T3's acquire of b syncs with T2. Chain: write → T3's read.
+• Each pipeline stage syncs only with the previous one, yet sees all earlier writes.
+
+❌ Common wrong answer: "T3 must also acquire a to see T1's data"
+
+💡 Happens-before chains across any number of threads, if every link is a real release/acquire pair.
+
+Did you get it? Reply with what you picked 👇

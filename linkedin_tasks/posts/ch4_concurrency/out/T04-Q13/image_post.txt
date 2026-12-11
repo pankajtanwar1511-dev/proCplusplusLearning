@@ -1,0 +1,11 @@
+notify_all() wakes three consumers.
+C1 grabs the mutex and holds it for 40 seconds.
+Do C2 and C3 need another notify?
+
+❓ 3 items, one notify_all(), C1 wins. What do C2 and C3 do?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Two kinds of waiting hide in this question. Interviewers check whether you can tell them apart.
+
+#cpp #cplusplus #concurrency #multithreading #interviewprep

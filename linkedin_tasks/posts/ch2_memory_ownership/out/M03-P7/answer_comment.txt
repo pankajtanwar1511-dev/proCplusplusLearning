@@ -1,0 +1,13 @@
+✅ Answer: C. sent 25 bytes, then sent 0 bytes
+Empty moved-from string: libstdc++ behaviour, not guaranteed
+
+• std::move(pending) moves the contained *string**, not the optional.
+• pending stays engaged: if (pending) is still true.
+• The second call sends the moved-from string: a duplicate, empty message.
+• No UB: the string is alive, just moved-from.
+
+❌ Common wrong answer: "sent 25 bytes once: moving empties the optional"
+
+💡 A moved-from std::optional is still engaged. Moved is not empty.
+
+Did you get it? Reply with what you picked 👇

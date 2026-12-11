@@ -1,0 +1,13 @@
+One reserve(100) on a 5-char string.
+Then the old c_str() pointer is printed.
+ASan runs clean.
+
+❓ What happens?
+
+⚙️ Setup: libstdc++, GCC 11, x86-64
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Results: libstdc++ / GCC 11, x86-64. Short strings live somewhere unusual.
+
+#cpp #cplusplus #stl #moderncpp #interviewprep

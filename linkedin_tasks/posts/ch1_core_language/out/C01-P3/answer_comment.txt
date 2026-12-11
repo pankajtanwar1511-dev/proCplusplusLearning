@@ -1,0 +1,13 @@
+✅ Answer: A. gear! spring spring
+a is a copy, b is an alias
+
+• Plain auto drops the reference and the const: a is a new std::string, copied before the rename.
+• a += "!" changes only that copy, so it prints gear!.
+• const auto& b binds to the member w.n itself and sees spring.
+• The copy also costs an allocation for long strings: in a hot loop it adds up.
+
+❌ Common wrong answer: "spring!: a refers to the member"
+
+💡 Plain auto on a reference-returning getter is a copy. const auto& is an alias.
+
+Did you get it? Reply with what you picked 👇

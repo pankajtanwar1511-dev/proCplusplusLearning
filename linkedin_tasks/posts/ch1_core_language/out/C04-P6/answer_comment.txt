@@ -1,0 +1,13 @@
+✅ Answer: D. No: F cannot be deduced
+GCC 11: no matching function for call to 'twice(<unresolved overloaded function type>)'
+
+• show names two functions: an overload set has no single type.
+• Deduction needs one type for F, and it never looks inside twice to choose.
+• The error is at the call in main, not at f(1).
+• With only show(int), it compiles: F becomes void (*)(int).
+
+❌ Common wrong answer: "A: f(1) needs an int, so show(int) is chosen"
+
+💡 A lambda turns an overloaded name into one object with one type.
+
+Did you get it? Reply with what you picked 👇

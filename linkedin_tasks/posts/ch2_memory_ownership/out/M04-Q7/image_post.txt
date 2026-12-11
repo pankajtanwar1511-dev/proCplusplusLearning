@@ -1,0 +1,11 @@
+Copy constructor: deleted. Move constructor: deleted.
+"The compiler elides the copy anyway."
+So both functions compile?
+
+❓ C++17. Which function compiles?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+This is how factories return types that hold a std::mutex or a std::atomic.
+
+#cpp #cplusplus #movesemantics #moderncpp #interviewprep

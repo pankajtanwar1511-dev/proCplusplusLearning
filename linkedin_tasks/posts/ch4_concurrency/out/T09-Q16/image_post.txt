@@ -1,0 +1,10 @@
+"The queue keeps filling up. Just make it 8x bigger."
+The ticket got closed. Was anything fixed?
+
+❓ The ring is now 8x bigger. What did that buy?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Memory is cheap. That is not what this question is about.
+
+#cpp #cplusplus #concurrency #lockfree #lowlatency #interviewprep

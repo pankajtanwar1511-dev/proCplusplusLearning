@@ -1,0 +1,12 @@
+A packed struct saves 3 bytes per message.
+GCC compiles it with -Wall -Wextra: zero warnings.
+
+❓ Which line is the bug?
+
+⚙️ Setup: x86-64, GCC
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Packing shows up in every wire-format codebase. So does this bug.
+
+#cpp #cplusplus #systemsprogramming #performance #interviewprep

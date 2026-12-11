@@ -1,0 +1,11 @@
+A reader finds the key missing, so it "upgrades" to a write lock.
+
+Only one thread runs. Can this deadlock?
+
+❓ One thread only. Can this deadlock?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+This read-then-upgrade pattern looks natural in a cache. Slide 3 shows the version that is safe.
+
+#cpp #cplusplus #concurrency #multithreading #interviewprep

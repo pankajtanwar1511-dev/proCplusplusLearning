@@ -1,0 +1,13 @@
+✅ Answer: C. 1 1, then a double delete (UB)
+GCC 11 / glibc: ~Session twice, then "free(): double free detected", abort
+
+• Every constructor that takes a raw pointer allocates a new control block.
+• Two blocks, each with count 1, each sure it is the only owner.
+• observer destroys the Session, then owner destroys freed memory again.
+• No global table maps addresses to blocks. A shared_ptr cannot find the other one.
+
+❌ Common wrong answer: "2 2: they point to the same object"
+
+💡 A raw pointer becomes owned once. Every further owner is a copy of a shared_ptr.
+
+Did you get it? Reply with what you picked 👇

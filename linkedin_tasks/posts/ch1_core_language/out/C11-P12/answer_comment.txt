@@ -1,0 +1,13 @@
+✅ Answer: B. -1
+Counter(42); builds a temporary, not *this
+
+• Inside the body, Counter(42); creates a temporary Counter and destroys it at the ;.
+• *this is never touched: value keeps its default member initializer -1.
+• No warning from GCC 11, even with -Wall -Wextra.
+• Delegation exists only in the member initializer list (C++11).
+
+❌ Common wrong answer: "A: it calls the other constructor"
+
+💡 A constructor call in a body is a temporary. Delegate with : Counter(42).
+
+Did you get it? Reply with what you picked 👇

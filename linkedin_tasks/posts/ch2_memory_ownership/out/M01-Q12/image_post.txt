@@ -1,0 +1,11 @@
+Two globals in two .cpp files. One reads the other.
+It printed 9001 in every test.
+Is that guaranteed?
+
+❓ What does main print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+No threads, no pointers, no warnings. Then someone changes the build.
+
+#cpp #cplusplus #memorymanagement #moderncpp #interviewprep

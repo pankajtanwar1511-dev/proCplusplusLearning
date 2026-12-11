@@ -1,0 +1,9 @@
+The base says scale = 1.
+The override says scale = 2.
+The call goes through a Shape reference. Which one wins?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+One object, two calls, two default values.
+
+#cpp #cplusplus #oop #softwaredesign #interviewprep

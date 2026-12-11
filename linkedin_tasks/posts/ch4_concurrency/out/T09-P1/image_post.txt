@@ -1,0 +1,11 @@
+This ring buffer "full" check looks correct. 🔁
+
+Push 4 items into a 4-slot ring. What prints?
+
+❓ Four pushes, N = 4. What prints?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Single-threaded on purpose: no races, just index arithmetic. The bug is the same in a lock-free SPSC queue.
+
+#cpp #cplusplus #concurrency #lockfree #lowlatency #interviewprep

@@ -1,0 +1,13 @@
+check(x) with int x.
+Is T int? Is T integral?
+Ask any engineer and they say yes, twice.
+
+❓ What does this print?
+
+⚙️ Setup: C++20
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+One forwarding reference, three calls, three type traits each.
+
+#cpp #cplusplus #templates #metaprogramming #interviewprep

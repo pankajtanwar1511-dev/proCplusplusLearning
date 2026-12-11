@@ -1,0 +1,13 @@
+✅ Answer: A. Only raw_ leaks
+Prints only caught. LeakSanitizer: "Direct leak of 400 byte(s)"
+
+• The constructor never completed, so the object never existed: ~Holder does not run.
+• Every fully constructed member and base is destroyed, in reverse order.
+• safe_ frees its buffer. raw_ is a raw pointer: its destructor releases nothing.
+• With new Holder, the new-expression also frees the object's own memory.
+
+❌ Common wrong answer: "~Holder runs and frees raw_"
+
+💡 Constructor failure destroys finished members, never the object itself. Throwing is still the right way to report it.
+
+Did you get it? Reply with what you picked 👇

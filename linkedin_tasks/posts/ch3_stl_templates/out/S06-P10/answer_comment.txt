@@ -1,0 +1,12 @@
+✅ Answer: B. Prints 1 2 3 5
+The 4 is erased, not the 3
+
+• A reverse iterator stores base(), which points one past the element it refers to.
+• *rit is 3, so rit.base() is the 4.
+• If the found value were the last element, rit.base() would be end(), and erase(end()) is UB.
+
+❌ Common wrong answer: "1 2 4 5: base() converts rit to the same element"
+
+💡 Erase through a reverse iterator with std::next(rit).base().
+
+Did you get it? Reply with what you picked 👇

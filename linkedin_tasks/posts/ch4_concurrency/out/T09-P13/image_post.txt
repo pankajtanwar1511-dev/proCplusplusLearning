@@ -1,0 +1,13 @@
+One alignas(64) on head. Problem solved? 🧱
+
+Three layouts for an SPSC queue's two indices. Which really stop false sharing?
+
+❓ The three sizeofs? Which layout avoids false sharing?
+
+⚙️ Setup: x86-64
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+x86-64, GCC or Clang. Work out the three sizeofs first: they give the answer away.
+
+#cpp #cplusplus #concurrency #lockfree #lowlatency #interviewprep

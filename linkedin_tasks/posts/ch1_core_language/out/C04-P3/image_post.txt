@@ -1,0 +1,10 @@
+addTen takes an int& and adds 10.
+std::bind wires it to score, and the result is called twice.
+
+❓ What does this print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+It compiles without a warning. The output is the whole question.
+
+#cpp #cplusplus #moderncpp #lambdas #interviewprep

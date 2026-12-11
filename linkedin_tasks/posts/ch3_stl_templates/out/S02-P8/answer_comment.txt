@@ -1,0 +1,12 @@
+✅ Answer: B. abc 3 6
+strlen ignores the view's size
+
+• std::cout << v uses the view's size: abc.
+• strlen(v.data()) scans for '\0', which only comes after "def" in t's buffer: 6.
+• The scan stays inside t, so it is not UB, just wrong. A view into a raw buffer may have no terminator at all.
+
+❌ Common wrong answer: "abc 3 3: the view ends after 3 characters"
+
+💡 Never hand string_view::data() to an API that expects a null-terminated string.
+
+Did you get it? Reply with what you picked 👇

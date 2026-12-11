@@ -1,0 +1,13 @@
+✅ Answer: B. 24 16 72 8
+x86-64 Linux: double has size 8 and alignment 8
+
+• Rec: tag@0, 7 padding, val@8, flag@16, 7 tail padding = 24.
+• Rec2: val@0, tag@8, flag@9, 6 tail padding = 16.
+• Arrays add no extra padding: 3 × 24 = 72.
+• Struct alignment = the strictest member's: double, 8.
+
+❌ Common wrong answer: "16 16 48 8" (the compiler never reorders members)
+
+💡 One third less memory and more objects per cache line. Unless hot/cold grouping or ABI stability says otherwise.
+
+Did you get it? Reply with what you picked 👇

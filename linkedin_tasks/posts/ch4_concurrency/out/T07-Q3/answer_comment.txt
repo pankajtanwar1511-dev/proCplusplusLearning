@@ -1,0 +1,13 @@
+✅ Answer: C. std::mutex, by far
+One 20-CPU x86-64 Linux laptop, several runs: TAS 7 to 19 s, std::mutex about 1 s
+
+• 80 threads, 20 CPUs: the lock holder gets preempted.
+• Waiters then spin on the CPU time the holder needs to finish.
+• Mutex waiters sleep, so the holder runs. Sleep/wake costs a few µs.
+• Each spin exchange is a write: the lock's cache line ping-pongs between cores.
+
+❌ Common wrong answer: "Spinlocks are faster: no syscall"
+
+💡 A spinlock wins only when the wait is shorter than a context switch and the holder is guaranteed to be running.
+
+Did you get it? Reply with what you picked 👇

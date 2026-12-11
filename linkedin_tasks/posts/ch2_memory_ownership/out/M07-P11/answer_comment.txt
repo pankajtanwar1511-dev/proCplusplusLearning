@@ -1,0 +1,13 @@
+✅ Answer: A. 0 1, then fclose(nullptr)
+UB in C. Observed (GCC 11 / glibc): SIGSEGV inside fclose
+
+• shared_ptr(p, d) with p == nullptr still allocates a control block: use_count() == 1.
+• When the last owner goes away, it calls d(nullptr).
+• unique_ptr never calls its deleter on null. shared_ptr with a deleter does.
+• Piped to a file, 0 1 may vanish: the crash happens before the flush.
+
+❌ Common wrong answer: "0 0: a null pointer has no owner"
+
+💡 Deleters passed to shared_ptr must handle null, or null must be filtered before wrapping.
+
+Did you get it? Reply with what you picked 👇

@@ -77,6 +77,7 @@ const StatusBadge = ({ p, tz }) => {
 
 const PostCard = ({ p, tz }) => {
   const [open, setOpen] = useState(false);
+  const [view, setView] = useState('carousel');
   return (
     <article className={`lq-post st-${p.status} ch-${(p.chapter_index || 0) % 10}`} id={`post-${p.id}`}>
       <header className="lq-post-head">
@@ -92,37 +93,72 @@ const PostCard = ({ p, tz }) => {
           <span className="lq-id">{p.id}</span>
         </div>
       </header>
-      <div className="lq-grid">
-        {p.format === 'video' && p.video ? (
-          <video className="lq-video" controls muted playsInline preload="metadata"
-            src={`${API_BASE}/linkedin/file/${p.chapter_name}/${p.video}?v=${p.rendered_at}`} />
-        ) : (
-          <Carousel chapter={p.chapter_name} slides={p.slides} v={p.rendered_at} />
-        )}
-        <div className="lq-text">
-          <div className="lq-label">Post text <small>({p.post_text.length} chars)</small></div>
-          <div className="lq-postbody">
-            <span>{p.hook}</span>
-            {!open && <button className="lq-more" onClick={() => setOpen(true)}>...see more</button>}
-            {open && <span>{'\n\n'}{p.body}{'\n\n'}<span className="lq-hash">{p.hashtags.map((h) => `#${h}`).join(' ')}</span></span>}
+      {p.image && (
+        <div className="lq-tabs">
+          <button className={view === 'carousel' ? 'on' : ''} onClick={() => setView('carousel')}>
+            {p.format === 'video' ? 'Video' : `Carousel (PDF, ${p.slide_count} slides)`}
+          </button>
+          <button className={view === 'image' ? 'on' : ''} onClick={() => setView('image')}>
+            Image (answer next day)
+          </button>
+        </div>
+      )}
+      {view === 'image' && p.image ? (
+        <div className="lq-grid">
+          <div className="lq-carousel">
+            <div className="lq-slides">
+              <div className="lq-slide">
+                <img src={`${API_BASE}/linkedin/file/${p.chapter_name}/${p.image}?v=${p.image_rendered_at}`} className="lq-natural" alt="" loading="lazy" />
+              </div>
+            </div>
           </div>
-          <div className="lq-label">First comment (posted by the bot)</div>
-          <div className="lq-comment">{p.first_comment}</div>
-          <div className="lq-actions">
-            <CopyButton text={p.post_text} label="Copy post" />
-            <CopyButton text={p.first_comment} label="Copy comment" />
-            {p.format === 'video' && p.video ? (
-              <a className="lq-btn" href={`${API_BASE}/linkedin/file/${p.chapter_name}/${p.video}?v=${p.rendered_at}`} download={`${p.id}.mp4`}>
-                <Download size={15} /> Video (MP4)
+          <div className="lq-text">
+            <div className="lq-label">Post text <small>({p.image_post_text.length} chars)</small></div>
+            <div className="lq-postbody"><span>{p.image_post_text}</span></div>
+            <div className="lq-label">Answer comment (next day, on this post)</div>
+            <div className="lq-comment">{p.answer_comment}</div>
+            <div className="lq-actions">
+              <CopyButton text={p.image_post_text} label="Copy post" />
+              <CopyButton text={p.answer_comment} label="Copy answer" />
+              <a className="lq-btn" href={`${API_BASE}/linkedin/file/${p.chapter_name}/${p.image}?v=${p.image_rendered_at}`} download={`${p.id}.png`}>
+                <Download size={15} /> Image (PNG)
               </a>
-            ) : (
-              <a className="lq-btn" href={`${API_BASE}/linkedin/file/${p.chapter_name}/${p.pdf}?v=${p.rendered_at}`} download={`${p.id}.pdf`}>
-                <Download size={15} /> PDF ({p.slide_count} slides)
-              </a>
-            )}
+            </div>
           </div>
         </div>
-      </div>
+      ) : (
+        <div className="lq-grid">
+          {p.format === 'video' && p.video ? (
+            <video className="lq-video" controls muted playsInline preload="metadata"
+              src={`${API_BASE}/linkedin/file/${p.chapter_name}/${p.video}?v=${p.rendered_at}`} />
+          ) : (
+            <Carousel chapter={p.chapter_name} slides={p.slides} v={p.rendered_at} />
+          )}
+          <div className="lq-text">
+            <div className="lq-label">Post text <small>({p.post_text.length} chars)</small></div>
+            <div className="lq-postbody">
+              <span>{p.hook}</span>
+              {!open && <button className="lq-more" onClick={() => setOpen(true)}>...see more</button>}
+              {open && <span>{'\n\n'}{p.body}{'\n\n'}<span className="lq-hash">{p.hashtags.map((h) => `#${h}`).join(' ')}</span></span>}
+            </div>
+            <div className="lq-label">First comment (posted by the bot)</div>
+            <div className="lq-comment">{p.first_comment}</div>
+            <div className="lq-actions">
+              <CopyButton text={p.post_text} label="Copy post" />
+              <CopyButton text={p.first_comment} label="Copy comment" />
+              {p.format === 'video' && p.video ? (
+                <a className="lq-btn" href={`${API_BASE}/linkedin/file/${p.chapter_name}/${p.video}?v=${p.rendered_at}`} download={`${p.id}.mp4`}>
+                  <Download size={15} /> Video (MP4)
+                </a>
+              ) : (
+                <a className="lq-btn" href={`${API_BASE}/linkedin/file/${p.chapter_name}/${p.pdf}?v=${p.rendered_at}`} download={`${p.id}.pdf`}>
+                  <Download size={15} /> PDF ({p.slide_count} slides)
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </article>
   );
 };

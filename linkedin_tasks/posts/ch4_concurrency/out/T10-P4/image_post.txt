@@ -1,0 +1,11 @@
+The producer thread finishes without ever setting the promise. 🤝
+
+Does main hang forever in get()?
+
+❓ The promise is never set. What happens?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+A classic error-path bug. What the standard library does here is worth knowing by heart.
+
+#cpp #cplusplus #concurrency #multithreading #interviewprep

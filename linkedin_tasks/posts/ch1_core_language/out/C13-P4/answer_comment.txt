@@ -1,0 +1,12 @@
+✅ Answer: B. Compile error
+GCC 11: cannot declare field 'Car::engine_' to be of abstract type 'Engine'. Clang 14: same error
+
+• A by-value member is a complete object, and an abstract class cannot be instantiated.
+• If Engine were concrete, it would compile and be wrong: engine_(e) copies only the Engine part (slicing), and start() never reaches Electric.
+• Depending on an abstraction needs indirection.
+
+❌ Common wrong answer: "C: it compiles and slices"
+
+💡 DIP in C++: hold the abstraction by unique_ptr, reference or template, never by value.
+
+Did you get it? Reply with what you picked 👇

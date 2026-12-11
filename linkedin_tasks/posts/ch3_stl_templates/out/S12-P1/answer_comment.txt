@@ -1,0 +1,13 @@
+✅ Answer: A. -1 100 100 -1 -1
+Same output at -O0 and -O2 (GCC 11)
+
+• a: a constexpr variable requires a constant: compile time.
+• b, c: plain locals. Run-time calls, even with a constant argument.
+• d: a static is constant-initialized when possible: compile time.
+• e: a const int with a constant initializer is constant-evaluated.
+
+❌ Common wrong answer: "B: the arguments are constants, so the compiler evaluates it at compile time"
+
+💡 The context of the call decides compile vs run time, never the arguments alone.
+
+Did you get it? Reply with what you picked 👇

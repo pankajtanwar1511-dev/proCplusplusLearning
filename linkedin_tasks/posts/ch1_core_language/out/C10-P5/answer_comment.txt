@@ -1,0 +1,13 @@
+✅ Answer: B. Unspecified: LR 3 or RL 3
+GCC 11 (x86-64) printed RL 3. Clang 14 printed LR 3. Both are correct
+
+• The order in which function arguments are evaluated is unspecified, not undefined.
+• Since C++17 each argument is evaluated completely before the next starts: no interleaving.
+• The sum is 3 either way. Only the side effects reveal the order.
+• Not even the same compiler promises the same order across versions.
+
+❌ Common wrong answer: "A: left to right, as written"
+
+💡 If the order of side effects matters, do not leave it to the argument list.
+
+Did you get it? Reply with what you picked 👇

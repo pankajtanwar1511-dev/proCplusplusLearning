@@ -1,0 +1,10 @@
+Every square is a rectangle. Geometry says so.
+resize() sets width 5, height 4 and expects area 20. Now pass it a Square.
+
+❓ What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+One base class, one derived class, one function that trusts the base.
+
+#cpp #cplusplus #oop #softwaredesign #interviewprep

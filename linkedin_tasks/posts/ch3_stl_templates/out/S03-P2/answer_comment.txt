@@ -1,0 +1,13 @@
+✅ Answer: D. fetches=3
+fetch() runs on every iteration, cache hit or not
+
+• value_or is an ordinary function: its argument is evaluated before the call.
+• cache is engaged, so the fetched string is thrown away. Three times.
+• Optimization level does not change it: the call has side effects.
+• value_or is fine for cheap defaults like 0 or "".
+
+❌ Common wrong answer: "A: the default is only evaluated when the optional is empty"
+
+💡 value_or is eager. Use it only with cheap defaults.
+
+Did you get it? Reply with what you picked 👇

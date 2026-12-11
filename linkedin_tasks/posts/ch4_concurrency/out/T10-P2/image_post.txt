@@ -1,0 +1,11 @@
+"Fire and forget" with std::async. 🚀
+
+The task sleeps 200 ms. In what order do the three lines print?
+
+❓ In what order do the lines print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Read the call to std::async carefully. One line does more than it looks.
+
+#cpp #cplusplus #concurrency #multithreading #interviewprep

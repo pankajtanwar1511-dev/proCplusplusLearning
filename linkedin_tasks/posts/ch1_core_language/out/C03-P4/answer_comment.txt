@@ -1,0 +1,12 @@
+✅ Answer: A. 333 | 012
+Same on GCC 11 and Clang 14, no warnings
+
+• All three [&] lambdas refer to the same variable i, which is 3 when they finally run.
+• i is declared before the loop, so it is still alive: no UB.
+• Each [=] lambda copied i when it was created: 0, 1, 2.
+
+❌ Common wrong answer: "D: UB, i is captured by reference"
+
+💡 Reference captures read at call time. Value captures freeze at creation.
+
+Did you get it? Reply with what you picked 👇

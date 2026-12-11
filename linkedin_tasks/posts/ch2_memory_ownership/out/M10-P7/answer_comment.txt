@@ -1,0 +1,13 @@
+✅ Answer: A. caught std::bad_alloc, then nullptr
+Linux x86-64, default overcommit: 64 TiB is more than the kernel will reserve, so both fail at once
+
+• Plain new never returns nullptr: it throws std::bad_alloc.
+• So the if (p == nullptr) branch is dead code.
+• new (std::nothrow) reports failure by returning nullptr instead.
+• Under ASan it aborts instead, unless allocator_may_return_null=1.
+
+❌ Common wrong answer: "null" (null-checking plain new)
+
+💡 Linux overcommit: 8 GiB on a 16 GB box usually succeeds. Failure comes later, as an OOM kill when pages are touched.
+
+Did you get it? Reply with what you picked 👇

@@ -1,0 +1,11 @@
+A std::jthread goes out of scope while its worker is still looping.
+
+What prints, and in what order? 🧵
+
+❓ What prints, in what order?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Slide 3 shows what changes if you swap jthread for std::thread.
+
+#cpp #cplusplus #cpp20 #concurrency #multithreading #interviewprep

@@ -1,0 +1,11 @@
+Tag has a copy constructor and a generic one.
+Copy a const Tag, then a non-const Tag.
+Do both compile? What prints?
+
+❓ Compiles? What prints?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+A generic constructor next to a copy constructor. Which one does overload resolution pick?
+
+#cpp #cplusplus #moderncpp #movesemantics #interviewprep

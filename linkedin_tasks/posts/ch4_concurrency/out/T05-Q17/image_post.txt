@@ -1,0 +1,10 @@
+One std::atomic<long> counter. No mutex, fully lock-free.
+Add more threads and it gets slower, not faster.
+
+❓ Lock-free, yet more threads make it slower. Why?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+No lock anywhere, and it still does not scale. The reason lives below the C++ level.
+
+#cpp #cplusplus #concurrency #performance #interviewprep

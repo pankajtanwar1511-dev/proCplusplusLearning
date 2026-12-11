@@ -1,0 +1,10 @@
+✅ Answer: C. Same ballpark: neither scales
+One 20-core x86 machine: mutex 310 to 380 ms, lock-free 230 to 315 ms
+
+• Both got about 20x slower than 1 thread: every op fights for the cache line holding head.
+• An uncontended mutex is just two atomic RMWs. No syscall.
+• Lock-free wins on progress: a preempted mutex holder stalls everyone.
+
+❌ Common wrong answer: "Lock-free never enters the kernel, so it is much faster"
+
+Did you get it? Reply with what you picked 👇

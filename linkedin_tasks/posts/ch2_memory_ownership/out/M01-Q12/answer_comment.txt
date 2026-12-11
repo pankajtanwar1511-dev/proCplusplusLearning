@@ -1,0 +1,13 @@
+✅ Answer: A. 1 or 9001, by link order
+g++: main.cpp config.cpp printed 1, config.cpp main.cpp printed 9001
+
+• Dynamic initialization across files runs in an unspecified order.
+• Read too early, base_port is still zero-initialized: 0 + 1 = 1.
+• For class types (a global std::string) it is an object not yet alive: UB.
+• The extern declaration links fine. The problem is the run-time order.
+
+❌ Common wrong answer: "Always 9001: globals initialize in program order"
+
+💡 Across files, dynamic static initialization has no order you can rely on. Mirror image: the destruction order fiasco at exit.
+
+Did you get it? Reply with what you picked 👇

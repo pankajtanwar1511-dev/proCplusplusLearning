@@ -1,0 +1,13 @@
+✅ Answer: B. 001 001 111
+T is int&, then const int&, then int
+
+• Forwarding reference: an lvalue int deduces T = int&, a const lvalue T = const int&.
+• Only the rvalue 3 deduces plain T = int.
+• is_integral_v<int&> is false: a reference is not an integral type.
+• remove_cvref_t strips const and &: always int.
+
+❌ Common wrong answer: "C: T is int for check(x)"
+
+💡 Ask traits about remove_cvref_t<T>, not a forwarded T.
+
+Did you get it? Reply with what you picked 👇

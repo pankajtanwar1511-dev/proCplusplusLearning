@@ -1,0 +1,10 @@
+Two keys with identical fields.
+A one-line memcmp says they are different. Bug or not?
+
+❓ Is same() a correct equality check?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+A one-liner that shows up in hash maps, caches and dedup code.
+
+#cpp #cplusplus #systemsprogramming #performance #interviewprep

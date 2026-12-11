@@ -1,0 +1,13 @@
+✅ Answer: B. int 101
+Compiles silently. GCC 11, -Wall -Wextra: no warning
+
+• visit checks that the visitor is callable with every alternative.
+• It is: overload resolution converts double to int.
+• The int lambda runs and 101.75 is truncated to 101.
+• The conversion happens inside the library, so no warning fires.
+
+❌ Common wrong answer: "A: a missing alternative is always a compile error"
+
+💡 Exhaustiveness in visit means "callable with". Implicit conversions count.
+
+Did you get it? Reply with what you picked 👇

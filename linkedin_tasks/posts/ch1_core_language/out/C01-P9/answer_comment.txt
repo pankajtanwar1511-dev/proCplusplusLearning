@@ -1,0 +1,12 @@
+✅ Answer: C. 20 4 10
+Each binding declares one hidden object
+
+• auto [a, b] = p; copies p into a hidden object. a, b name its members: a = 10 leaves p alone.
+• auto& [c, d] = p; makes the hidden object a reference to p: c = 20 sets p.first.
+• d += b adds the copy's second (2) to p.second: 4.
+
+❌ Common wrong answer: "10 4 10: a writes into p"
+
+💡 auto, auto& or const auto& applies to the hidden object, not to each name.
+
+Did you get it? Reply with what you picked 👇

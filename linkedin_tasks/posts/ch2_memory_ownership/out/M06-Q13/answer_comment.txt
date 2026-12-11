@@ -1,0 +1,13 @@
+✅ Answer: B. const Order&
+Ownership is not involved, so the signature should not mention it
+
+• Callers write print(u), print(s), print(local): any owner works.
+• const unique_ptr& ties print to one owner type. s and local cannot call it.
+• unique_ptr by value is a sink: print would take and destroy the order.
+• unique_ptr&&: a sink that may not move. The caller cannot be sure it is empty.
+
+❌ Common wrong answer: "const std::unique_ptr<Order>&: no copy"
+
+💡 Core Guidelines: R.32 by value to sink, R.33 & to reseat, F.7 T* or T& when ownership is not involved.
+
+Did you get it? Reply with what you picked 👇

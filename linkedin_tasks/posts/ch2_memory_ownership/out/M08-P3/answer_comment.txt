@@ -1,0 +1,13 @@
+✅ Answer: A. Data race on fills: UB
+Prints at most 200000. Observed at -O0: 113544, 146620. TSan: data race on fills
+
+• The handles are separate, so the shared_ptr part is fine: lifetime is protected.
+• Both threads modify the same Stats with no synchronization.
+• shared_ptr never protects the object it points to.
+• At -O2 each loop may become one += 100000 and hide the bug. TSan still reports it.
+
+❌ Common wrong answer: "Always 200000, each thread has its own copy"
+
+💡 Separate handles protect lifetime, not the pointee's data.
+
+Did you get it? Reply with what you picked 👇

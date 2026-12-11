@@ -1,0 +1,10 @@
+64 TiB requested with plain new, then with nothrow.
+The code even checks for nullptr. What prints?
+
+❓ What prints? (Linux x86-64)
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Two forms of new, two different failure contracts. Mixing them up leaves dead error handling in real code.
+
+#cpp #cplusplus #memorymanagement #moderncpp #interviewprep

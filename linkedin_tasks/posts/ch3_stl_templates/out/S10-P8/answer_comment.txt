@@ -1,0 +1,12 @@
+✅ Answer: C. 4 2 4
+b is a std::vector<std::vector<int>::iterator> with two elements
+
+• a{src}: for one argument of the same template, CTAD prefers the copy candidate: a vector<int> copy.
+• b{...}: braces make the initializer_list constructor win: two iterators.
+• c(...): parentheses select the iterator-pair constructor and its deduction guide: 4 ints.
+
+❌ Common wrong answer: "A: braces and parentheses do the same thing"
+
+💡 Iterator pairs: use parentheses or name the element type.
+
+Did you get it? Reply with what you picked 👇

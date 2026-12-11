@@ -1,0 +1,13 @@
+✅ Answer: B. No: compile error (C++17 and later)
+GCC 11: invalid conversion from void (*)() to SafeCallback
+
+• Since C++17, noexcept is part of the function type.
+• A potentially-throwing function does not convert to a pointer to a noexcept function.
+• The body is never inspected: onTick is not declared noexcept.
+• Before C++17 it was not part of the type; C++14 even forbids noexcept in an alias (Clang 14 errors, GCC 11 accepts).
+
+❌ Common wrong answer: "A: onTick never throws"
+
+💡 Since C++17 a function pointer type can demand noexcept at compile time.
+
+Did you get it? Reply with what you picked 👇

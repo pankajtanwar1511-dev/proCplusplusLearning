@@ -1,0 +1,11 @@
+The same call sq(10) five times.
+Constant argument, constexpr function.
+So all five run at compile time. Right?
+
+⚙️ Setup: C++20
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+is_constant_evaluated() reports which calls really ran in the compiler.
+
+#cpp #cplusplus #moderncpp #metaprogramming #interviewprep

@@ -1,0 +1,10 @@
+Point has a defaulted operator==.
+So it can be an unordered_map key. Right?
+
+⚙️ Setup: C++20
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Three lines of code, one familiar struct. Read the first error carefully.
+
+#cpp #cplusplus #stl #datastructures #interviewprep

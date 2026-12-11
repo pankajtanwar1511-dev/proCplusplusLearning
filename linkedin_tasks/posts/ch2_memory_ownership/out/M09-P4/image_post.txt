@@ -1,0 +1,10 @@
+The code checks expired() before it calls lock().
+Careful code, right?
+
+❓ It checks expired() first. Safe?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+In production the release comes from another thread, so this crashes once a week. Here it crashes every time.
+
+#cpp #cplusplus #smartpointers #memorymanagement #interviewprep

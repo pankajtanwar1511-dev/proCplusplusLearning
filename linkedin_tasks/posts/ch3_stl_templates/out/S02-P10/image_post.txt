@@ -1,0 +1,11 @@
+A span over a vector with spare capacity.
+push_back, then write v[0].
+What does the span see?
+
+⚙️ Setup: C++20
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+reserve runs before the span is made. That detail matters.
+
+#cpp #cplusplus #stl #moderncpp #interviewprep

@@ -1,0 +1,12 @@
+counter is a std::atomic<int>.
+Two threads add 4 to it, 1000 times each. 🧵
+
+What can it print?
+
+❓ Expected 8000. What can it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Two questions in one: the printed value, and whether this is a data race. Both parts matter.
+
+#cpp #cplusplus #concurrency #multithreading #interviewprep

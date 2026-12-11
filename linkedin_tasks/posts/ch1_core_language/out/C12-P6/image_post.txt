@@ -1,0 +1,10 @@
+Zero-overhead Strategy: the policy is a template parameter.
+Now switch the picker to another policy with one assignment.
+
+❓ What happens?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Smaller and Larger have exactly the same interface.
+
+#cpp #cplusplus #designpatterns #softwaredesign #interviewprep

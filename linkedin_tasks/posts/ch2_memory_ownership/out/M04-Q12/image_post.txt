@@ -1,0 +1,11 @@
+"Always take a std::string by const&. It avoids copies."
+This constructor stores its argument.
+How many copies happen?
+
+❓ How many copy lines?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Three callers: an lvalue, a std::move and a temporary.
+
+#cpp #cplusplus #movesemantics #moderncpp #interviewprep

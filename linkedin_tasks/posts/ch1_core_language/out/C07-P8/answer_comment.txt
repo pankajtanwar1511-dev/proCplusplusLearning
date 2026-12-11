@@ -1,0 +1,13 @@
+✅ Answer: B. int double int bool string
+The string literal picks bool
+
+• short and char promote to int; float promotes to double. Promotion beats every other conversion.
+• "hello" is const char[6]: it decays to const char*, then converts to bool. A standard conversion.
+• Reaching std::string needs a user-defined conversion: ranked last, so bool wins.
+• Only a real std::string argument selects the string overload.
+
+❌ Common wrong answer: "string: a literal obviously means text"
+
+💡 Standard conversions, even pointer to bool, beat user-defined ones.
+
+Did you get it? Reply with what you picked 👇

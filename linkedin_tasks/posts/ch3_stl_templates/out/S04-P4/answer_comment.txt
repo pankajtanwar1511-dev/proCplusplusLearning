@@ -1,0 +1,13 @@
+✅ Answer: D. Undefined behaviour
+GCC 11, -O0: a different number each run. ASan: silent
+
+• Assigning a std::string destroys the int and constructs a string in the same storage.
+• qty now points at bytes of the string object (libstdc++: part of its data pointer).
+• Writing through qty would corrupt the string and crash later in its destructor.
+• field = 7; would have been fine: same alternative, plain assignment.
+
+❌ Common wrong answer: "A: the storage is still there, so the reference is fine"
+
+💡 A reference into a variant is valid only while that alternative stays active.
+
+Did you get it? Reply with what you picked 👇

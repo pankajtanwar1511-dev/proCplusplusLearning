@@ -1,0 +1,13 @@
+✅ Answer: D. 0 1
+GCC 11 and Clang 14 agree
+
+• A virtual base is initialized by the most-derived class, before any other base.
+• Terminal does not mention Device, so Device's default argument 0 is used.
+• Input() : Device(1) and Output() : Device(2) are ignored inside a Terminal.
+• A standalone Input is the most-derived object itself: its Device(1) counts.
+
+❌ Common wrong answer: "B: Output runs last, so 2 wins"
+
+💡 Only the most-derived class initializes a virtual base. Intermediate initializers apply only when that class is the complete object.
+
+Did you get it? Reply with what you picked 👇

@@ -1,0 +1,13 @@
+✅ Answer: B. Undefined behaviour
+GCC 11, -O0: a different number each run. ASan + UBSan: silent
+
+• operator* has a precondition (has_value()), not a check.
+• It reads whatever bytes are in the storage. No int lives there.
+• ASan sees valid stack memory, so it reports nothing.
+• -D_GLIBCXX_ASSERTIONS (libstdc++) aborts: Assertion 'this->_M_is_engaged()' failed.
+
+❌ Common wrong answer: "A: *opt throws if it is empty"
+
+💡 *opt on empty is silent UB. value() is the checked accessor.
+
+Did you get it? Reply with what you picked 👇

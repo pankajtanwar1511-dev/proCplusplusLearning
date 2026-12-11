@@ -1,0 +1,12 @@
+Two samples: same channel, both values NaN.
+The comparison is a one-line = default.
+
+❓ What does this print?
+
+⚙️ Setup: C++20
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Five comparisons, then one more.
+
+#cpp #cplusplus #moderncpp #cpp20 #interviewprep

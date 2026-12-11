@@ -1,0 +1,13 @@
+✅ Answer: B, C and D
+"Nothing printed" is impossible with seq_cst
+
+• Nothing printed would need both loads to read false.
+• Then each load comes before the other thread's store in the single seq_cst order.
+• With program order that forms a cycle. Impossible.
+• "T1 T2" is fine: x.store, y.store, y.load, x.load.
+
+❌ Common wrong answer: "only one thread can print"
+
+💡 Store then load on two different variables (Dekker pattern) needs seq_cst. Release/acquire does not forbid it.
+
+Did you get it? Reply with what you picked 👇

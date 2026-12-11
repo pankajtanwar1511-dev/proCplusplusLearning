@@ -1,0 +1,13 @@
+✅ Answer: C. Both lines, then std::terminate()
+libstdc++: "terminate called without an active exception", abort
+
+• t was never joined or detached.
+• ~thread() checks joinable(), not "still running". It is still true.
+• Finished thread + unjoined handle = joinable = terminate.
+• Extra trap: abort() does not flush stdio. Piped to a file, both lines may vanish.
+
+❌ Common wrong answer: "Fine, the worker already finished"
+
+💡 Finishing the thread does not make the std::thread object non-joinable. Only join(), detach() or a move do.
+
+Did you get it? Reply with what you picked 👇

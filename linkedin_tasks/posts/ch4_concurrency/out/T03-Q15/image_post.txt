@@ -1,0 +1,10 @@
+"A mutex always goes through the kernel, so it is slow."
+One thread, a million lock/unlock pairs. Count the syscalls.
+
+❓ Linux, glibc, one thread. How many syscalls does the loop make?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+The real answer explains why an uncontended lock is cheap and a contended one is not.
+
+#cpp #cplusplus #concurrency #multithreading #interviewprep

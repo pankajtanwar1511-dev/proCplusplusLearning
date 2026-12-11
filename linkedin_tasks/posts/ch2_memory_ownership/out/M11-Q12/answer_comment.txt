@@ -1,0 +1,13 @@
+✅ Answer: B. 1
+Only the vector's own array comes from arena
+
+• std::string uses std::allocator: its 100 chars go to the global heap.
+• SSO holds only short strings (15 chars in libstdc++).
+• It compiles: a pmr::vector can hold any element type.
+• Short strings in tests hide it: they allocate nothing at all.
+
+❌ Common wrong answer: "Once the outer container is pmr, everything inside is in the arena"
+
+💡 Use pmr types all the way down, and prove where allocations go with a counting resource in tests.
+
+Did you get it? Reply with what you picked 👇

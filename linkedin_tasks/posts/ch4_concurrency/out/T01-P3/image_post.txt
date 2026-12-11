@@ -1,0 +1,10 @@
+A thread, a lambda taking int&, and a plain int.
+What does this program print?
+
+❓ Does this compile? If yes, what does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+This is the question behind every std::ref you have ever written.
+
+#cpp #cplusplus #concurrency #multithreading #interviewprep

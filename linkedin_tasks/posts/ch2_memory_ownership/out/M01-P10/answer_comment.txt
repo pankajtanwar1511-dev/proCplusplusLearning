@@ -1,0 +1,13 @@
+✅ Answer: A. Undefined behaviour
+C++20 and earlier. C++23 (P2718) extends the temporaries: 303
+
+• The loop starts with auto&& __range = load_book().get();
+• __range binds to the reference get() returns, not to the Book temporary.
+• So the Book dies at the end of that line, before the first iteration.
+• A plain GCC 11 run printed 354819955. ASan: stack-use-after-scope.
+
+❌ Common wrong answer: "Prints 303: range-for keeps the temporary alive"
+
+💡 Before C++23, range-for only extends what __range binds to directly. A getter breaks the chain.
+
+Did you get it? Reply with what you picked 👇

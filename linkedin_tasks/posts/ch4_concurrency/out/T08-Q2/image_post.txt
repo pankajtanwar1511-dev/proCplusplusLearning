@@ -1,0 +1,10 @@
+No std::mutex anywhere in this code. Only atomics.
+So it is lock-free. Right?
+
+❓ No mutex, only atomics. Is push() lock-free?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+The real definition changes how you talk about lock-free code in interviews.
+
+#cpp #cplusplus #lockfree #concurrency #interviewprep

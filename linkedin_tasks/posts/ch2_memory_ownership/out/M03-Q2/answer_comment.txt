@@ -1,0 +1,13 @@
+✅ Answer: A. [hello]
+GCC also warns "ignoring return value" ([[nodiscard]] in libstdc++)
+
+• std::move(x) is a cast: static_cast<std::remove_reference_t<T>&&>(x).
+• It produces an xvalue. No code runs, no memory changes.
+• The move happens in the function that receives the xvalue, e.g. a move constructor.
+• After the line, the expression a is an lvalue again.
+
+❌ Common wrong answer: "[]: std::move emptied the string"
+
+💡 std::move is permission, not action. Whether anything moves depends on the overload chosen.
+
+Did you get it? Reply with what you picked 👇

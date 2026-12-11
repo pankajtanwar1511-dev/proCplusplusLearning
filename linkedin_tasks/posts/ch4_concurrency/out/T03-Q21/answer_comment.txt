@@ -1,0 +1,13 @@
+✅ Answer: A. Shrink the critical section
+The lock is not slow. The hold time is.
+
+• Most events never meet a report. The few that do wait ms: only the tail suffers.
+• Spinlock: still waits the full 5 to 8 ms, and burns a core.
+• Reader/writer lock (shared_mutex): the hot path writes, so it still waits.
+• Timed lock (timed_mutex): the hot path still waits, then must drop or defer work.
+
+❌ Common wrong answer: "Use a faster lock"
+
+💡 Never hold a lock across I/O, logging, allocation or callbacks. Shorten hold time, do not change the lock type.
+
+Did you get it? Reply with what you picked 👇

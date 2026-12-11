@@ -1,0 +1,9 @@
+decltype(auto) returns exactly what you return.
+This function returns a local int, in parentheses.
+What does main print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+C++14 decltype(auto). Trace the deduced return type.
+
+#cpp #cplusplus #moderncpp #typededuction #interviewprep

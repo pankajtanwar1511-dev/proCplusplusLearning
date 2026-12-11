@@ -1,0 +1,12 @@
+✅ Answer: D. 3 100 4
+Well-defined: push_back does not reallocate
+
+• reserve(10) ran before the span was made, so push_back keeps the same block.
+• The span stored (data(), 3) at construction: its size stays 3.
+• v[0] = 100 writes the shared memory, so s[0] sees 100.
+
+❌ Common wrong answer: "4 100 4: the span is a live view of the vector"
+
+💡 A span shares elements, never size changes, and dies on reallocation.
+
+Did you get it? Reply with what you picked 👇

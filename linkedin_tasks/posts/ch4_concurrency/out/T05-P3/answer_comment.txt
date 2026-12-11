@@ -1,0 +1,13 @@
+✅ Answer: C. No data race, but updates get lost
+any multiple of 4 from 8 to 8000, run-dependent
+
+• counter = counter + 4 is an atomic load, an add in a register, then an atomic store.
+• Both threads load 40, both store 44: one +4 is lost.
+• Each half is atomic, so no UB. It is a race condition, not a data race.
+• Some runs print 8000. A passing run proves nothing.
+
+❌ Common wrong answer: "always 8000, counter is atomic"
+
+💡 x += 4 is one atomic RMW. x = x + 4 is two atomic operations with a gap in between.
+
+Did you get it? Reply with what you picked 👇

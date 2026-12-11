@@ -1,0 +1,10 @@
+The vector lives in your arena. You push one 100-char string.
+How many times does it touch the global heap?
+
+❓ What does it print? (GCC/libstdc++)
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+A favourite pmr follow-up in low-latency interviews.
+
+#cpp #cplusplus #memorymanagement #lowlatency #interviewprep

@@ -1,0 +1,11 @@
+reserve(n) first, so the loop never reallocates.
+Then fill by index.
+Approved in review.
+
+❓ What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+A rotate by index that looks correct line by line.
+
+#cpp #cplusplus #stl #datastructures #interviewprep

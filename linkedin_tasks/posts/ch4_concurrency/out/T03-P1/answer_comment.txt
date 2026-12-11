@@ -1,0 +1,12 @@
+✅ Answer: Nothing is locked
+data race on counter: undefined behaviour
+
+• std::unique_lock<std::mutex>(mtx); is parsed as a declaration.
+• It declares a new, default-constructed unique_lock named mtx, shadowing the global mutex. It owns nothing.
+• Output is unpredictable: at -O2 it often prints 200000 anyway (the loop folds into one += 100000), at -O0 about 100000.
+
+❌ Common wrong answer: "It prints 200000, so it is correct"
+
+💡 Always name the guard: std::unique_lock<std::mutex> lock(mtx);
+
+Did you get it? Reply with what you picked 👇

@@ -1,0 +1,12 @@
+✅ Answer: D. [ping][ping][ping](pong)()()
+The rvalue is moved on the first iteration
+
+• With the lvalue note, T = std::string&: std::forward returns an lvalue every time. Three copies.
+• With a temporary, T = std::string: every iteration casts m to an rvalue.
+• The first push_back moves the string out. The next two push the moved-from string: empty in libstdc++.
+
+❌ Common wrong answer: "[pong] three times: std::forward is conditional"
+
+💡 Forwarding inside a loop is forwarding more than once.
+
+Did you get it? Reply with what you picked 👇

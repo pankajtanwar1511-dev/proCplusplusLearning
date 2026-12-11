@@ -1,0 +1,10 @@
+"make_shared is faster" is what everyone says.
+So we counted every call to operator new.
+
+❓ What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+The counter is a replaced global operator new. Nothing else is hidden.
+
+#cpp #cplusplus #smartpointers #memorymanagement #interviewprep

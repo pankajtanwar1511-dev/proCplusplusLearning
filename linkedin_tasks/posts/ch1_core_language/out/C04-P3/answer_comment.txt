@@ -1,0 +1,13 @@
+✅ Answer: C. 1
+std::bind stored a copy of score
+
+• std::bind copies its arguments into the bind object when it is created.
+• Each call adds 10 to that stored copy (11, then 21).
+• score itself is never touched.
+• The int& parameter binds to the copy inside the bind object, so it compiles cleanly.
+
+❌ Common wrong answer: "A: addTen takes a reference, so score becomes 21"
+
+💡 std::bind stores by value. Prefer a lambda: the capture says what you mean.
+
+Did you get it? Reply with what you picked 👇

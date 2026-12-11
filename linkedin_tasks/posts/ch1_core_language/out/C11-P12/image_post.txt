@@ -1,0 +1,8 @@
+Counter() needs the same setup as Counter(int).
+So its body just calls Counter(42). Code reuse. Right?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+GCC 11 compiles it without a single warning, even with -Wall -Wextra.
+
+#cpp #cplusplus #moderncpp #cpp20 #interviewprep

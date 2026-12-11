@@ -1,0 +1,12 @@
+✅ Answer: failed: value=15 expected=15
+then retry success: value=20 expected=15
+
+• 15 != 10, so the first CAS fails and value stays 15.
+• On failure CAS writes the current value into expected: now 15.
+• The retry matches, value becomes 20. On success expected is untouched.
+
+❌ Common wrong answer: "failed: value=15 expected=10"
+
+💡 CAS failure: returns false, atomic unchanged, expected = current value.
+
+Did you get it? Reply with what you picked 👇

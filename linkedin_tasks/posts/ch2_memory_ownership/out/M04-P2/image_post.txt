@@ -1,0 +1,10 @@
+"Add std::move to make sure it moves."
+A code review comment you have probably seen.
+
+❓ "Make sure it moves." Which special members run?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+What does the program print, and which line would you flag in review?
+
+#cpp #cplusplus #movesemantics #moderncpp #interviewprep

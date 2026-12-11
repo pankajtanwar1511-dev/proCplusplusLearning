@@ -1,0 +1,13 @@
+✅ Answer: B. Overflow later, plus stale data
+Backlog grows at 30k/s: full after ~4.4 s instead of ~0.5 s
+
+• Arrival > service: any finite queue fills. Size only changes when.
+• Depth is delay: 131k queued at 20k/s means acting on data ~6.6 s old.
+• Valid but stale: correct records of the past, useless for a decision now.
+• A huge ring also hurts cache locality and hides overload from monitoring.
+
+❌ Common wrong answer: "The data is all valid, so bigger is pure upside"
+
+💡 Capacity absorbs bursts. It never fixes a rate mismatch, and depth is latency.
+
+Did you get it? Reply with what you picked 👇

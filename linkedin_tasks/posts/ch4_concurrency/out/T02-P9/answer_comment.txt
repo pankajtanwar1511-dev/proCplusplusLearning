@@ -1,0 +1,13 @@
+✅ Answer: B. Undefined behaviour
+libstdc++: prints start, then spins at 100% CPU forever
+
+• The same std::mutex is passed twice: std::lock(m, m).
+• It locks m, then calls try_lock on m, which it already owns: UB.
+• libstdc++: try_lock fails, it unlocks and retries forever. A one-thread livelock.
+• Deadlock avoidance only works for distinct mutexes.
+
+❌ Common wrong answer: "start, done 100"
+
+💡 Always handle aliasing before multi-locking. Now it prints done 100.
+
+Did you get it? Reply with what you picked 👇

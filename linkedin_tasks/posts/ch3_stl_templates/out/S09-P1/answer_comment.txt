@@ -1,0 +1,13 @@
+✅ Answer: C. 40 30 20 10 0, then 0 10 20 30 40
+Observed on GCC 11 / libstdc++, x86-64. The standard leaves the order unspecified
+
+• libstdc++ keeps all nodes on one list. A key landing in an empty bucket goes to the front: newest first.
+• rehash(1000) relinks the nodes bucket by bucket. With the identity std::hash<int>, the order happens to be ascending.
+• Another library or version may print something else.
+• Any rehash can reorder the elements.
+
+❌ Common wrong answer: "A: small int keys come out sorted"
+
+💡 Never test, log or serialize unordered iteration order.
+
+Did you get it? Reply with what you picked 👇

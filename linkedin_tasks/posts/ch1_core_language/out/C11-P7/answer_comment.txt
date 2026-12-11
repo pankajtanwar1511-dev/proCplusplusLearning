@@ -1,0 +1,13 @@
+✅ Answer: A. 01000 1
+A double member makes the defaulted <=> a partial_ordering
+
+• Channels are equal, so value decides: NaN vs NaN is unordered.
+• ==, <, > and <= are all false, so only != is true: 01000.
+• c < a: channel 0 < 1 decides before value is read: 1.
+• Defaulted comparisons inherit the weakest member ordering.
+
+❌ Common wrong answer: "B: the two samples are identical, so they are equal"
+
+💡 Floating-point members bring NaN's "unordered" into every defaulted comparison.
+
+Did you get it? Reply with what you picked 👇

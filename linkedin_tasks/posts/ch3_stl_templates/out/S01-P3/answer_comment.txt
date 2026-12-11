@@ -1,0 +1,12 @@
+✅ Answer: D. B C 1
+find returns a position, not a bool
+
+• "key" is found at position 0, which converts to false: prints B.
+• "zzz" is not found: find returns npos (size_t(-1)), non-zero, so true: prints C.
+• The truth test is inverted for position 0 and wrong for "not found".
+
+❌ Common wrong answer: "A D 1: find works like contains"
+
+💡 Never use find as a boolean.
+
+Did you get it? Reply with what you picked 👇

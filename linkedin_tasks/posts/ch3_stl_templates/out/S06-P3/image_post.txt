@@ -1,0 +1,10 @@
+This loop already uses it = v.erase(it).
+The reviewer said: "Correct now, ship it."
+
+❓ Remove every 2. What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+No crash, no sanitizer report. Read the loop header twice.
+
+#cpp #cplusplus #stl #datastructures #interviewprep

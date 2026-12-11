@@ -1,0 +1,13 @@
+✅ Answer: D. sum=90 calls=7
+Views recompute on every dereference (GCC 11)
+
+• filter must see each transformed value to test it: 4 calls.
+• The loop then dereferences each of the 3 accepted elements (20, 30, 40), and transform runs again: 3 more.
+• Nothing is cached: a view is a recipe, not a container.
+• An expensive or side-effecting transform pays twice for every match.
+
+❌ Common wrong answer: "A: one call per element"
+
+💡 Put filter before transform: the function then runs once per accepted element.
+
+Did you get it? Reply with what you picked 👇

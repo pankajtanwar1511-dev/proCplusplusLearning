@@ -1,0 +1,14 @@
+Main waits for both workers in every round with a std::latch.
+Round 1 prints the right answer. 🤔
+
+What about rounds 2 and 3?
+
+❓ 3 rounds, one latch. What happens?
+
+⚙️ Setup: C++20
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Find the bug before you swipe. It compiles cleanly with -Wall -Wextra.
+
+#cpp #cplusplus #cpp20 #concurrency #multithreading #interviewprep

@@ -1,0 +1,13 @@
+✅ Answer: C. Limits from two versions
+Two load() calls can return two different configs
+
+• max_qty from v1, max_price from v2: a combination nobody configured.
+• Not B: load() returns an owning copy. A store() cannot free it under you.
+• Not D: readers only read, and const Config stops them from writing.
+• Rule: one load() per operation, read every field through it.
+
+❌ Common wrong answer: "Every load is atomic, so the check is consistent"
+
+💡 Atomic handle + immutable object + one snapshot per operation.
+
+Did you get it? Reply with what you picked 👇

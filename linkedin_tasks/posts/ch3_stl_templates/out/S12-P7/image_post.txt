@@ -1,0 +1,11 @@
+A static constexpr limit inside a struct.
+Passed to std::max.
+Same code, C++14 and C++17. Same result?
+
+❓ Build with -std=c++14 -O0, then -std=c++17
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+No templates, no headers of your own, 10 lines.
+
+#cpp #cplusplus #moderncpp #metaprogramming #interviewprep

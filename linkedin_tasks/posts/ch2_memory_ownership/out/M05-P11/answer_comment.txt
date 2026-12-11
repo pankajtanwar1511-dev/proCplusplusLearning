@@ -1,0 +1,13 @@
+✅ Answer: D. 0: the lock is still held
+The exception is caught, but m is still locked by main
+
+• parse() throws, so m.unlock() never runs. Catching the exception does not undo that.
+• try_lock fails: the mutex is still owned. (The full program unlocks it in main before exit.)
+• With m.lock() instead, the thread blocks forever: a hang, no crash, no message.
+• Test from another thread on purpose: relocking a std::mutex from its owner is UB.
+
+❌ Common wrong answer: "1, the stack unwinds and releases the lock"
+
+💡 Manual lock()/unlock() around code that can throw is a lock waiting to be lost. Ownership must be an RAII object.
+
+Did you get it? Reply with what you picked 👇

@@ -1,0 +1,13 @@
+✅ Answer: C. feature ON, then 1 0 0
+An optional holding false is truthy
+
+• if (enabled) asks "is there a value?", not "is it true?".
+• *enabled is the stored false: prints 0.
+• enabled == true compares the value: 0.
+• Same trap: optional<int> holding 0, optional<T*> holding nullptr.
+
+❌ Common wrong answer: "A: if (ob) is fine because bool converts naturally"
+
+💡 For optional<bool>, the condition asks "is it set?", never "is it true?".
+
+Did you get it? Reply with what you picked 👇

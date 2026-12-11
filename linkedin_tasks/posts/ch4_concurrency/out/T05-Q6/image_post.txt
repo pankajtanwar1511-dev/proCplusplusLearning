@@ -1,0 +1,10 @@
+"It's just a bool stop flag. The CPU writes a bool atomically."
+This passed code review. Then someone built with -O2.
+
+❓ GCC 11, -O2, x86-64. What happens?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Twelve lines. What the optimizer does with them surprises a lot of people.
+
+#cpp #cplusplus #concurrency #multithreading #interviewprep

@@ -1,0 +1,9 @@
+name() returns a const std::string&.
+auto a = w.name(); Then the widget is renamed.
+What does a hold now?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Two variables, the same getter, one rename.
+
+#cpp #cplusplus #moderncpp #typededuction #interviewprep

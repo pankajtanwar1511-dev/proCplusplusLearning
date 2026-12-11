@@ -1,0 +1,13 @@
+✅ Answer: B. Null dereference (UB)
+Typically a segfault, nothing printed. UBSan: "member access within null pointer"
+
+• expired() said false, then the last owner was released.
+• lock() correctly returns an empty shared_ptr. It never throws.
+• f->name dereferences null.
+• Each call is atomic. The check-then-act sequence is not.
+
+❌ Common wrong answer: "lock() throws bad_weak_ptr"
+
+💡 Test and own in one step. Use expired() only for cleanup, never as a guard for access.
+
+Did you get it? Reply with what you picked 👇

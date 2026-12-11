@@ -1,0 +1,13 @@
+✅ Answer: C. No: padding breaks it
+Key is 12 bytes, but only 6 of them are data (x86-64)
+
+• Padding bytes have unspecified values: equal keys can compare different.
+• Aggregate {} init does not promise zeroed padding; copies need not keep it.
+• memcmp on a trivially copyable object is fine. The bytes are the problem.
+• std::has_unique_object_representations_v<Key> is false.
+
+❌ Common wrong answer: "memcmp is just a fast =="
+
+💡 Writing a padded struct to a socket or file also leaks stale bytes.
+
+Did you get it? Reply with what you picked 👇

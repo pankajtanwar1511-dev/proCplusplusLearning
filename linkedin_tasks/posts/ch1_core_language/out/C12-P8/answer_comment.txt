@@ -1,0 +1,13 @@
+✅ Answer: B. white
+Same on GCC 11 and Clang 14
+
+• prev is recorded in the constructor.
+• Both commands were created while the canvas was still white, so both remember white.
+• b.undo() restores the colour from creation time and skips the effect of a.
+• Commands are often created long before they run (queued, batched), so this appears as soon as a queue does.
+
+❌ Common wrong answer: "A: undo restores the previous colour"
+
+💡 Record what undo needs right before changing the receiver, not when the command is built.
+
+Did you get it? Reply with what you picked 👇

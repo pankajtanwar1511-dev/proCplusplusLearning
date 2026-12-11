@@ -1,0 +1,11 @@
+A slot that is empty until the first order arrives.
+std::variant<Order, std::string> slot;
+What could go wrong?
+
+❓ Does this compile? If yes, what does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Order has one explicit constructor taking an int.
+
+#cpp #cplusplus #stl #moderncpp #interviewprep

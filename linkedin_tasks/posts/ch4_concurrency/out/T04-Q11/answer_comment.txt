@@ -1,0 +1,13 @@
+✅ Answer: C. Both are correct
+The state change must be under the mutex. The notify need not be.
+
+• 1: the waiter may wake, find the mutex still held, and block again ("hurry up and wait").
+• 2: fewer wasted context switches.
+• No lost wakeup in 2: done was changed under the mutex.
+• A notify never hands over the mutex. The woken thread competes for it.
+
+❌ Common wrong answer: "Notify after unlock can lose the wakeup"
+
+💡 State under the mutex for correctness. Notify after unlock for speed, unless the waiter may destroy the CV.
+
+Did you get it? Reply with what you picked 👇

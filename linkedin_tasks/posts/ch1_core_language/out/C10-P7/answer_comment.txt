@@ -1,0 +1,13 @@
+✅ Answer: D. Undefined behaviour, typically crashes
+Observed (GCC 11 and Clang 14): 3 2 1, then garbage values, then SIGSEGV
+
+• std::size_t is unsigned, so i >= 0 is always true.
+• After i == 0, --i wraps to SIZE_MAX (well defined for unsigned).
+• v[SIZE_MAX] is out of bounds: UB. The loop walks memory until it hits an unmapped page.
+• GCC -Wextra warns: "comparison of unsigned expression in '>= 0' is always true". Clang 14 -Wall -Wextra: silent.
+
+❌ Common wrong answer: "A: 3 2 1, the loop stops at 0"
+
+💡 Unsigned values never go below 0. Reverse loops need another form.
+
+Did you get it? Reply with what you picked 👇

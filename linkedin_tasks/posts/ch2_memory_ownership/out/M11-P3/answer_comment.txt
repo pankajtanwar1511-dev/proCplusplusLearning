@@ -1,0 +1,13 @@
+✅ Answer: D. Undefined behaviour: use-after-free
+Here (GCC 11, -O0): a stale 99 on a terminal, then a segfault. ASan: heap-use-after-free on v[99]
+
+• return v; moves (or elides) the vector. A moved pmr vector keeps the source's resource.
+• So the returned v still points into arena's chunks and holds &arena.
+• arena dies at the end of load() and frees every chunk.
+• v[99] reads freed memory; v's destructor then calls a dead resource.
+
+❌ Common wrong answer: "99: move semantics make it safe"
+
+💡 A pmr container stores a raw memory_resource*. It never owns the resource: the resource must outlive it.
+
+Did you get it? Reply with what you picked 👇

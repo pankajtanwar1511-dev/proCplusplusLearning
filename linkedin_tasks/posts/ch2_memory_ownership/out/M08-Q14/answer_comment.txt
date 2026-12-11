@@ -1,0 +1,13 @@
+✅ Answer: B. ~Big on reader
+Every run: main drops its copy first, the reader drops the last one
+
+• The decrement that reaches 0 runs the destructor right there, inline, on that thread.
+• Not the creator, not a library thread: reference counting has no thread of its own.
+• Shared snapshots: often a reader on the hot path frees a big old object.
+• Dropped inside a critical section: the destructor runs under the lock.
+
+❌ Common wrong answer: "The thread that created it destroys it"
+
+💡 The same holds for the control block: the last weak_ptr or owner frees it, on its own thread.
+
+Did you get it? Reply with what you picked 👇

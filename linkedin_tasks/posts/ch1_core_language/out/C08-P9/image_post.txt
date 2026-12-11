@@ -1,0 +1,10 @@
+A shared reportError() helper starts with try { throw; }.
+It works in every catch block. Then validate() calls it directly.
+
+❓ What happens at run time?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+A popular "exception dispatcher" idiom, used one call too far.
+
+#cpp #cplusplus #exceptions #moderncpp #interviewprep

@@ -1,0 +1,12 @@
+✅ Answer: A and B only
+"20 10" and "10 0" are impossible, even with relaxed
+
+• Modification order of x: 0 → 10 → 20 (same thread, so sequenced-before fixes it).
+• Read-read coherence: once a thread has read a value, a later load of the same object cannot return an older one.
+• Full allowed set: 0 0, 0 10, 0 20, 10 10, 10 20, 20 20.
+
+❌ Common wrong answer: "relaxed means any order is possible"
+
+💡 One modification order per object: relaxed keeps per-object coherence, not cross-object order.
+
+Did you get it? Reply with what you picked 👇

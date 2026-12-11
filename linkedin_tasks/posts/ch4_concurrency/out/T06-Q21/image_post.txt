@@ -1,0 +1,10 @@
+T1 writes config and releases a. T3 only ever acquires b.
+"T3 never synchronized with T1, so it races." Agree?
+
+❓ T3 never touches a. Is reading config safe?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Three threads, two flags, one plain std::string. The rule that decides it also makes every pipeline work.
+
+#cpp #cplusplus #memorymodel #concurrency #interviewprep

@@ -1,0 +1,13 @@
+✅ Answer: C. Undefined behaviour, typically aborts
+GCC 11 / libstdc++ (Clang 14 the same): starting, "pure virtual method called", abort
+
+• While Task() runs, the object is only a Task: the PrintTask part does not exist yet.
+• So step() reaches the pure Task::step. Calling it is UB.
+• In practice the slot holds __cxa_pure_virtual: message, then std::terminate.
+• A non-virtual helper hides the call from compiler and linker.
+
+❌ Common wrong answer: "A: the override runs, t is a PrintTask"
+
+💡 A base constructor cannot use derived behaviour.
+
+Did you get it? Reply with what you picked 👇

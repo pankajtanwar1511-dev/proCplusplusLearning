@@ -1,0 +1,10 @@
+"new T and operator new are the same thing."
+This program disagrees.
+
+❓ What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Get this one right and placement new, pools and allocation counters all make sense.
+
+#cpp #cplusplus #memorymanagement #moderncpp #interviewprep

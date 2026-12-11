@@ -1,0 +1,13 @@
+✅ Answer: C. Either one: no guarantee
+One x86-64 Linux machine: T2 printed first in 704 of 2000 runs
+
+• Creation order says nothing about scheduling. Whoever reaches lock() first wins.
+• std::mutex promises exclusion. No FIFO queue, no fairness.
+• glibc: unlock wakes one sleeper, but a running thread can grab the lock first (barging).
+• Unfair locks are faster, at the cost of possible starvation.
+
+❌ Common wrong answer: "T1, because it was started first"
+
+💡 Mutex = exclusion, not ordering and not fairness.
+
+Did you get it? Reply with what you picked 👇

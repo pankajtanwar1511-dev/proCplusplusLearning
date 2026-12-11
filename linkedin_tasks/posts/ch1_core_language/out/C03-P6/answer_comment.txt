@@ -1,0 +1,12 @@
+✅ Answer: B. Compile error
+GCC 11: "decrement of read-only variable 'retries'". Clang 14 rejects it too
+
+• A by-value capture keeps the variable's declared type: the closure member is const int.
+• mutable only removes const from operator().
+• It cannot remove const from a member's own type.
+
+❌ Common wrong answer: "A: prints 2, mutable makes the copy writable"
+
+💡 mutable cannot unlock a captured const.
+
+Did you get it? Reply with what you picked 👇

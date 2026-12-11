@@ -1,0 +1,13 @@
+✅ Answer: C. Prints 1, then std::terminate
+libstdc++: "terminate called without an active exception", then abort
+
+• throw; rethrows the exception currently being handled.
+• validate(0) calls the helper outside any handler: there is nothing to rethrow.
+• The standard then requires std::terminate. No exception exists, so catch (...) cannot help.
+• It compiles: the compiler cannot know who calls reportError.
+
+❌ Common wrong answer: "A: catch (...) catches anything"
+
+💡 throw; needs an active exception. Make the dependency visible with std::exception_ptr.
+
+Did you get it? Reply with what you picked 👇

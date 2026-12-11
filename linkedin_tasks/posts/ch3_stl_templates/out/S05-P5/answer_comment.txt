@@ -1,0 +1,12 @@
+✅ Answer: D. 1 0
+auto deduced a proxy, not a bool
+
+• vector<bool>::operator[] returns a proxy (std::vector<bool>::reference), not bool&.
+• auto first is that proxy: it keeps referring to bit 0 and reads the later write: 1.
+• bool copy converts the proxy to a value at that moment: 0.
+
+❌ Common wrong answer: "0 0: auto always makes a copy"
+
+💡 vector<bool> stores bits and hands out proxies.
+
+Did you get it? Reply with what you picked 👇

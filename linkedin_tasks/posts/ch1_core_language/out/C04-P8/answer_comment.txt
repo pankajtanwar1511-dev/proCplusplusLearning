@@ -1,0 +1,13 @@
+✅ Answer: A. 1, then bad_function_call
+The copied closure still refers to the variable fact
+
+• saved holds a copy of the closure. Its capture is a reference to fact, not to itself.
+• saved(1) returns 1 without recursing.
+• saved(5) calls fact(4), and fact is now empty: it throws.
+• Had fact gone out of scope instead, the reference would dangle: UB.
+
+❌ Common wrong answer: "B: the copy is a full, independent factorial"
+
+💡 A recursive lambda in std::function refers to one variable. Copies do not refer to themselves.
+
+Did you get it? Reply with what you picked 👇

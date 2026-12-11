@@ -1,0 +1,10 @@
+A linked list built from shared_ptr. No raw new, no delete, no cycles.
+Smart pointers clean it up automatically. Right?
+
+❓ What happens at head.reset()?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+One million nodes, one reset. Linux, default stack size.
+
+#cpp #cplusplus #smartpointers #memorymanagement #interviewprep

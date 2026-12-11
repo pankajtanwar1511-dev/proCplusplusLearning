@@ -1,0 +1,13 @@
+✅ Answer: A. Blocked on the mutex
+Run with 1 s instead of 40 s: items taken at 0.1 s, 1.1 s, 2.1 s, one notify
+
+• notify_all already woke them. They left the CV and now wait for the mutex.
+• Waiting on the CV needs a notify. Waiting for the mutex ends when it is free.
+• wait returns only with the mutex held, so process runs one at a time.
+• Whether a mutex spins briefly is up to the implementation. Mainstream ones block in the kernel.
+
+❌ Common wrong answer: "They sleep until the next notify"
+
+💡 Notification and mutex acquisition are separate events. Keep the locked region tiny.
+
+Did you get it? Reply with what you picked 👇

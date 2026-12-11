@@ -1,0 +1,13 @@
+✅ Answer: A. Compile error on s.set(name)
+GCC 11: cannot bind rvalue reference ... to lvalue. Clang 14 rejects it too
+
+• T is fixed to std::string when Slot<std::string> is instantiated.
+• So set takes std::string&&: a plain rvalue reference. The call deduces nothing.
+• std::forward<T> inside does not change that: here it acts like std::move.
+• s.set(std::string("temp")) is fine; the lvalue name cannot bind.
+
+❌ Common wrong answer: "Prints kept: T&& binds to anything"
+
+💡 T&& is forwarding only when the call itself deduces T.
+
+Did you get it? Reply with what you picked 👇

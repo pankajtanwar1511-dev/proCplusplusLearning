@@ -1,0 +1,11 @@
+A function only reads an Order.
+The caller owns it through a unique_ptr.
+"Pass the smart pointer by const&." Right?
+
+❓ Which parameter type for print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Your signature documents ownership. Reviewers read it that way.
+
+#cpp #cplusplus #smartpointers #memorymanagement #interviewprep

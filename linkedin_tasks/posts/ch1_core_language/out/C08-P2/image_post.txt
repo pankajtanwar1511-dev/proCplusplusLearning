@@ -1,0 +1,9 @@
+throw "disk full" meets catch (const std::string&).
+throw 7 meets catch (long).
+Both convert easily. Right?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Compiles cleanly with -Wall -Wextra.
+
+#cpp #cplusplus #exceptions #moderncpp #interviewprep

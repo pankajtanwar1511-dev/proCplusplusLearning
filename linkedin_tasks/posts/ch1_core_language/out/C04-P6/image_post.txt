@@ -1,0 +1,9 @@
+show() has an int overload and a string overload.
+twice() only ever calls f(1) and f(2).
+So it can only mean show(int). Right?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+One line in main. Will the compiler pick for you?
+
+#cpp #cplusplus #moderncpp #lambdas #interviewprep

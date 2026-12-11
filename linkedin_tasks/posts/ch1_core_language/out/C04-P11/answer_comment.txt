@@ -1,0 +1,13 @@
+✅ Answer: B. 3
+std::function's constness does not reach the stored callable
+
+• operator() of std::function is a const member, so the call compiles on a const object.
+• It then invokes the stored mutable lambda as non-const: n changes on every call.
+• So const here does not mean "no state changes".
+• Two threads calling it on a shared const Limiter race on n: UB.
+
+❌ Common wrong answer: "C: the lambda is mutable, the object is const"
+
+💡 std::function constness is shallow. Say const in the signature when you mean it.
+
+Did you get it? Reply with what you picked 👇

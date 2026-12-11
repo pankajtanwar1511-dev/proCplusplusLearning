@@ -1,0 +1,12 @@
+✅ Answer: D. Error: int has no size()
+GCC: request for member 'size' in 'counter', which is of non-class type 'int'
+
+• v.name() depends on T: in the discarded branch it is never instantiated. No error.
+• counter is always an int: not dependent. It is checked when the template is defined (phase 1).
+• Discarded means "not instantiated", not "not compiled".
+
+❌ Common wrong answer: "A: the else branch is thrown away"
+
+💡 if constexpr hides only code that depends on T.
+
+Did you get it? Reply with what you picked 👇

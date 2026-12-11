@@ -1,0 +1,10 @@
+Same 5 bytes: "ab\0cd".
+Two strings, three sizes printed.
+
+❓ What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Binary data in a std::string is legal. The question is who is counting.
+
+#cpp #cplusplus #stl #moderncpp #interviewprep

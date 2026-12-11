@@ -1,0 +1,13 @@
+✅ Answer: B. UB: prints [d]
+libstdc++ / GCC 11, x86-64. ASan reports nothing
+
+• reserve is a non-const member that is not exempt: p is invalidated. Printing it is UB.
+• "Hello" was inline (SSO): p points into the string object's 16-byte local buffer.
+• After reserve(100) the chars move to the heap and those bytes hold the capacity: 100 = 0x64 = 'd'.
+• Nothing was freed, so ASan stays silent.
+
+❌ Common wrong answer: "Prints [Hello]: the old characters are still there"
+
+💡 Follow the invalidation rule, not the tool.
+
+Did you get it? Reply with what you picked 👇

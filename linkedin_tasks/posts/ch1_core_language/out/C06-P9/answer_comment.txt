@@ -1,0 +1,13 @@
+✅ Answer: A. Compile error: reset is ambiguous
+GCC 11: "request for member 'reset' is ambiguous". Clang 14: "found in multiple base classes"
+
+• Name lookup must find reset in one class before overload resolution starts.
+• It finds it in two bases: lookup fails, though only one takes zero arguments.
+• Overload resolution never runs, so the parameter lists never matter.
+• Not hiding: Stopwatch declares no reset of its own.
+
+❌ Common wrong answer: "B: overload resolution picks Timer::reset()"
+
+💡 Across base classes, lookup ambiguity happens before overload resolution.
+
+Did you get it? Reply with what you picked 👇

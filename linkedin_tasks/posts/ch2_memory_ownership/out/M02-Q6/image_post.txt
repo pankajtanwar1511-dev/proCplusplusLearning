@@ -1,0 +1,11 @@
+Item's move constructor is noexcept.
+The wrapper only adds an empty destructor.
+That cannot change anything. Right?
+
+❓ GCC/libstdc++. What does reserve(3) print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+"Why is my vector copying?" Not the missing noexcept this time.
+
+#cpp #cplusplus #raii #moderncpp #interviewprep

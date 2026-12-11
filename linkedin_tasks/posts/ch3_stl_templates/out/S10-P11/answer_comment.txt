@@ -1,0 +1,13 @@
+✅ Answer: D. int, long, T
+The non-template preference is only a tie-breaker
+
+• handle(1): handle(int) and handle<int> are both exact. Tie: the non-template wins.
+• handle(1L): same tie with long: the non-template wins.
+• handle(s): handle<short> is exact. handle(int) needs a promotion, handle(long) a conversion.
+• The better match is decided before "prefer non-template" is ever asked.
+
+❌ Common wrong answer: "A: short promotes to int, plain function wins"
+
+💡 "Prefer the non-template" is a tie-breaker, not a rule.
+
+Did you get it? Reply with what you picked 👇

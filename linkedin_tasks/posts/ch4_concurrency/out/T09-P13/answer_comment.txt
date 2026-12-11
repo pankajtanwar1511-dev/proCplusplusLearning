@@ -1,0 +1,13 @@
+✅ Answer: A: 16, 64, 128
+Only Both puts head and tail on different cache lines
+
+• Packed: two adjacent 8-byte atomics, normally on one line.
+• HeadOnly: aligned and padded to 64, but tail sits at offset 8, on the same line as head.
+• Both: tail starts at offset 64, a different line.
+• None of the three changes synchronization.
+
+❌ Common wrong answer: "alignas on head pushes tail to the next line"
+
+💡 alignas aligns the start of one member. It buys layout, never synchronization.
+
+Did you get it? Reply with what you picked 👇

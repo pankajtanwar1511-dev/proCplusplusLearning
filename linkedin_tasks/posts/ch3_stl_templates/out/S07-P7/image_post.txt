@@ -1,0 +1,8 @@
+Two priority queues. One uses the default, one uses std::greater.
+"greater" means biggest first. Right?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Same four values pushed into both queues.
+
+#cpp #cplusplus #stl #datastructures #interviewprep

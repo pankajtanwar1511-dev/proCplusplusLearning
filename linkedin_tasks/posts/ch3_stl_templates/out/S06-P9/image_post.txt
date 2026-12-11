@@ -1,0 +1,10 @@
+Print every second element.
+it += 2, stop at end(). Three lines, looks fine.
+
+❓ Every second element. What happens?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Tests with an even size pass every time.
+
+#cpp #cplusplus #stl #datastructures #interviewprep

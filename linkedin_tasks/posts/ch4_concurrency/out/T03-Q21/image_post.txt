@@ -1,0 +1,10 @@
+p50 latency is normal. p99.9 jumps to milliseconds.
+Tracing points at a report holding the stats mutex.
+
+❓ report() holds the lock 5 to 8 ms. Best fix?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+A classic low-latency design question. The tempting answer fixes the wrong thing.
+
+#cpp #cplusplus #concurrency #lowlatency #interviewprep

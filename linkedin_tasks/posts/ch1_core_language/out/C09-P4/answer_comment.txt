@@ -1,0 +1,13 @@
+✅ Answer: C. 1 1 2
+GCC 11 and Clang 14, -O0 and -O2: same output
+
+• static at namespace scope = internal linkage: each TU gets its own next_id.
+• Two functions, so two function-local count variables.
+• x and z use main.cpp's counter (1, 2). y uses a.cpp's (1).
+• No clash, so it links fine. The bug is silent duplicated state.
+
+❌ Common wrong answer: "A: one function, one counter"
+
+💡 static in a header duplicates code and state per TU. inline shares them.
+
+Did you get it? Reply with what you picked 👇

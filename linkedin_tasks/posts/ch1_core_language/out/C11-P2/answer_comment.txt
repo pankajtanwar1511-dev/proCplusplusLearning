@@ -1,0 +1,13 @@
+✅ Answer: C. No: t declares a function
+GCC: request for member 'start' in 't', which is of non-class type 'Timer()'
+
+• Most vexing parse: anything that can be a declaration is one.
+• Timer t(); declares a function t taking nothing and returning Timer.
+• GCC 11 and Clang 14 warn on that line already: -Wvexing-parse.
+• Then t.start() asks for a member of a function: an error on both.
+
+❌ Common wrong answer: "A: empty parentheses mean default construction"
+
+💡 T x(); declares a function. Write T x{}; or T x;.
+
+Did you get it? Reply with what you picked 👇

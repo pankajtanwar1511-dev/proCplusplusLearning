@@ -1,0 +1,13 @@
+✅ Answer: C. Undefined behaviour
+first dangles: the 2nd push_back reallocated (libstdc++: capacity 1 ➜ 2)
+
+• At size() == capacity(), push_back allocates a new block, moves every element and destroys the old ones.
+• first refers to an old element whose lifetime has ended.
+• GCC -O0 printed 100: the freed bytes were not overwritten yet. ASan: heap-use-after-free.
+• const& extends only a temporary. orders[0] is an existing element.
+
+❌ Common wrong answer: "100: the vector is still alive"
+
+💡 A reference into a std::vector survives only until the next reallocation. Same bug: push_back inside a range-for over the same vector.
+
+Did you get it? Reply with what you picked 👇

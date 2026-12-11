@@ -1,0 +1,13 @@
+✅ Answer: B. Undefined behaviour in the first call
+GCC 11 and Clang 14, -O0 and -O2: printed 1, then 2
+
+• Image* to void* keeps the address of the whole Image, where Named lives.
+• static_cast<Sized>(void) cannot adjust: it trusts that a Sized is there.
+• So call 1 reads Named::name_id as size.
+• Call 2 converts to Sized* before erasing: the compiler adds the offset.
+
+❌ Common wrong answer: "A: static_cast always finds the right base"
+
+💡 A void* round trip is safe only back to the exact pointer type that went in.
+
+Did you get it? Reply with what you picked 👇

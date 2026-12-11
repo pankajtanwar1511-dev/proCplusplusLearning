@@ -1,0 +1,12 @@
+✅ Answer: C. UB: label dangles
+Even on the false branch. ASan: heap-use-after-free
+
+• ?: needs one type for both branches: const char[8] and std::string give a std::string prvalue.
+• So the expression makes a temporary copy of configured.
+• The view binds to the copy, which dies at the semicolon. It never pointed at configured.
+
+❌ Common wrong answer: "Prints the configured name: the false branch is just configured"
+
+💡 The conditional operator's type can be an owning temporary.
+
+Did you get it? Reply with what you picked 👇

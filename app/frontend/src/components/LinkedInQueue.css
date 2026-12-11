@@ -92,3 +92,12 @@
 .lq-chapter-head.ch-4 { --ch: 244,114,182; } .lq-chapter-head.ch-5 { --ch: 45,212,191; }
 .lq-chapter-head.ch-6 { --ch: 250,204,21; } .lq-chapter-head.ch-7 { --ch: 248,113,113; }
 .lq-chapter-head.ch-8 { --ch: 129,140,248; } .lq-chapter-head.ch-9 { --ch: 163,230,53; }
+
+/* Carousel / cream image switch */
+.lq-tabs { display: flex; gap: 6px; margin: 4px 0 12px; }
+.lq-tabs button {
+  padding: 6px 12px; border-radius: 999px; border: 1px solid #d0d7de; background: transparent;
+  color: inherit; cursor: pointer; font-size: 13px;
+}
+.lq-tabs button.on { background: #0a66c2; border-color: #0a66c2; color: #fff; }
+.lq-slide img.lq-natural { aspect-ratio: auto; }   /* code image keeps its own shape */

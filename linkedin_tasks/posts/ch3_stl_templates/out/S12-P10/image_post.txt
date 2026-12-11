@@ -1,0 +1,11 @@
+Three variables, all initialized to 3.
+Two of them are const.
+Which ones can size a std::array?
+
+❓ Which declarations compile?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+One old rule still decides this.
+
+#cpp #cplusplus #moderncpp #metaprogramming #interviewprep

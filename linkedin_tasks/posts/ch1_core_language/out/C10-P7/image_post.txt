@@ -1,0 +1,9 @@
+Print a vector in reverse.
+Four lines, standard types, it passed code review.
+What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Which line would you flag in review?
+
+#cpp #cplusplus #debugging #programming #interviewprep

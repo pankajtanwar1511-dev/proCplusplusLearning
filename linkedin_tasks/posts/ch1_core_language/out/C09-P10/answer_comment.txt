@@ -1,0 +1,13 @@
+✅ Answer: B. Undefined behaviour, typically a crash
+GCC 11 and Clang 14, -O0 and -O2: links without a warning, then segmentation fault
+
+• The definition is 9 chars. The declaration says "a pointer is stored here".
+• main reads the bytes "sensor-7" as an address and dereferences it.
+• A variable's symbol carries no type: both files just say device_name.
+• Only whole-program tools see it: -O2 -flto warned [-Wodr].
+
+❌ Common wrong answer: "C: the linker checks the types"
+
+💡 The linker matches names, not types. Write every extern once, in a header the defining file includes too.
+
+Did you get it? Reply with what you picked 👇

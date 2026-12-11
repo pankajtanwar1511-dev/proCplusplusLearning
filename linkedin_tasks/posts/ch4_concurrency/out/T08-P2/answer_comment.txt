@@ -1,0 +1,13 @@
+✅ Answer: B. Some vanish, silently
+GCC 11, x86-64, 20 CPUs: 200,734 to 262,479 of 400,000 kept
+
+• The CAS fails when another thread moved head first. Its result is ignored.
+• That order is never linked. No error, no crash.
+• No data race: o is still private when the CAS fails.
+• _weak may also fail spuriously, so even one thread can lose pushes on LL/SC CPUs.
+
+❌ Common wrong answer: "compare_exchange is atomic, so the push always happens"
+
+💡 A CAS that can fail must sit in a retry loop, or its failure must be handled.
+
+Did you get it? Reply with what you picked 👇

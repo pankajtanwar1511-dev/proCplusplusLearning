@@ -147,6 +147,13 @@ def build_view(cfg=None, posted=None, now=None):
         item = {k: v for k, v in p.items()}
         pdf = ROOT / p["chapter"] / "out" / p["id"] / "slides.pdf"
         item["rendered_at"] = int(pdf.stat().st_mtime) if pdf.exists() else 0   # cache-busting stamp
+        # Single-image version (code puzzles): question image + next-day answer comment.
+        d = pdf.parent
+        if (d / "q.png").exists():
+            item["image"] = f"{p['id']}/q.png"
+            item["image_rendered_at"] = int((d / "q.png").stat().st_mtime)
+            item["image_post_text"] = (d / "image_post.txt").read_text() if (d / "image_post.txt").exists() else ""
+            item["answer_comment"] = (d / "answer_comment.txt").read_text() if (d / "answer_comment.txt").exists() else ""
         return item
 
     # Already posted, in the order they went out.

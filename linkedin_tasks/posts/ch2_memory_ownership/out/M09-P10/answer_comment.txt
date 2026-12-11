@@ -1,0 +1,13 @@
+✅ Answer: D. ~Button, then UB in cb()
+GCC 11, -O0: printed ~Button then a stale ok. ASan: stack-use-after-scope
+
+• [&btn] captures a reference to the local variable, not ownership.
+• At the closing brace btn dies, and with it the Button.
+• cb() reads a dead stack object and follows whatever pointer is there.
+• The cycle is gone, but a leak became a use-after-free.
+
+❌ Common wrong answer: "ok, then ~Button" (it even printed ok)
+
+💡 No cycle, no dangling: the callback observes, and lock() tells it when the object is gone.
+
+Did you get it? Reply with what you picked 👇

@@ -1,0 +1,13 @@
+✅ Answer: B. Only (1)
+(2), (3): "not usable in a constant expression" (GCC 11)
+
+• A const integral variable with a constant initializer is a constant expression: a C++98 rule.
+• A const double never is, even with a literal initializer.
+• depth is not const at all.
+• The cast in (2) does not help: ratio itself is not a constant.
+
+❌ Common wrong answer: "C: const means compile-time constant"
+
+💡 Use constexpr for every compile-time constant. The const int special case does not extend to other types.
+
+Did you get it? Reply with what you picked 👇

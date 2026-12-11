@@ -1,0 +1,13 @@
+✅ Answer: D. C++14 link error, C++17 prints 100
+GCC 11, -O0: undefined reference to Limits::MaxQty
+
+• std::max takes const int&. Binding a reference odr-uses MaxQty.
+• C++14: the in-class line is only a declaration. No storage exists.
+• C++17: static constexpr members are implicitly inline: the declaration is the definition.
+• C++14 at -O2 linked here: the value was inlined. Still wrong, just hidden.
+
+❌ Common wrong answer: "A: constexpr values have no storage, so they cannot cause link errors"
+
+💡 static constexpr members are inline since C++17. Before that, odr-use needs an out-of-class definition.
+
+Did you get it? Reply with what you picked 👇

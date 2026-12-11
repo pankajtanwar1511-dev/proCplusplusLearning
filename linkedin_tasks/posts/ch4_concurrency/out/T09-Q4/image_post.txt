@@ -1,0 +1,10 @@
+A reviewer swapped % for a bit mask to save a division.
+Tests use capacity 8. Production uses 6.
+
+❓ % became & mask. Capacity 6. What happens?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Bonus on slide 2: when the compiler already does this trick for you.
+
+#cpp #cplusplus #concurrency #lockfree #lowlatency #interviewprep

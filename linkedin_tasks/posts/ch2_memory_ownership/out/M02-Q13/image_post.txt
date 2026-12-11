@@ -1,0 +1,11 @@
+No destructor. No copy constructor. No move constructor.
+The class owns a heap buffer.
+So copying it must be broken. Right?
+
+❓ No special members written. What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+The best way to follow the Rule of 5 is to write none of them.
+
+#cpp #cplusplus #raii #moderncpp #interviewprep

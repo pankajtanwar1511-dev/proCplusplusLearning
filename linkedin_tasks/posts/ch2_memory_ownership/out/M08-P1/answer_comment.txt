@@ -1,0 +1,13 @@
+✅ Answer: D. Data race on g_cfg: UB
+TSan: data race, copy vs assignment. Observed (GCC 11, -O0): segfaults and "pure virtual method called"
+
+• Both threads touch the same shared_ptr object, and one writes it.
+• A copy reads two pointers, then increments the count.
+• In between, the writer can drop the last owner: the reader increments a freed block.
+• The atomic count protects copies of each other, not one shared handle.
+
+❌ Common wrong answer: "Safe, the count is atomic"
+
+💡 Readers use their copy with no lock held. TSan: clean.
+
+Did you get it? Reply with what you picked 👇

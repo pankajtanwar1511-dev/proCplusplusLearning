@@ -1,0 +1,10 @@
+The class has a perfectly good move constructor.
+The vector grows twice. What does it print?
+
+❓ GCC/libstdc++. What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+"Why is my vector copying?" Cause number one, in 15 lines.
+
+#cpp #cplusplus #raii #moderncpp #interviewprep

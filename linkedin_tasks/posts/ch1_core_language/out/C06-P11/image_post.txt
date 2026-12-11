@@ -1,0 +1,10 @@
+Input and Output both derive from Device.
+Write the id once through Input. Read it back through Output.
+
+❓ What does this print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+One base, two derived classes, and a Terminal that has both.
+
+#cpp #cplusplus #oop #softwaredesign #interviewprep

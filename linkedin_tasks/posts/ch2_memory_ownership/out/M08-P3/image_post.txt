@@ -1,0 +1,10 @@
+Each thread gets its own shared_ptr copy.
+So the counter must be correct?
+
+❓ Two handles. Correct count?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+At -O2 it may even print the right number. That is the dangerous part.
+
+#cpp #cplusplus #smartpointers #concurrency #interviewprep

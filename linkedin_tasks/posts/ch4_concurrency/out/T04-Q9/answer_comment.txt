@@ -1,0 +1,13 @@
+✅ Answer: D. A data race, then a lost wakeup
+ThreadSanitizer flags ready = true on the first run
+
+• The write races with the predicate's read of ready: undefined behaviour.
+• Protection needs both sides to lock. Here only one does.
+• The CV orders nothing. The mutex does: unlock synchronizes-with the next lock.
+• It also reopens the lost-wakeup window.
+
+❌ Common wrong answer: "Only a possible lost wakeup"
+
+💡 The mutex protects the predicate. notify only rings the bell.
+
+Did you get it? Reply with what you picked 👇

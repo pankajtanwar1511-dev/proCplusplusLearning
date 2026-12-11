@@ -1,0 +1,11 @@
+A counting lambda runs 6 times.
+Then it is called once more.
+What number comes out?
+
+❓ After 6 calls, what does counter() return?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Same result on GCC 11 and Clang 14.
+
+#cpp #cplusplus #lambdas #moderncpp #interviewprep

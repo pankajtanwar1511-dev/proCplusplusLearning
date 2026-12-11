@@ -1,0 +1,10 @@
+The author added alignas(1) to "pack" the struct and remove its padding.
+What does GCC print?
+
+❓ What does GCC print? (x86-64)
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+One attribute, two compilers, two different reactions.
+
+#cpp #cplusplus #systemsprogramming #performance #interviewprep

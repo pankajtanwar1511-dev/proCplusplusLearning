@@ -1,0 +1,12 @@
+✅ Answer: A. Compile error
+GCC 11: source type is not polymorphic. Clang 14 rejects it too
+
+• A downcast with dynamic_cast needs run-time type information, reached through the vptr.
+• Message has no virtual function, so it has no vptr and no RTTI to check.
+• The upcast dynamic_cast<Message*>(&a) would compile: it needs no run-time check.
+
+❌ Common wrong answer: "Prints 3: the object really is an Alert"
+
+💡 dynamic_cast downcasts need a polymorphic source type.
+
+Did you get it? Reply with what you picked 👇

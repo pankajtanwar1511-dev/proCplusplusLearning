@@ -1,0 +1,12 @@
+✅ Answer: B: start, task finished, after async
+Every run. The call is synchronous.
+
+• std::async returns a temporary std::future, destroyed at the end of the full expression.
+• The last future of an async-launched task blocks in its destructor until the task completes.
+• So the 200 ms task finishes before after async is printed.
+
+❌ Common wrong answer: "start, after async, task finished"
+
+💡 A discarded std::async future makes the call synchronous. Keep the future, or use a pool.
+
+Did you get it? Reply with what you picked 👇

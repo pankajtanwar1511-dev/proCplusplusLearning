@@ -1,0 +1,11 @@
+The consumer waits correctly, under the lock.
+The producer skips the mutex: it only sets a bool.
+This passed code review.
+
+❓ The producer skips the mutex. What is true?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+There are two problems here, and the first one is worse.
+
+#cpp #cplusplus #concurrency #multithreading #interviewprep

@@ -1,0 +1,13 @@
+✅ Answer: D. Compile error: no std::hash<Point>
+GCC 11: "use of deleted function ... unordered_map()"
+
+• std::hash<Point> is not specialized, so it is disabled: not constructible, not callable.
+• The map's default constructor must build a std::hash<Point>, so it is deleted.
+• operator== is already there. Only the hash is missing.
+• operator< is what std::map needs, not std::unordered_map.
+
+❌ Common wrong answer: "B: it needs operator<"
+
+💡 Unordered keys need a hash and equality, consistent with each other.
+
+Did you get it? Reply with what you picked 👇

@@ -1,0 +1,13 @@
+✅ Answer: C: get() throws
+prints std::future_error: Broken promise
+
+• The promise was moved into the lambda, so it dies with the thread's callable when the lambda returns unset.
+• A promise destroyed without a result stores future_error(broken_promise) and makes the state ready.
+• get() wakes up and throws. No hang.
+• The what() text is libstdc++'s. Portable check: e.code() == std::future_errc::broken_promise.
+
+❌ Common wrong answer: "it hangs forever in get()"
+
+💡 An abandoned promise breaks loudly. A dangling one is UB: move the promise into the thread.
+
+Did you get it? Reply with what you picked 👇

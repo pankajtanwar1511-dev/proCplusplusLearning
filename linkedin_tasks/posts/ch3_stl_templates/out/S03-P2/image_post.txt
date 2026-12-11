@@ -1,0 +1,10 @@
+The cache already holds a value.
+So the fallback never runs. Right?
+
+❓ The cache is warm. What prints?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+A one-liner that shows up in every config and cache lookup.
+
+#cpp #cplusplus #stl #moderncpp #interviewprep

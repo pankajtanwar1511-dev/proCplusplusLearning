@@ -1,0 +1,13 @@
+Every numbered line here was UB in C++14.
+Compile it with -std=c++17 instead.
+Is it still UB? If not, what prints?
+
+❓ What does C++17 print?
+
+⚙️ Setup: C++17
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+GCC still prints -Wsequence-point warnings in C++17 mode.
+
+#cpp #cplusplus #debugging #programming #interviewprep

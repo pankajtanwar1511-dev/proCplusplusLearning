@@ -1,0 +1,9 @@
+The balance is -5. The limit is 10.
+One check holds the limit as unsigned, one as unsigned short.
+Is -5 below 10 both times?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+No overflow, no UB. Just the arithmetic conversions every comparison goes through.
+
+#cpp #cplusplus #moderncpp #programming #interviewprep

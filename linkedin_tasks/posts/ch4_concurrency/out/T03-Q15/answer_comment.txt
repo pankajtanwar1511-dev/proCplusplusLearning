@@ -1,0 +1,13 @@
+✅ Answer: B. Zero
+strace -c (glibc, x86-64): no syscalls from the loop
+
+• Uncontended lock: CAS the lock word 0 ➜ 1 in user space. Done.
+• Uncontended unlock: set it back to 0. No waiters, no kernel.
+• The kernel is involved only when a thread must sleep or be woken (futex on Linux).
+• Uncontended, a mutex costs about two atomic RMWs.
+
+❌ Common wrong answer: "Every lock is a syscall"
+
+💡 Uncontended: user-space atomics. Contended: may sleep via a futex. 0/1/2 is glibc's design, not C++.
+
+Did you get it? Reply with what you picked 👇

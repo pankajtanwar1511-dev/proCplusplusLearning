@@ -1,0 +1,13 @@
+✅ Answer: A. Double delete: undefined behaviour
+glibc: "free(): double free detected in tcache 2", abort
+
+• Pass by value calls the implicit copy constructor: b shares a's array.
+• print returns: ~b frees the array. End of main: ~a frees it again.
+• ASan: "attempting double-free".
+• -Wall -Wextra is silent. Only -Wdeprecated-copy-dtor warns.
+
+❌ Common wrong answer: "Fine, print only reads the buffer"
+
+💡 A user destructor without copy control is a time bomb. Every hidden copy arms it.
+
+Did you get it? Reply with what you picked 👇

@@ -1,0 +1,13 @@
+✅ Answer: B. Undefined behaviour
+ASan: stack-use-after-scope. A plain GCC 11 run printed 42 by luck
+
+• The element type is std::pair<const std::string, int>, with a const key.
+• e cannot bind to it directly, so each iteration builds a converted temporary pair (copying the string).
+• p points into that temporary, which dies at the end of the iteration.
+• GCC warns with -Wall: -Wrange-loop-construct, "binds to a temporary".
+
+❌ Common wrong answer: "Prints 42: e refers to the element in the map"
+
+💡 A map's element is pair<const K, V>. Iterate with const auto&.
+
+Did you get it? Reply with what you picked 👇

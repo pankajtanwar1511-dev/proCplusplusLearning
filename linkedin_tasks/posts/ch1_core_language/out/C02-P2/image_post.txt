@@ -1,0 +1,10 @@
+It is a template. It takes T&&. It calls std::forward<T>.
+So it accepts lvalues and rvalues. Right?
+
+❓ Compiles? What prints?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Two calls to set(): a temporary, then a named string.
+
+#cpp #cplusplus #moderncpp #movesemantics #interviewprep

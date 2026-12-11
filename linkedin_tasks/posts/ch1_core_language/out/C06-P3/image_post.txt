@@ -1,0 +1,9 @@
+Input builds the shared base with 1.
+Output builds it with 2.
+A Terminal has both. So which id wins?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Virtual inheritance, one shared Device, two constructors that disagree.
+
+#cpp #cplusplus #oop #softwaredesign #interviewprep

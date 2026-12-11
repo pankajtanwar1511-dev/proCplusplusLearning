@@ -1,0 +1,10 @@
+A list of 3 numbers. std::sort, the algorithm everyone knows.
+What could go wrong?
+
+❓ Sort a list. What happens?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Same code with a vector works. The list changes one thing.
+
+#cpp #cplusplus #stl #datastructures #interviewprep

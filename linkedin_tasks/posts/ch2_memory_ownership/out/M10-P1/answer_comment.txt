@@ -1,0 +1,13 @@
+✅ Answer: C. ~Order 0, then abort
+GCC + glibc: "munmap_chunk(): invalid pointer". Undefined behaviour.
+
+• new Order[3] stores the count in an 8-byte cookie before the array (Itanium ABI).
+• It returns a pointer past that cookie.
+• Plain delete runs one destructor, then frees the shifted address: not the start of any allocation.
+• new int[3] has no cookie and may "work". Still UB: ASan reports alloc-dealloc-mismatch.
+
+❌ Common wrong answer: "It just leaks the other two"
+
+💡 new[] pairs only with delete[]. Better: std::vector or std::unique_ptr<T[]>.
+
+Did you get it? Reply with what you picked 👇

@@ -1,0 +1,10 @@
+Same three fields. Only the order differs.
+What does this print on x86-64 Linux?
+
+❓ x86-64 Linux, GCC. What prints?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Four numbers. Each one tests a different layout rule.
+
+#cpp #cplusplus #systemsprogramming #performance #interviewprep

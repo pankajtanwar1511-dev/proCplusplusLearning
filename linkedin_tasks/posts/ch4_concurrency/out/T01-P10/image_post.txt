@@ -1,0 +1,10 @@
+main reads *ptr only after join().
+join() synchronizes everything. So this is correct?
+
+❓ *ptr is read after join(). Is this correct?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Two separate questions hide in this program. Most answers only check one of them.
+
+#cpp #cplusplus #concurrency #multithreading #interviewprep

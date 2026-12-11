@@ -1,0 +1,11 @@
+"We only ever get clicks here."
+So static_cast<Click*> is safe. It compiled. It passed review.
+Then a key event arrived.
+
+❓ Well-defined? What prints?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Two calls to the same handler: a click, then a key.
+
+#cpp #cplusplus #moderncpp #programming #interviewprep

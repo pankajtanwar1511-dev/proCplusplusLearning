@@ -1,0 +1,12 @@
+✅ Answer: C. leaving scope, worker: stop seen, after scope
+
+• At the closing brace ~jthread runs request_stop(), then join().
+• The worker sees stop_requested() within about 1 ms, prints, returns.
+• Only then does join() return and main prints "after scope".
+• The token is passed automatically: the lambda's first parameter is a std::stop_token.
+
+❌ Common wrong answer: "A: the loop never ends, so it hangs"
+
+💡 jthread = request stop + join in the destructor. Cancellation is cooperative: the loop must check the token.
+
+Did you get it? Reply with what you picked 👇

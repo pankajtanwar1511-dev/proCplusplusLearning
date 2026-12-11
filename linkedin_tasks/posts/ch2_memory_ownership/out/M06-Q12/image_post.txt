@@ -1,0 +1,11 @@
+unique_ptr<Base> holding a Derived.
+No warning at -Wall, no crash in tests.
+Ship it?
+
+❓ Is this correct?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+The bug hides well: switch the same code to shared_ptr and it seems to work.
+
+#cpp #cplusplus #smartpointers #memorymanagement #interviewprep

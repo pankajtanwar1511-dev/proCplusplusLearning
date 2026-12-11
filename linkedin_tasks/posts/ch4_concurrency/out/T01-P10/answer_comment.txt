@@ -1,0 +1,13 @@
+✅ Answer: D. Undefined behaviour
+ptr points to a destroyed object: 42, garbage or a crash
+
+• value dies when worker() returns, before join() returns.
+• The write to ptr is fine: thread completion synchronizes-with join().
+• So no data race on ptr. The object it points to is just dead.
+• join() waits. It never extends the worker's locals.
+
+❌ Common wrong answer: "Safe, join() synchronizes"
+
+💡 Synchronization and object lifetime are separate questions. A correct answer checks both.
+
+Did you get it? Reply with what you picked 👇

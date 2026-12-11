@@ -1,0 +1,13 @@
+✅ Answer: B. 67 Cat Ct
+up is an int, not a char
+
+• std::toupper is the C function int toupper(int). auto up deduces exactly that: int, value 67.
+• Streaming an int prints the number.
+• word[0] = up; and std::string(1, up) convert back to char silently, so only the output shows it.
+• Same trap with std::tolower and std::getchar().
+
+❌ Common wrong answer: "C Cat Ct: toupper returns a letter"
+
+💡 auto takes the declared return type, and C character functions return int.
+
+Did you get it? Reply with what you picked 👇

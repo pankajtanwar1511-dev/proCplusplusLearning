@@ -1,0 +1,10 @@
+Textbook State pattern: Idle switches the machine to Running, then logs its own message.
+No delete anywhere in the code.
+
+❓ What happens?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+unique_ptr manages every state object. What could go wrong?
+
+#cpp #cplusplus #designpatterns #softwaredesign #interviewprep

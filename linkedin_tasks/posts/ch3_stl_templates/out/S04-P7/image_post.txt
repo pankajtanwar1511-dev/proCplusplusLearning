@@ -1,0 +1,9 @@
+std::any a = 42;
+Ask for a long, an int, an unsigned.
+All integers. All should work. Right?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Pointer form and value form of any_cast fail in different ways.
+
+#cpp #cplusplus #stl #moderncpp #interviewprep

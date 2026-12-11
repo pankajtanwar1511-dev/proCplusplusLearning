@@ -1,0 +1,10 @@
+The spinlock holder gets preempted mid-section.
+"The waiters just wait a bit longer." Right?
+
+❓ The holder is preempted here. How long does the waiter spin?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Two threads, one core, a TAS spinlock. Measured on Linux, slide 2.
+
+#cpp #cplusplus #concurrency #multithreading #performance #interviewprep

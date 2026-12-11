@@ -1,0 +1,13 @@
+✅ Answer: D. 4 8: the request is ignored
+GCC 11 and 13 compile it silently. Clang rejects it. The program is ill-formed.
+
+• alignas can only make alignment stricter.
+• Asking for less than the natural alignment (4, from int) is ill-formed.
+• Clang: "requested alignment is less than minimum alignment of 4".
+• So value stays at offset 4, and the size stays 8.
+
+❌ Common wrong answer: "1 5" (alignas(1) packs the struct)
+
+💡 alignas raises alignment. It never packs.
+
+Did you get it? Reply with what you picked 👇

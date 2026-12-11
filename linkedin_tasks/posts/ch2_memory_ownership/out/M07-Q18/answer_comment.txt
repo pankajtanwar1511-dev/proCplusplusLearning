@@ -1,0 +1,13 @@
+✅ Answer: B. Crash: stack overflow
+Linux, 8 MB default stack, GCC 11: segfault at -O0 and -O2. ASan: stack-overflow
+
+• Destroying a node destroys its next, which destroys the next node, and so on.
+• That is recursion: stack depth equals list length.
+• Measured: 40,000 nodes already crash at -O0. -O2 survives 80,000, not 1,000,000.
+• Same for unique_ptr lists and deep trees.
+
+❌ Common wrong answer: "Smart pointers make destruction automatic". Automatic is recursive.
+
+💡 Recursive ownership means recursive destruction. Unlink long chains iteratively.
+
+Did you get it? Reply with what you picked 👇

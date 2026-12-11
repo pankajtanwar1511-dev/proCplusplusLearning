@@ -1,0 +1,12 @@
+✅ Answer: D. 1
+Same on GCC 11 and Clang 14
+
+• runThree(F f) takes the closure by value: each call counts on a fresh copy starting at n == 0.
+• The original counter is first called on the last line, so it returns 1.
+• Same with std::for_each, std::generate and std::function: they all copy the callable.
+
+❌ Common wrong answer: "A: 7, the counter kept counting"
+
+💡 mutable state lives in each copy of the closure.
+
+Did you get it? Reply with what you picked 👇

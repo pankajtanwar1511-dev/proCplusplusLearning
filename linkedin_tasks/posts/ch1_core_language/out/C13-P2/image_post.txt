@@ -1,0 +1,9 @@
+CountingList counts every item ever added.
+4 items go in. One add(), one add_all().
+The count should be 4. Is it?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+No compiler or sanitizer will flag a single line of this.
+
+#cpp #cplusplus #oop #softwaredesign #interviewprep

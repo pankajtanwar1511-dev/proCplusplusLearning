@@ -1,0 +1,10 @@
+Slice a record into a string_view.
+One line, no copy, no warning from GCC.
+
+❓ What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+The kind of line that ships in a parser refactor.
+
+#cpp #cplusplus #stl #moderncpp #interviewprep

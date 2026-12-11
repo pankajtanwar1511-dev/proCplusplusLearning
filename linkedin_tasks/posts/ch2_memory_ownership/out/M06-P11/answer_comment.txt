@@ -1,0 +1,13 @@
+✅ Answer: C. Compile error
+libstdc++ 11: "std::function target must be copy-constructible"
+
+• The init-capture is fine: the closure owns the unique_ptr, so it is move-only.
+• task() alone would print 10.
+• std::function requires a copy-constructible target, even if you never copy it.
+• Moving the lambda in does not help.
+
+❌ Common wrong answer: "A: 10, then 10, the lambda was moved in"
+
+💡 Owning a unique_ptr makes the enclosing type move-only, lambdas included.
+
+Did you get it? Reply with what you picked 👇

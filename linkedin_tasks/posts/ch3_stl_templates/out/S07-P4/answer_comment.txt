@@ -1,0 +1,12 @@
+✅ Answer: A. Prints 1 2 1 2 3
+Only adjacent duplicates are removed
+
+• unique() collapses runs of consecutive equal elements, like std::unique.
+• The runs 2 2 and 3 3 collapse. The separate 1s and 2s stay.
+• Since C++20, unique() returns the number removed: 2 here.
+
+❌ Common wrong answer: "1 2 3: unique keeps one of each value"
+
+💡 unique means "collapse adjacent equal elements", not "make the values unique".
+
+Did you get it? Reply with what you picked 👇

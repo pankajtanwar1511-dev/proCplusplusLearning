@@ -1,0 +1,13 @@
+✅ Answer: A. A new thread, every call
+libstdc++ starts a new thread per launch::async call: about 15 µs each on one test machine
+
+• Plus a heap-allocated shared state, context switches and a cold cache.
+• No control over core affinity, priority, queue bounds or allocation.
+• launch::async runs the task now, on its own thread. It does not wait for get().
+• The standard gives no performance guarantees. MSVC's pool still allocates.
+
+❌ Common wrong answer: "async is cheap, the library optimizes it"
+
+💡 Convenient is not cheap: keep std::async off any path measured in microseconds.
+
+Did you get it? Reply with what you picked 👇

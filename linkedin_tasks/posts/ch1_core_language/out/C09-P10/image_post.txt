@@ -1,0 +1,10 @@
+"It is a char string, so extern char*."
+Two files, built with -Wall -Wextra, zero compiler warnings.
+
+❓ -Wall -Wextra: what happens?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+A global defined in one file, declared by hand in another.
+
+#cpp #cplusplus #programming #softwaredesign #interviewprep

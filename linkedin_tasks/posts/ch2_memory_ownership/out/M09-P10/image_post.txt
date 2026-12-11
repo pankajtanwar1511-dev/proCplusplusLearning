@@ -1,0 +1,10 @@
+To avoid a shared_ptr cycle, this callback captures the button by reference.
+Problem solved?
+
+❓ No cycle here. Output?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+It avoids one bug by trading it for a worse one.
+
+#cpp #cplusplus #smartpointers #memorymanagement #interviewprep

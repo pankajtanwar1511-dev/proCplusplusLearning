@@ -1,0 +1,11 @@
+A reference into a variant holding 42.
+Then the variant gets a new value.
+Same storage, same address.
+
+❓ Is this well-defined? What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Is the reference still good?
+
+#cpp #cplusplus #stl #moderncpp #interviewprep

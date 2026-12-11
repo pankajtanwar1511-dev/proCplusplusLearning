@@ -70,3 +70,39 @@ footer { position: absolute; left: 72px; right: 72px; bottom: 44px; display: fle
 .pause-stack { margin-top: 40px; }
 .pause-stack .pw { font-size: 128px; font-weight: 800; line-height: 1.02; color: #f8fafc; letter-spacing: -2px; }
 .pause-stack .pw.arrow { color: #f59e0b; margin-top: 8px; }
+
+/* Cream single-image question (render.py writes <id>/q.png for code puzzles). */
+.pg.cream { background: #fbf5e9; color: #2b2a26; }
+.cream .kicker { color: #b45309; }
+.cream h1, .cream h2, .cream b { color: #1c1917; }
+.cream pre.code { background: #fffdf7; border: 2px solid #e7dcc4; color: #1c1917; box-shadow: 0 6px 18px rgba(120,90,40,.08); }
+.cream code { background: rgba(120,90,40,.10); }
+.cream .opts span { background: #fffdf7; border: 2px solid #e2d4b7; color: #292524; }
+.cream .opts b { color: #c2410c; }
+.cream footer { color: #8a7f6a; }
+.cream .ctaf { color: #b45309; }
+.cream .code span { color: #1c1917; background: none; }   /* reset monokai tokens; xcode colours (.cream .code .k ...) win */
+.cream footer { white-space: nowrap; }
+.cream .colh { color: #b45309; }
+
+/* Code-only single image (like the old Q&A posts): no title, options or footer; render.py
+   crops the page to the code afterwards. Question, options and setup live in the post text. */
+.pg.q { padding: 40px 40px; }
+.q footer { display: none; }
+.q .body { padding-bottom: 0; }
+.q pre.code { background: transparent; border: none; box-shadow: none; padding: 0; border-radius: 0; }
+.q .cols { gap: 56px; }
+.q .colh { font-size: 28px; margin: 0 0 14px 0; }
+.q pre.mid { margin: 0 0 40px; }
+/* Dark code-only image: the VS Code Monokai editor look of the old Q&A posts. */
+.pg.dark.q { background: #272822; }
+.dark.q .colh { color: #a6e22e; }
+/* Old Q&A look: VS Code's Linux default font, normal weight. */
+.q pre.code, .q pre.code * { font-family: "DejaVu Sans Mono", monospace; font-weight: normal; }
+.q .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 14px; margin-top: 44px; }
+.q .opts span { display: flex; align-items: center; justify-content: center; text-align: center;
+                padding: 14px 12px; font-size: 26px; border-radius: 12px; line-height: 1.25; }
+.q .opts i { font-style: normal; }
+.dark.q .opts span { background: #3e3d32; border: 2px solid #49483e; color: #f8f8f2; }
+.dark.q .opts b { color: #e6db74; margin-right: 10px; }
+.dark.q .opts code { background: rgba(255,255,255,.08); color: #f8f8f2; }

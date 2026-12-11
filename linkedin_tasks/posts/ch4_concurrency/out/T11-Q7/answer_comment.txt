@@ -1,0 +1,13 @@
+✅ Answer: C. Compile error
+GCC: 'class std::counting_semaphore<1>' has no member named 'lock'
+
+• A semaphore has acquire()/release(), not lock()/unlock().
+• So lock_guard and scoped_lock cannot use it.
+• The deeper reason: a semaphore counts permits and has no owner.
+• A mutex has an owner that must unlock it.
+
+❌ Common wrong answer: "Same thing, just faster"
+
+💡 Semaphore = permits without ownership, for signalling. Mutex = ownership, for exclusion.
+
+Did you get it? Reply with what you picked 👇

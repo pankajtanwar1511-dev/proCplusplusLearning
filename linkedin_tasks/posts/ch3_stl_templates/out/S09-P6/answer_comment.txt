@@ -1,0 +1,13 @@
+✅ Answer: B. 0 1
+The key type is a pointer: the characters are never looked at
+
+• std::hash<const char> hashes the *address**, std::equal_to compares addresses.
+• buf holds the same text at a different address: the lookup misses.
+• key is the very pointer that was stored, so it is found.
+• Two equal literals may or may not share an address (unspecified). Never rely on it.
+
+❌ Common wrong answer: "A: the map compares the strings"
+
+💡 Pointer keys mean identity, not content.
+
+Did you get it? Reply with what you picked 👇

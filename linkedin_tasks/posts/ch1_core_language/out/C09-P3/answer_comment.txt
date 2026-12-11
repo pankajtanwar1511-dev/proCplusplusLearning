@@ -1,0 +1,13 @@
+✅ Answer: A. Link error: multiple definition
+GCC 11 and Clang 14: "multiple definition of square(int); first defined here"
+
+• #pragma once stops one TU from seeing the header twice. Nothing more.
+• a.cpp and main.cpp each compile a strong, external square.
+• A non-inline function needs exactly one definition in the program.
+• Each file compiles fine alone: the linker reports it.
+
+❌ Common wrong answer: "B: #pragma once makes it included only once"
+
+💡 Include guards work within one TU. Across TUs, use inline or a single definition.
+
+Did you get it? Reply with what you picked 👇

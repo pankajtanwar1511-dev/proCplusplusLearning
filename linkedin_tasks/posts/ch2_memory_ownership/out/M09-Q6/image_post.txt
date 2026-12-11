@@ -1,0 +1,10 @@
+Two objects hold shared_ptrs to each other.
+Both owners call reset(). Someone in the room says "deadlock".
+
+❓ What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+One of the wrong answers is a word every interviewer is listening for.
+
+#cpp #cplusplus #smartpointers #memorymanagement #interviewprep

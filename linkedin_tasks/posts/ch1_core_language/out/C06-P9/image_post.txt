@@ -1,0 +1,10 @@
+reset() takes no arguments. reset(int) takes one.
+s.reset() can only mean one of them. Right?
+
+❓ Compiles? If yes, what prints?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Two base classes, two functions with the same name, one obvious call.
+
+#cpp #cplusplus #oop #softwaredesign #interviewprep

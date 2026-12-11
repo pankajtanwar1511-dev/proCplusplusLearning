@@ -1,0 +1,12 @@
+✅ Answer: C. Compile error: print(2.5) is ambiguous
+GCC: call of overloaded 'print(double)' is ambiguous
+
+• print(7): SFINAE removes the enable_if overload. Only the generic one is viable: fine.
+• print(2.5): both are viable, both take a double.
+• Partial ordering compares parameter types only. The enable_if condition is not part of it.
+
+❌ Common wrong answer: "A: the constrained overload is more specialized"
+
+💡 SFINAE only removes candidates. It never makes one better.
+
+Did you get it? Reply with what you picked 👇

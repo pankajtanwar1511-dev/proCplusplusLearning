@@ -1,0 +1,13 @@
+✅ Answer: A. attempts = 1
+The handler changed a copy; throw; rethrows the original
+
+• catch (UploadError e) copies the exception object into e.
+• e.attempts = 5 changes that copy only.
+• throw; rethrows the original exception object: still attempts == 1.
+• throw e; would throw a new object copied from e instead.
+
+❌ Common wrong answer: "B: throw; rethrows what is in e"
+
+💡 Catch by const& to read, by & to modify. Never by value.
+
+Did you get it? Reply with what you picked 👇

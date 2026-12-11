@@ -1,0 +1,10 @@
+fopen fails and returns nullptr.
+The shared_ptr is empty, so the deleter never runs. Right?
+
+❓ missing.cfg does not exist. What happens?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+This one surprises people who port code from unique_ptr to shared_ptr.
+
+#cpp #cplusplus #smartpointers #memorymanagement #interviewprep

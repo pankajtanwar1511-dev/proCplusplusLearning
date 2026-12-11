@@ -1,0 +1,13 @@
+✅ Answer: C. Line 3: *q = 42
+Packed: size 5, alignment 1, i at offset 1
+
+• p.i: the compiler knows i is packed and emits unaligned-safe code.
+• q claims to be an ordinary, aligned int*. Using it on a misaligned i is UB.
+• GCC 11 is silent here. UBSan at run time: "store to misaligned address".
+• Misaligned members also break atomics and SIMD, and fault on strict-alignment CPUs.
+
+❌ Common wrong answer: "Packing is a free memory saving"
+
+💡 Keep packing at the I/O boundary. Even there, memcpy into a naturally aligned struct is usually cleaner.
+
+Did you get it? Reply with what you picked 👇

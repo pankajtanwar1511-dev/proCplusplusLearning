@@ -1,0 +1,13 @@
+✅ Answer: C. Compile error
+GCC 11: SpinLock has no member named try_lock
+
+• lock_guard and one-lock scoped_lock need only lock() and unlock().
+• Two locks: scoped_lock calls std::lock, which avoids deadlock by lock one, try_lock the rest, back off.
+• So it needs try_lock() too.
+• C++20: a default-built atomic_flag starts clear.
+
+❌ Common wrong answer: "It works with lock_guard, so it works everywhere"
+
+💡 Give custom locks the full lock / try_lock / unlock interface, so every standard wrapper works.
+
+Did you get it? Reply with what you picked 👇

@@ -1,0 +1,12 @@
+✅ Answer: B. init() can run twice
+Atomic steps, non-atomic sequence. Test run, 8 threads, slow init(): "init ran 8 times"
+
+• T1 reads false, T2 reads false, both call init(), both set true.
+• atomic removed the UB. The check-then-act gap is still there.
+• With a plain bool it was also a data race: undefined behaviour.
+
+❌ Common wrong answer: "atomic<bool> fixes it"
+
+💡 Once-only init needs election, waiting and publication. That is exactly what call_once is.
+
+Did you get it? Reply with what you picked 👇

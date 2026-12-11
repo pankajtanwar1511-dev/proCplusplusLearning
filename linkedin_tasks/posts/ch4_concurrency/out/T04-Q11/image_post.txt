@@ -1,0 +1,10 @@
+notify_one(): inside the lock, or after unlocking?
+Code reviewers argue about this all the time.
+
+❓ The waiter checks done. Which producer is correct?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+The right answer separates correctness from performance, then adds one important exception.
+
+#cpp #cplusplus #concurrency #multithreading #interviewprep

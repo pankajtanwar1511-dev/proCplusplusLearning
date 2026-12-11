@@ -1,0 +1,10 @@
+use_default is false.
+So label just views configured. Right?
+
+❓ Run with no arguments. What happens?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+No threads, no heap tricks. One conditional operator.
+
+#cpp #cplusplus #stl #moderncpp #interviewprep

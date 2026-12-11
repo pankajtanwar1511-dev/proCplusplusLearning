@@ -1,0 +1,9 @@
+auto first = flags[0]; copies the flag.
+Then flags[0] = true;.
+first is still false. Right?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+With std::vector<int> this is boring. This one is a vector<bool>.
+
+#cpp #cplusplus #stl #datastructures #interviewprep

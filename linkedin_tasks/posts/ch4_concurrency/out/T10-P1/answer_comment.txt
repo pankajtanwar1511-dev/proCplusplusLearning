@@ -1,0 +1,13 @@
+✅ Answer: D: 100 100 100, then 0
+Each thread has its own counter. No data race.
+
+• thread_local: every thread gets its own counter, starting at 0.
+• Each instance is incremented 100 times by its own thread only.
+• result[i] are distinct objects, read after join().
+• main's own instance was never incremented.
+
+❌ Common wrong answer: "100 200 300, then 300"
+
+💡 thread_local is about which object a thread sees, not about synchronization.
+
+Did you get it? Reply with what you picked 👇

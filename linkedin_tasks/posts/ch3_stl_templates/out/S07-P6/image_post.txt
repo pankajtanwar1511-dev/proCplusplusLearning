@@ -1,0 +1,12 @@
+std::array is the safe, modern C array.
+So std::array<int, 3> a; starts zeroed. Right?
+
+❓ Which statement is true?
+
+⚙️ Setup: C++20
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Three declarations, three different initializations.
+
+#cpp #cplusplus #stl #datastructures #interviewprep

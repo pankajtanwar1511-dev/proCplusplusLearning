@@ -1,0 +1,10 @@
+wrap() takes a T&&. Inside, it calls f(x).
+f has a const T& and a T&& overload.
+
+❓ What does this print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+The rule behind this one explains half of all "why did it copy?" questions.
+
+#cpp #cplusplus #movesemantics #moderncpp #interviewprep

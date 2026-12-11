@@ -1,0 +1,12 @@
+✅ Answer: B. Compile error
+GCC 11: no match for operator- on std::_List_iterator<int>
+
+• std::sort needs random access iterators: it computes last - first and jumps to midpoints.
+• list iterators are bidirectional: no -, no + n.
+• The error appears deep inside std::sort. C++20 std::ranges::sort(l) names the unmet random_access_range constraint instead.
+
+❌ Common wrong answer: "Prints 1 2 3: std::sort works on any container"
+
+💡 The iterator category decides which algorithms you can call.
+
+Did you get it? Reply with what you picked 👇

@@ -1,0 +1,13 @@
+✅ Answer: A. 4 7
+Same on GCC 11 and Clang 14, no warnings
+
+• add(1): one item, added == 1.
+• add_all({2,3,4}) adds 3, then calls List::add_all, which calls add(x). add is virtual, so each call comes back to Counting::add and counts again: 1 + 3 + 3 = 7.
+• The derived class depends on a base implementation detail: that add_all is written in terms of add.
+• If the base later stops calling add inside add_all, the count silently becomes 4. The derived class breaks or heals on base edits it cannot see: the fragile base class problem.
+
+❌ Common wrong answer: "B: each override counts its own items"
+
+💡 Inheriting implementation couples you to the base's internal call graph.
+
+Did you get it? Reply with what you picked 👇

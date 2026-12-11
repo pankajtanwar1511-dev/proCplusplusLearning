@@ -1,0 +1,13 @@
+✅ Answer: D. threw bad_weak_ptr
+Guaranteed since C++17. Before C++17: undefined behaviour
+
+• It needs an existing shared_ptr owner. A stack object has none.
+• Same failure in the constructor (no owner yet) and the destructor (count already 0).
+• It never creates a new control block, and it compiles fine.
+• weak_from_this() (C++17) never throws: it returns an empty weak_ptr.
+
+❌ Common wrong answer: "It returns nullptr if the object is not shared"
+
+💡 Private constructor + static create() returning shared_ptr, then start() registers callbacks.
+
+Did you get it? Reply with what you picked 👇

@@ -1,0 +1,13 @@
+✅ Answer: A. ctor, move, 2 dtors
+Output ctor move dtor dtor. GCC -Wall: "moving a local object in a return statement prevents copy elision"
+
+• std::move(result) is a function call expression, not the name of a local.
+• So NRVO is not allowed: the result is move-constructed.
+• result is then destroyed at the end of build(): one extra move, one extra destructor.
+• return result; gives ctor dtor (NRVO), or at worst one implicit move.
+
+❌ Common wrong answer: "B: std::move makes the return free"
+
+💡 return local; and return param; never need std::move. Adding it can only add a move.
+
+Did you get it? Reply with what you picked 👇

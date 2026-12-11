@@ -1,0 +1,11 @@
+Config hot-reload with atomic<shared_ptr>.
+The reader never writes, every load is atomic, TSan is quiet.
+So it is correct. Right?
+
+❓ What can go wrong?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+A classic system-design follow-up. This reader passes every unit test.
+
+#cpp #cplusplus #smartpointers #concurrency #interviewprep

@@ -1,0 +1,13 @@
+✅ Answer: D. Cache-line ping-pong
+Contention lives at the cache-line level
+
+• Each RMW needs the line in exclusive state, so other cores' copies are invalidated.
+• Operations serialize on line transfers. Throughput can drop as threads are added.
+• No hidden lock, no kernel: GCC on x86-64 emits one lock add.
+• False sharing is independent data in one line. Here all threads share one variable.
+
+❌ Common wrong answer: "Lock-free means no contention"
+
+💡 Scale writes by not sharing them. Pad per-thread state to separate cache lines.
+
+Did you get it? Reply with what you picked 👇

@@ -1,0 +1,13 @@
+✅ Answer: B. timeout ready=1
+after blocking for the full 200 ms
+
+• notify_one ran when nobody was waiting, so it was dropped. CVs do not remember notifications.
+• The raw wait_for blocks the full 200 ms, although ready was true the whole time.
+• With a plain cv.wait(lk) it would hang forever.
+• A spurious wakeup could in theory print no_timeout. That would not mean anything was signalled either.
+
+❌ Common wrong answer: "no_timeout: the notify was delivered"
+
+💡 The predicate is checked first. A notify that came "too early" is harmless with the predicate form.
+
+Did you get it? Reply with what you picked 👇

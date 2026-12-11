@@ -1,0 +1,13 @@
+A timer API demands a noexcept callback.
+You pass a plain function that never throws.
+C++17. Does it compile?
+
+❓ Compiles with -std=c++17?
+
+⚙️ Setup: C++17
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+One callback, one alias, one call.
+
+#cpp #cplusplus #exceptions #moderncpp #interviewprep

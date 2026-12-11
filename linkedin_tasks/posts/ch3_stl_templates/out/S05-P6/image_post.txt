@@ -1,0 +1,12 @@
+Remove every 2 from the vector with std::remove.
+Then print the size.
+
+❓ What does it print?
+
+⚙️ Setup: libstdc++, GCC 11
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+The algorithm's name promises more than it can do.
+
+#cpp #cplusplus #stl #datastructures #interviewprep

@@ -1,0 +1,12 @@
+✅ Answer: D. Prints apple 3
+The "read-only" check inserted pear and plum
+
+• stock[name] on a missing key inserts {name, 0} and returns a reference to it.
+• So the loop added two products with zero stock that nobody created.
+• operator[] does not even compile on a const map, a hint that it may modify.
+
+❌ Common wrong answer: "apple 1: operator[] is just a lookup"
+
+💡 operator[] is find-or-insert. Never use it for a pure read.
+
+Did you get it? Reply with what you picked 👇

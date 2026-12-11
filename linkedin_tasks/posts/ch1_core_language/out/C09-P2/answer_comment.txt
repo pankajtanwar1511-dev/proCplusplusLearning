@@ -1,0 +1,13 @@
+✅ Answer: D. Depends on the build: an ODR violation
+Ill-formed, no diagnostic required. GCC 11 / Clang 14, x86-64: -O0 printed 11 (22 if b.cpp links first), -O2 printed 12
+
+• inline allows a definition per TU, but all must be identical.
+• Each TU emits a weak version(). The linker keeps one, unchecked.
+• -O0: no inlining, both call the survivor. Link order picks it.
+• -O2: each TU inlines its own body. GCC -flto -Wodr: silent.
+
+❌ Common wrong answer: "A: the linker rejects two definitions"
+
+💡 Differing inline definitions link silently. The result follows inlining and link order.
+
+Did you get it? Reply with what you picked 👇

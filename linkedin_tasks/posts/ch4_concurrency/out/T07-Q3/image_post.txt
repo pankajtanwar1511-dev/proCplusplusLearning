@@ -1,0 +1,10 @@
+"Spinlocks are faster than mutexes. No syscalls."
+So the team used one: 80 threads, 20 CPUs.
+
+❓ 80 threads on 20 CPUs. Which lock finishes first?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Real measurements on slide 2. The condition that decides it is on slide 3.
+
+#cpp #cplusplus #concurrency #multithreading #performance #interviewprep

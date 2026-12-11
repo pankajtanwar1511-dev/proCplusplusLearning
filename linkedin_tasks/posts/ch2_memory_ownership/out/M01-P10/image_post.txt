@@ -1,0 +1,10 @@
+A range-for over a getter of a temporary.
+GCC 11 compiles it cleanly. Is it well-defined in C++20?
+
+❓ C++20. What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+One of the few lifetime bugs the language itself changed in C++23.
+
+#cpp #cplusplus #memorymanagement #moderncpp #interviewprep

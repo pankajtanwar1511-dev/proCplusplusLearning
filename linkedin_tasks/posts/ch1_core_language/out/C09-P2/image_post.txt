@@ -1,0 +1,13 @@
+Two .cpp files each define inline int version().
+One returns 1, the other returns 2.
+What does the program print?
+
+❓ -O0, then -O2: what prints?
+
+⚙️ Setup: GCC 11, x86-64
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Built twice: once at -O0, once at -O2. Same source.
+
+#cpp #cplusplus #programming #softwaredesign #interviewprep

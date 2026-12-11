@@ -1,0 +1,9 @@
+Cache inherits reset() from Storage.
+Calling an inherited member is basic C++.
+What could go wrong?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+Without the templates this compiles fine. Add them and the compiler stops trusting the base.
+
+#cpp #cplusplus #templates #moderncpp #interviewprep

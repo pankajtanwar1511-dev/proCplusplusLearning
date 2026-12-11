@@ -1,0 +1,11 @@
+The feature flag is explicitly set to false.
+The code checks if (enabled).
+Ship it?
+
+❓ The flag is off. What does it print?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+std::optional<bool>: a three-state flag that reads like a two-state one.
+
+#cpp #cplusplus #stl #moderncpp #interviewprep

@@ -1,0 +1,10 @@
+A range-for over a map with the pair type spelled out.
+No auto, very explicit. And a pointer to the value.
+
+❓ Is this well-defined?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+One word is missing from the loop variable's type.
+
+#cpp #cplusplus #stl #datastructures #interviewprep

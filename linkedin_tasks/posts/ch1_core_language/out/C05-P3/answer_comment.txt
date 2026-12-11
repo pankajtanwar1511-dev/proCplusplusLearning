@@ -1,0 +1,13 @@
+✅ Answer: D. double 7, then int 7
+Same on GCC 11 and Clang 14
+
+• log(double) has a different signature: it does not override. It hides every log of the base.
+• f.log(7): lookup stops in FileLogger, finds only log(double), converts 7 to 7.0.
+• base.log(7): lookup in Logger finds the virtual log(int). Its final overrider is still Logger::log.
+• GCC 11 warns only with -Woverloaded-virtual. Clang 14 -Wall warns: "hides overloaded virtual function".
+
+❌ Common wrong answer: "A: f.log(7) picks the exact match log(int)"
+
+💡 Same name hides. Only the same signature overrides.
+
+Did you get it? Reply with what you picked 👇

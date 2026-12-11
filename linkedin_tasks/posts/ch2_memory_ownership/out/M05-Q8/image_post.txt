@@ -1,0 +1,11 @@
+The constructor throws. The caller catches it.
+The destructor right there frees raw_.
+So nothing leaks. Right?
+
+❓ Caught. What leaks?
+
+Comment your answer below. The full explanation goes up in the comments tomorrow.
+
+The classic constructor-failure question.
+
+#cpp #cplusplus #raii #memorymanagement #interviewprep

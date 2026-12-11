@@ -1,0 +1,13 @@
+✅ Answer: B. 0, then 1
+Copy construction drops the arena. Move construction keeps it.
+
+• Call 1 copy-constructs the parameter.
+• pmr copy construction uses select_on_container_copy_construction(): a default allocator, so the default resource (normally the heap).
+• Call 2 move-constructs: the parameter takes the source's resource, arena.
+• Copy assignment differs again: the target keeps its own resource.
+
+❌ Common wrong answer: "1, then 1: a copy keeps the resource"
+
+💡 Hidden copies (by-value parameters, auto x = member;) silently move data to the heap.
+
+Did you get it? Reply with what you picked 👇

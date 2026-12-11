@@ -1,0 +1,13 @@
+✅ Answer: A. Undefined behaviour
+Observed with GCC 11, libstdc++: prints 200. ASan: silent
+
+• Without reallocation, insert invalidates every iterator at or after the insertion point.
+• it is at index 2, after begin(): invalid.
+• The buffer did not move, so it still addresses slot 2, which now holds the old v[1]: wrong data, no crash.
+• -D_GLIBCXX_DEBUG aborts: "attempt to dereference a singular iterator".
+
+❌ Common wrong answer: "300: capacity was reserved, so nothing is invalidated"
+
+💡 Validity is defined by the operation, not by whether memory moved.
+
+Did you get it? Reply with what you picked 👇

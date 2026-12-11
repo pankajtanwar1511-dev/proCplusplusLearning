@@ -1,0 +1,13 @@
+✅ Answer: A. 10 1 10 2 10 1
+Parentheses count, braces list
+
+• Parentheses pick the size constructors: (10) ten zeros, (10, 5) ten fives.
+• Braces pick the initializer_list constructor when viable: {10} one element, {10, 5} two.
+• emplace_back(10) direct-initializes std::vector<int>(10): ten zeros.
+• push_back({10}) list-initializes the parameter: one element.
+
+❌ Common wrong answer: "10 1 10 2 1 1: emplace_back(10) adds one element"
+
+💡 emplace_back forwards to parentheses, not braces.
+
+Did you get it? Reply with what you picked 👇

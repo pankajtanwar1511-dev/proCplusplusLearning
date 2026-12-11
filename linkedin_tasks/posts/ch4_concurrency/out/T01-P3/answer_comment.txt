@@ -1,0 +1,13 @@
+✅ Answer: B. Compile error
+libstdc++: "std::thread arguments must be invocable after conversion to rvalues"
+
+• std::thread stores a copy of value.
+• It passes that copy to the lambda as an rvalue.
+• An rvalue cannot bind to a non-const int&.
+• No silent binding to a hidden copy, nothing dangles. It just fails.
+
+❌ Common wrong answer: "43, then 42" (a reference to a hidden copy)
+
+💡 std::thread never keeps references implicitly. Want the original? Pass std::ref, and keep the object alive.
+
+Did you get it? Reply with what you picked 👇
