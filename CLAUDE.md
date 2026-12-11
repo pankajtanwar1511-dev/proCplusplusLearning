@@ -402,7 +402,7 @@ Prefer `./manage.sh` (see Common Operations) — it wraps the scripts below.
 - `linkedin_tasks/` - LinkedIn post series: `generator/` builds posts, `bot/` posts
   them (`.github/workflows/linkedin_post.yml`, 11:30 + 23:00 JST, triggered by
   cron-job.org only; GitHub's cron is not used). Start with `linkedin_tasks/bot/README.md`.
-  Not the same as the old untracked `linkedin_automation/` below.
+  Not the same as the old `linkedin_automation/` tooling (deleted, never in git).
 
 ### 🟡 Content pipeline (situational — only when regenerating content)
 - `split_md_files.py` - Split a single `topic_X.md` into `_theory/_practice/_qa`.
@@ -414,11 +414,8 @@ Prefer `./manage.sh` (see Common Operations) — it wraps the scripts below.
 Old one-off migration/fix scripts (`rename_chapters_4_10.sh`,
 `remove_practice_answer_keys.py`, `fix_*`, `improve_*`, `copy_qr_*`, etc.) were
 one-time transforms whose effects are already baked into the content. They have
-been deleted.
-
-### ⚠️ Unrelated (not part of this platform)
-- `linkedin_automation/` and `linkedin_automation (copy)/` - LinkedIn post
-  tooling, untracked; unrelated to the C++ learning platform.
+been deleted. The old untracked `linkedin_automation/` tooling (and its copy) was
+deleted from disk on 2026-12-11.
 
 ---
 

@@ -1,7 +1,7 @@
 # Interview Prep catalog: chapter plan, progress and workflow
 
 Agreed with the user on 2026-11-23, workflow refined through Ch2 and Ch3. Follow this for every new chapter.
-Source groups live in `topics/` (see `topics/INDEX.md`, 1770 exchanges total).
+Source groups live in `topics/` (see `topics/INDEX.md`). The company name in them is replaced by "xyzxyz".
 
 ## Progress
 
@@ -89,7 +89,7 @@ Every step below with **USER** waits for the user's approval.
 
 - Never mention any company name in chapter content, Q&A, practice tasks, LinkedIn posts or committed docs.
   Keep it generic ("a trading firm", "a low-latency team", "the interview").
-- The names to check for live only in the git-ignored `raw/company_names.txt`; run
+- The check always blocks the "xyzxyz" placeholder; real names go only in `~/.config/company_names.txt`; run
   `tools/check_company_names.sh <paths>` before finishing any chapter or post batch.
 
 ## Lessons learned
