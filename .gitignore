@@ -72,7 +72,15 @@ Desktop.ini
 ChatGPT_export_*/
 ChatGPT_export_*.zip
 data_interview/raw/
-data_interview/topics/
+data_interview/topics/*
+# Chapter 5-9 sources are tracked (company name replaced with "xyzxyz", personal email removed).
+# Behavioral (B*) and study-plan/misc (M*) groups stay local.
+!data_interview/topics/INDEX.md
+!data_interview/topics/S0*.md
+!data_interview/topics/N0*.md
+!data_interview/topics/F0*.md
+!data_interview/topics/K0*.md
+!data_interview/topics/Q0*.md
 
 # Dated local prompt notes (reminders for Claude sessions): never commit
 *_check_prompt.md
