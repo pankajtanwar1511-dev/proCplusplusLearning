@@ -490,5 +490,14 @@
   "comment_ok": true,
   "for_slot": "2026-12-14T23:00+09:00",
   "run": "https://github.com/pankajtanwar1511-dev/proCplusplusLearning/actions/runs/49303539015"
+ },
+ "C03-P6": {
+  "posted_at": "2026-12-15T11:30:52+09:00",
+  "post_urn": "urn:li:ugcPost:7538430346632220672",
+  "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538430346632220672/",
+  "chapter": "posts/ch1_core_language",
+  "comment_ok": true,
+  "for_slot": "2026-12-15T11:30+09:00",
+  "run": "https://github.com/pankajtanwar1511-dev/proCplusplusLearning/actions/runs/49447297265"
  }
 }
