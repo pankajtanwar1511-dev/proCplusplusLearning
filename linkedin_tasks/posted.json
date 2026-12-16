@@ -517,5 +517,14 @@
   "comment_ok": true,
   "for_slot": "2026-12-16T11:30+09:00",
   "run": "https://github.com/pankajtanwar1511-dev/proCplusplusLearning/actions/runs/49702113009"
+ },
+ "M07-P11": {
+  "posted_at": "2026-12-16T23:01:02+09:00",
+  "post_urn": "urn:li:ugcPost:7538966422170021888",
+  "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538966422170021888/",
+  "chapter": "posts/ch2_memory_ownership",
+  "comment_ok": true,
+  "for_slot": "2026-12-16T23:00+09:00",
+  "run": "https://github.com/pankajtanwar1511-dev/proCplusplusLearning/actions/runs/49814136406"
  }
 }
