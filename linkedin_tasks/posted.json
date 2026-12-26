@@ -688,5 +688,14 @@
   "comment_ok": true,
   "for_slot": "2026-12-25T23:00+09:00",
   "run": "https://github.com/pankajtanwar1511-dev/proCplusplusLearning/actions/runs/51796272793"
+ },
+ "S01-P3": {
+  "posted_at": "2026-12-26T11:30:56+09:00",
+  "post_urn": "urn:li:ugcPost:7542416633190088704",
+  "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7542416633190088704/",
+  "chapter": "posts/ch3_stl_templates",
+  "comment_ok": true,
+  "for_slot": "2026-12-26T11:30+09:00",
+  "run": "https://github.com/pankajtanwar1511-dev/proCplusplusLearning/actions/runs/51884255526"
  }
 }
